@@ -1,0 +1,121 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practice studio · LogiCraft</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:920px;padding:24px 5% 80px;background:#080f20;color:#e6efff;font:16px/1.6 system-ui;color-scheme:dark}header,nav,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #25334a;padding-bottom:16px}a,summary,small,strong{color:#60ead3}a{text-decoration:none;font-weight:700}h1{font-size:clamp(30px,6vw,48px);letter-spacing:-.04em;line-height:1.1;margin:32px 0 18px}h2{font-size:21px;margin:6px 0}small{text-transform:uppercase;letter-spacing:.1em;font-weight:bold}article,aside{background:#111d33;border:1px solid #293951;border-radius:18px;padding:clamp(16px,4vw,28px);margin:18px 0}aside{background:#102837}button,input,select{border-radius:10px;padding:11px;border:1px solid #3e5372;background:#16263f;color:inherit;font:inherit;max-width:100%}button,summary,select{cursor:pointer}button:hover,button[aria-pressed=true],.go{background:#65eed3;color:#071522;font-weight:650}input[type=text]{width:155px}input[type=range]{accent-color:#62eed2;flex:1}summary{margin-top:12px}p{margin:10px 0 16px}details,footer,.muted{color:#b6c7e2}output{display:block;color:#ffce83}progress{accent-color:#65eed3;width:100%}label{display:block;margin:10px 0}.bar{height:18px;background:#283953;border-radius:8px;overflow:hidden;margin:6px 0 14px}.bar i{display:block;height:100%;background:#5eead4}b{color:#ffcd80}footer{font-size:14px;margin-top:34px}select{width:100%}:focus-visible{outline:3px solid #ffcd80}
+</style>
+<header><a href="./">← LogiCraft</a><nav><a href="#hardware">Hardware</a> / <a href="#probability">Probability</a></nav></header>
+<h1 id="title"></h1><nav id="tabs"></nav><main></main>
+<footer>Independent practice · Scores stay on this page. These exercises are for revision and carry no course credit.</footer>
+<script>
+const $=s=>document.querySelector(s), main=$('main')
+const fmt=x=>+x.toFixed(5)
+function bank(p,k){
+ const n=3+k,m=n+2,t=2**n
+ return p?[
+ ['Counting','Choose two representatives from '+m+' students. How many unordered pairs?','Start with ordered choices.','There are '+m+' first choices and '+(m-1)+' second choices. Divide by 2 because reversing the order gives the same pair.',m*(m-1)/2],
+ ['Union','Out of 20 students, 9 take logic, 8 take probability and '+n+' take both. How many take either or both?','Which students were counted twice?','Add the sizes, then subtract the intersection once. 9 + 8 − '+n,17-n],
+ ['Bayes','Box A has '+n+' red balls out of 10. Box B has 2 red out of 10. Pick a box uniformly and draw red. Find P(A given red).','Normalize the two red branches.','The joint probabilities are '+n+'/20 and 2/20. Divide the first by their sum to get '+n+'/'+m,n/m],
+ ['Dependent draws','An urn holds '+n+' red and 2 blue balls. Replace each draw and add one of its color. Find P(two reds).','On the red branch, both the red count and total rise by one.','Multiply the first probability by the conditional second probability. '+n+'/'+m+' × '+(n+1)+'/'+(m+1),n*(n+1)/m/(m+1)],
+ ['Discrete expectation','A prize pays '+m+' points with probability 0.4 and 1 otherwise. Find its mean.','Weight every outcome by its probability.','The other probability is 0.6. Add 0.4 × '+m+' and 0.6 × 1.',.4*m+.6],
+ ['Binomial','Toss a fair coin '+n+' times. Find P(exactly one head).','Choose the position of the head.','Each of the '+t+' sequences is equally likely. Exactly '+n+' contain one head.',n/t],
+ ['Sampling','Draw two balls without replacement from '+n+' red and 2 blue. Find P(two reds).','Remove one red after the first successful draw.','Multiply '+n+'/'+m+' by '+(n-1)+'/'+(m-1)+'. Compare with independent draws in the lab.',n*(n-1)/m/(m-1)],
+ ['Continuous probability','X is uniform on [2,12]. Find P(2 ≤ X ≤ '+m+').','Integrate a constant density.','The density is 1/10. Multiply by the interval width '+n+'.',n/10],
+ ['Joint PMF','X,Y are binary. Cell counts for 00,01,10,11 are 2, 3, '+n+', 5. Find E[XY].','Only one cell has a nonzero product.','XY equals one only in cell 11. Divide its count by the total '+(10+n)+'.',5/(10+n)],
+ ['Conditional PMF','Counts for (X,Y) = 00,01,10,11 are 2, 3, '+n+', 5. Find P(Y=1 given X=1).','Restrict the sample to the last two cells.','Among '+(n+5)+' records with X=1, five also have Y=1.',5/(n+5)],
+ ['Total expectation','Roll a fair six-sided die twice with probability 0.25 or '+n+' times otherwise. Rolls are independent of the count. Expected sum?','Condition on the number of rolls.','The conditional mean is 3.5 per roll. Multiply 3.5 by (0.25 × 2 + 0.75 × '+n+').',3.5*(.5+.75*n)],
+ ['Joint normal','A jointly normal pair has standard deviations 2 and '+n+' and correlation 0.5. Find Var(X+Y).','Include twice the covariance.','Covariance is 0.5 × 2 × '+n+'. Add twice this to 4 + '+n+'².',4+n*n+2*n],
+ ['Sample means','Independent, identically distributed observations have SD '+m+'. Find the standard error of the mean of '+n*n+' observations.','Standard error scales with inverse square root of sample size.','Divide population SD '+m+' by √'+n*n+' = '+n+'.',m/n]
+ ]:[
+ ['Binary weights','Convert '+(t+3).toString(2)+'₂ to decimal.','Start at power zero on the right.','Only three bits are set. Add 2^'+n+' + 2 + 1.',t+3],
+ ['Signed arithmetic','Interpret '+(t-2-k).toString(2)+' as a '+n+'-bit two’s complement number.','The leading bit is set.','Subtract 2^'+n+' from the unsigned value '+(t-2-k)+'.',-2-k],
+ ['Boolean logic','How many input rows make a '+n+'-input NAND output one?','Only the all-ones row gives zero.','There are 2^'+n+' binary rows. Exclude one.',t-1],
+ ['K-map groups','In a '+n+'-variable map, how many literals remain in the product for a valid four-cell group?','Every doubling eliminates a variable.','Four cells vary over two bits. The remaining '+n+' − 2 bits are fixed.',n-2],
+ ['Circuit delay','Two paths into an OR gate take '+m+' ns and 4 ns. The OR adds 2 ns. Worst-case total delay in ns?','Parallel paths settle at different times.','Choose the longer incoming path, '+m+' ns, then add 2 ns.',m+2],
+ ['Multiplexers','How many select bits does a '+t+'-to-1 MUX need?','Each code selects one input.','Solve 2^s = '+t+' for s.',n],
+ ['Decoders','A full decoder has '+n+' address inputs. How many output lines?','Each output corresponds to one input code.','Each bit doubles the number of possible codes. Compute 2^'+n+'.',t],
+ ['Timing','Clock-to-Q is 2 ns, logic delay is '+m+' ns, setup is 1 ns. Minimum period in ns with zero skew and jitter?','Follow one register-to-register path.','Add the launch, logic and capture constraints. 2 + '+m+' + 1.',m+3],
+ ['State encoding','A Moore controller needs '+(t+1)+' states. Minimum binary register width?','Round the base-2 logarithm up.','With '+n+' bits there are only '+t+' codes. Add one bit.',n+1],
+ ['State reduction','An FSM with '+(t+1)+' states reduces to '+(t/(2**k))+' states. How many binary state bits are saved at minimum width?','Compare widths before and after.','The reduced count is 2^'+(n-k)+'. Width falls from '+(n+1)+' to '+(n-k)+'.',1+k],
+ ['Memory arrays','A word-addressed ROM stores '+t+' words of 16 bits. How many bytes does it store?','Distinguish word width from address width.','Each word stores 16/8 = 2 bytes. Multiply by '+t+'.',2*t],
+ ['8086 addressing','Segment = '+(256*n).toString(16)+'h, offset = 0020h. Give the physical address in decimal.','Shift the segment left four bits.','Convert the segment to '+256*n+' and the offset to 32. Compute 16 × '+256*n+' + 32.',4096*n+32]
+ ]}
+let p,mode,week,items
+function home(){
+ p=location.hash==='#probability';week=0
+ $('#title').textContent=p?'Probability':'Digital logic & hardware'
+ show(0)
+}
+function show(i){main.oninput=null;
+ mode=i;items=bank(p,i<2?0:i-1)
+ $('#tabs').innerHTML=['Weekly practice','Interactive lab','Mock exam A','Mock exam B'].map((s,j)=>'<button aria-pressed="'+(j===i)+'" onclick="show('+j+')">'+s+'</button>').join('')
+ if(!i)practice()
+ else if(i===1)lab()
+ else main.innerHTML='<article><small>Practice assessment · Form '+(i===2?'A':'B')+'</small><h2>'+items.length+' questions · 30 minutes</h2>One numeric problem per week. Work on paper, then enter your answers. Each is worth one point. Blank answers score zero. Solutions appear after submission or timeout. Switching sections ends the attempt.<p><button class="go" onclick="begin()">Start exam</button></p></article>'
+}
+const promptRow=j=>'<article id="q'+j+'"><small>Week '+(j+1)+' / '+items[j][0]+'</small><label>'+items[j][1]+'<br><input type="text" autocomplete="off" placeholder="Answer"></label><output aria-live="polite"></output></article>'
+const directions='<p class="muted">Enter a number or a fraction such as 2/3. Round decimal answers to at least three places.</p>'
+function number(s){
+ const a=s.trim().replace(',','.').split('/')
+ if(a.length>2||a.some(x=>!/^[-+]?(?:\d+\.?\d*|\.\d+)$/.test(x.trim())))return NaN
+ return Number(a[0])/(a.length===1?1:Number(a[1]))
+}
+function check(j,review){
+ const box=$('#q'+j),v=number(box.querySelector('input').value),a=items[j][4]
+ const ok=Math.abs(v-a)<=.000500001
+ box.querySelector('output').textContent=(ok?'Correct. ':review?'Review this topic. ':Number.isFinite(v)?'Try again. Use the hint below.':'Enter a valid number or fraction.')+(review||ok?items[j][3]+' Answer: '+fmt(a):'')
+ return +ok
+}
+function practice(){
+ const r=items[week]
+ main.innerHTML='<p>Choose a topic and solve the problem before opening the explanation.</p><select aria-label="Weekly topic" onchange="week=+this.value;practice()">'+items.map((x,j)=>'<option value="'+j+'" '+(j===week?'selected':'')+'>Week '+(j+1)+' · '+x[0]+'</option>').join('')+'</select>'+directions+promptRow(week)+'<div class="row"><button class="go" onclick="check(week,false)">Check answer</button><button onclick="week=(week+1)%items.length;practice()">Next topic →</button></div><article><details><summary>Hint</summary>'+r[2]+'</details><details><summary>Worked solution</summary>'+r[3]+'<br><strong>Answer ≈ '+fmt(r[4])+'</strong></details></article>'+(week===(p?0:4)?source():'')
+}
+function source(){
+ if(p)return '<aside><small>Course connection · Week 1</small><h2>Room assignments</h2>Adapted from Homework 1, question 1a. Assign 16 distinct guests to 16 different rooms, one each. One guest may use only 13 rooms. How many assignments are valid?<details><summary>Work through the constraint</summary>Place the restricted guest first. Each of 13 allowed choices leaves 15 guests and 15 rooms, giving 13 × 15! arrangements. Equivalently, subtract 3 × 15! invalid assignments from 16!.<p>Variant: two named guests must both use the same set of 13 allowed rooms. Choose 13 then 12 distinct rooms, then assign the remaining 14 guests. Result: 13 × 12 × 14!.</p></details></aside>'
+ return '<aside><small>Course connection · Recitation 11</small><h2>Sharing terms in a PLA</h2>Adapted from Rec_11.pdf. Fit F₁ = Σm(3,5,6,7) and F₂ = Σm(0,2,4,7) into four product rows, using abc order and optional output inversion.<details><summary>Find the shared rows</summary>Group zeros of F₁. Its complement is a′b′ + a′c′ + b′c′. Group ones of F₂ to get a′c′ + b′c′ + abc. The middle two terms are shared. Program four unique rows and invert the first output. Check input 111: both outputs must be 1.</details></aside>'
+}
+let end,timer,active=false
+function begin(){
+ active=true;end=Date.now()+1800000
+ main.innerHTML='<aside style="position:sticky;top:0;padding:10px" class="row"><strong id="clock"></strong><span id="count"></span><button onclick="finish(false)">Submit exam</button></aside>'+directions+items.map((_,j)=>promptRow(j)).join('')
+ main.oninput=count;count();tick();timer=setInterval(tick,1000)
+}
+function count(){if(active)$('#count').textContent=Array.from(main.querySelectorAll('input')).filter(x=>Number.isFinite(number(x.value))).length+' / '+items.length+' answered'}
+function tick(){
+ const s=Math.ceil((end-Date.now())/1000)
+ if(s<=0)return finish(true)
+ $('#clock').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')
+}
+function finish(timeout){
+ if(!active||(!timeout&&!confirm('Submit this attempt and see the solutions?')))return
+ clearInterval(timer);active=false;main.oninput=null
+ let score=0
+ items.forEach((_,j)=>{score+=check(j,true);$('#q'+j+' input').disabled=true})
+ main.querySelector('aside').outerHTML='<aside><small>'+(timeout?'Time up':'Submitted')+'</small><h2>'+score+' / '+items.length+' · '+Math.round(score*100/items.length)+'%</h2><progress max="'+items.length+'" value="'+score+'"></progress>Review the solutions below. <button onclick="show(mode)">Retry</button></aside>'
+ window.scrollTo(0,0)
+}
+function lab(){
+ main.innerHTML=p?'<article><small>Weeks 4 & 7</small><h2>Two draws from an urn</h2>Predict the probability of two red draws. Compare removing the first ball, replacing it, or returning it with an extra ball of its color.<label>Red <input id="red" type="range" min="1" max="12" value="3"></label><label>Blue <input id="blue" type="range" min="1" max="12" value="2"></label><div id="result" aria-live="polite"></div></article>':'<article><small>Week 6</small><h2>Full adder</h2><p>Change each bit. Follow the carry into the next column.</p><div class="row">'+['A','B','Carry in'].map(x=>'<button aria-pressed="false" onclick="this.setAttribute(\'aria-pressed\',this.getAttribute(\'aria-pressed\')!==\'true\');draw()">'+x+'</button>').join('')+'</div><div id="result" aria-live="polite"></div></article>'
+ main.oninput=draw;draw()
+}
+function draw(){
+ if(p){
+ let r=+$('#red').value,b=+$('#blue').value,N=r+b
+ $('#result').innerHTML='<h2>'+r+' red · '+b+' blue</h2>'+[-1,0,1].map((d,i)=>{
+ let v=r/N*(r+d)/(N+d)
+ return ['Without replacement','With replacement','Pólya reinforcement'][i]+'<br>'+r+'/'+N+' × '+(r+d)+'/'+(N+d)+' = <strong>'+fmt(100*v)+'%</strong><div class="bar"><i style="display:block;width:'+100*v+'%"></i></div>'
+ }).join('')+'The first probability stays fixed. Only the second factor changes after a red draw.'
+ }else{
+ let bits=Array.from(main.querySelectorAll('button')).map((x,i)=>{let v=+(x.getAttribute('aria-pressed')==='true');x.textContent=['A','B','Carry in'][i]+' = '+v;return v})
+ let [a,b,c]=bits,x=a^b
+ $('#result').innerHTML='<aside><small>Output · Carry | Sum</small><h2>'+((a&b)|(x&c))+' '+(x^c)+'₂ = '+(a+b+c)+' decimal</h2>First XOR: A ⊕ B = '+x+'<br>Sum: '+x+' ⊕ '+c+' = '+(x^c)+'<br>Carry: (A AND B) OR (XOR AND input carry) = '+((a&b)|(x&c))+'</aside>Try all eight inputs. A carry occurs whenever at least two bits are set.'
+ }
+}
+function leave(){
+ if(!active||confirm('End the exam and discard your answers?')){active=false;clearInterval(timer);main.oninput=null;return true}
+ return false
+}
+document.addEventListener('click',e=>{if(active&&e.target.hash===location.hash){e.preventDefault();return}if(e.target.closest('header a,#tabs button')&&!leave()){e.stopPropagation();e.preventDefault()}},true)
+window.onhashchange=()=>{active=false;clearInterval(timer);main.oninput=null;home()}
+window.onbeforeunload=e=>{if(active){e.preventDefault();e.returnValue=true}}
+home()
+</script></html>

@@ -155,11 +155,6 @@
                 <button id="course-btn-dld" onclick="switchCourse('dld')" class="course-btn text-[10px] md:text-xs font-bold px-2 md:px-3 py-1 md:py-1.5 rounded-lg bg-brand-600 text-white transition-all">⚡ <span class="hidden sm:inline">Digital </span>Logic</button>
                 <button id="course-btn-prob" onclick="switchCourse('prob')" class="course-btn text-[10px] md:text-xs font-bold px-2 md:px-3 py-1 md:py-1.5 rounded-lg text-slate-400 hover:text-slate-200 transition-all">🎲 <span class="hidden sm:inline">Probability</span><span class="sm:hidden">Prob</span></button>
             </div>
-            <!-- Hebrew RTL Toggle -->
-            <button id="rtl-toggle-btn" onclick="toggleRTL()" title="Toggle Hebrew / RTL mode"
-                class="text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700/60 text-slate-300 px-2 md:px-3 py-1 md:py-1.5 rounded-xl font-semibold transition-all flex items-center gap-1">
-                🇮🇱 <span id="rtl-label">עב</span>
-            </button>
             <span class="hidden md:flex text-xs bg-slate-800 text-slate-300 px-3 py-1.5 rounded-full border border-slate-700/60 items-center gap-1.5 font-semibold">
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
                 TAU DLD Spring 2025
@@ -1246,24 +1241,6 @@
                         <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/20">📚 72 Flashcards indexed</span>
                         <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-brand-500/15 text-brand-300 border border-brand-500/20">❓ All Quiz explanations available</span>
                     </div>
-                    <!-- Response Language Selector -->
-                    <div class="flex items-center gap-2 mt-4">
-                        <span class="text-[10px] text-slate-500 uppercase tracking-wider font-bold">Response language:</span>
-                        <div class="flex bg-slate-800/80 border border-slate-700/60 rounded-xl p-0.5 gap-0.5">
-                            <button id="ai-lang-en" onclick="setAILang('en')"
-                                class="ai-lang-btn text-[11px] font-bold px-3 py-1 rounded-lg bg-brand-600 text-white transition-all">
-                                🇬🇧 English
-                            </button>
-                            <button id="ai-lang-he" onclick="setAILang('he')"
-                                class="ai-lang-btn text-[11px] font-bold px-3 py-1 rounded-lg text-slate-400 hover:text-slate-200 transition-all">
-                                🇮🇱 עברית
-                            </button>
-                            <button id="ai-lang-both" onclick="setAILang('both')"
-                                class="ai-lang-btn text-[11px] font-bold px-3 py-1 rounded-lg text-slate-400 hover:text-slate-200 transition-all">
-                                🌐 EN + עב
-                            </button>
-                        </div>
-                    </div>
                 </div>
 
                 <!-- Optional Gemini API Key (collapsed by default) -->
@@ -1294,7 +1271,7 @@
                                 </div>
                                 <div class="text-xs space-y-1">
                                     <span class="font-bold text-indigo-300 block">LogiCraft AI Lab Partner</span>
-                                    <p class="text-slate-300 leading-relaxed">שלום! I'm ready to help you master Digital Logic Design. I can explain concepts, answer quiz-style questions, and walk you through K-Maps, FSMs, and more — no API key required. Try asking: <em>"What is a Prime Implicant?"</em> or <em>"Explain 2's complement overflow"</em>.</p>
+                                    <p class="text-slate-300 leading-relaxed">Hello! I'm ready to help you master Digital Logic Design. I can explain concepts, answer quiz-style questions, and walk you through K-Maps, FSMs, and more — no API key required. Try asking: <em>"What is a Prime Implicant?"</em> or <em>"Explain 2's complement overflow"</em>.</p>
                                 </div>
                             </div>
                         </div>
@@ -1307,7 +1284,7 @@
                                 class="bg-slate-950 border border-slate-700/80 rounded-xl px-4 py-3 text-xs text-slate-200 focus:ring-2 focus:ring-brand-500 focus:outline-none flex-1 font-mono">
                             <button onclick="sendChatMessage()" class="bg-brand-600 hover:bg-brand-500 text-white font-bold px-5 py-3 rounded-xl text-xs transition-all flex items-center gap-1.5 shadow-md shrink-0">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
-                                <span id="send-btn-label">שלח</span>
+                                <span id="send-btn-label">Send</span>
                             </button>
                         </div>
                     </div>
@@ -1841,7 +1818,7 @@
                         </button>
                         <div class="bg-amber-600/80 p-2 rounded-xl text-white text-lg leading-none shrink-0">🎲</div>
                         <div class="min-w-0">
-                            <h2 class="text-xs md:text-sm font-bold text-amber-300 truncate">מבוא להסתברות — Introduction to Probability</h2>
+                            <h2 class="text-xs md:text-sm font-bold text-amber-300 truncate">Introduction to Probability</h2>
                             <p class="hidden sm:block text-xs text-slate-400">TAU Digital Sciences · Spring 2025 · 13 Weeks</p>
                         </div>
                     </div>
@@ -1897,7 +1874,7 @@
                         <section id="prob-tab-content-combinatorics" class="prob-tab-content space-y-6">
                             <div class="bg-gradient-to-r from-slate-900 to-slate-800 p-6 rounded-2xl border border-amber-800/40 relative overflow-hidden">
                                 <div class="absolute top-0 right-0 w-64 h-64 bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>
-                                <h2 class="text-2xl font-bold mb-2">Combinatorics — Week 1 · קומבינטוריקה</h2>
+                                <h2 class="text-2xl font-bold mb-2">Combinatorics — Week 1</h2>
                                 <p class="text-sm text-slate-300 max-w-3xl leading-relaxed">Counting the number of ways to select or arrange items. The four fundamental formulas depend on whether <strong>order matters</strong> (permutation vs combination) and whether <strong>repetition is allowed</strong>.</p>
                                 <div class="flex flex-wrap gap-2 mt-4">
                                     <span class="text-xs bg-amber-500/15 text-amber-300 px-3 py-1 rounded-full font-bold border border-amber-500/20">Multiplication Rule</span>
@@ -1906,6 +1883,104 @@
                                     <span class="text-xs bg-rose-500/15 text-rose-300 px-3 py-1 rounded-full font-bold border border-rose-500/20">Binomial Coefficient</span>
                                 </div>
                             </div>
+<style>
+#countlab{background:#101c30;border:1px solid #314360;border-radius:20px;padding:clamp(14px,3vw,30px);color:#dce7fa;line-height:1.65;font-size:15px}
+#countlab h3{font-size:clamp(21px,3vw,30px);font-weight:800;line-height:1.25;margin:8px 0 14px;color:white}
+#countlab h4,#countlab summary{font-weight:700;color:#fbd382;margin:14px 0 6px;cursor:pointer}
+#countlab p{max-width:74ch;margin:8px 0}
+#countlab .line{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+#countlab button{background:#1b304a;border:1px solid #475b78;border-radius:12px;padding:10px 14px;color:white;font-weight:600}
+#countlab button:hover,#countlab button:focus-visible{outline:2px solid #fbd382}
+#countlab button[aria-pressed=true]{background:#84e9da;color:#082138}
+#countlab .slot{flex:1;min-width:0;padding:12px 1px;background:#0b1325;border-style:dashed}
+#countlab small{display:block;color:#a6bcd7;letter-spacing:.04em;font-size:12px}
+#countlab .panel{background:#0a1426;border-radius:14px;padding:16px;margin:14px 0}
+#countlab strong,#countlab output{color:#8aefdb}
+#countlab .count{font-size:30px;font-weight:800}
+#countlab details{border-top:1px solid #304057;padding:4px 0 10px}
+#countlab .chip{background:#223655;border-radius:7px;padding:5px 9px;font:600 15px monospace;letter-spacing:3px}
+#countlab .chip.on{background:#fcd485;color:#131b2d}
+</style>
+<article id="countlab">
+<small>GUIDED LESSON &nbsp; / &nbsp; WEEK 01</small>
+<h3>Five people. Three places. What counts as a different outcome?</h3>
+<p>Five friends volunteer for a project. You can give three of them different jobs or simply pick three people to join a team. Both decisions involve the same people. Why does one have six times as many outcomes?</p>
+<p>All you need is multiplication and division. By the end you should be able to explain which outcomes count twice and choose a formula yourself.</p>
+<h4>1 · Build a selection</h4>
+<p>Tap a name or drag it into a place. Select a filled place to clear it. Try swapping the first two people, then change the rule. Each person can appear only once.</p>
+<div class="line" id="people"></div>
+<div class="line" id="rules"><button type="button">Assign roles</button><button type="button">Choose a team</button></div>
+<div class="line" id="places"></div>
+<div class="line"><button id="swap2">Swap first two</button><button id="restore3">Reset</button></div>
+<div class="panel" aria-live="polite" id="countout"></div>
+<h4>2 · When do we add? When do we multiply?</h4>
+<p>For one host, choose from two first-year students or three second-year students. The lists do not overlap, so add them. There are <strong>2 + 3 = 5</strong> choices. If one name appeared on both lists, we would have counted that person twice.</p>
+<p>For three jobs, follow a sequence of choices. Each of the five hosts can work with four different writers. Each pair can work with three different editors. That gives <strong>5 × 4 × 3 = 60</strong> assignments. We multiply because every path has the same number of choices at each stage.</p>
+<details><summary>Why do factorials appear? Why is 0! equal to 1?</summary>
+<p>Arrange all five people in a line. Fill one position at a time. There are 5 × 4 × 3 × 2 × 1 = 120 arrangements, written 5!. Once everyone is seated there is exactly one way to finish the arrangement of the remaining zero people — leave it empty. This gives 0! = 1 and keeps 1! = 1 × 0! consistent.</p>
+<p>For three roles, stop after three factors. Dividing 5! by 2! cancels the two unused positions. In general, an ordered selection of r distinct items from n gives P(n,r) = n! / (n−r)!.</p></details>
+<h4>3 · Why divide by six?</h4>
+<p>Take any team of three. Each of its three members could host, either of the other two could write, and the last person edits. That makes 3! = 6 assignments per team. Every team occurs equally often, so dividing 60 by 6 counts each team once. This gives <strong>C(n,r) = P(n,r) / r!</strong>.</p>
+<details><summary>What changes when repeats are allowed?</summary>
+<p>With five symbols and three positions, a code has 5 × 5 × 5 = 125 possibilities. A bag of three sweets chosen from five flavors has no order. Dividing by six would fail. ABC has six orders, AAB has three and AAA has one.</p>
+<p>Instead, arrange three dots and four dividers. The four dividers create five flavor bins. For example, <strong>••|•|||</strong> means two of the first flavor and one of the second. Pick the three dot positions out of seven. There are C(7,3) = 35 bags, or C(n+r−1,r) in general for n positive.</p></details>
+<details><summary>Worked example · Sixteen guests and a room restriction</summary>
+<p>Adapted from Homework 1, question 1a. Assign 16 distinct guests to 16 numbered rooms, one per room. One guest may use only 13 rooms.</p>
+<p>Place that guest first so the number of choices is known. Each of 13 room choices leaves 15 guests free to fill 15 rooms in 15! ways. The total is <strong>13 × 15!</strong>. Check by subtracting the arrangements with that guest in one of three forbidden rooms from all arrangements. We get 16! − 3 × 15! = 13 × 15!.</p>
+<p>Multiplying by 16! after choosing the first room would assign the restricted guest twice.</p></details>
+<h4>4 · Try it with a hint</h4>
+<p>Choose two lab partners from six volunteers. There are 6 × 5 = 30 ordered pairs. How many different teams are there?</p>
+<details><summary>Hint</summary>Write Ana–Ben and Ben–Ana on two slips. Would they bring different people to the lab?</details>
+<div class="line" id="pair"><button>30</button><button>15</button><button>36</button></div><output id="pairmsg"></output>
+<h4>5 · Apply it in a new setting</h4>
+<p>A café sells four tea varieties. You buy two packets and may choose the same variety twice. How many different purchases can you make? Predict the answer before checking.</p>
+<div class="line" id="tea"><button>6</button><button>16</button><button>10</button><button>8</button></div><output id="teamsg"></output>
+<p><strong>Before using the calculator</strong> ask whether exchanging two choices changes the outcome and whether the same item can appear twice. Try n = 5 and r = 3 below. Can you match 60, 10, 125 and 35 to their stories?</p>
+<button onclick="switchProbTab('prob-quiz');startProbQuiz(1)">Take the Week 1 quiz →</button>
+</article>
+<script>
+(()=>{
+ const el=id=>document.getElementById(id),names=['Ana','Ben','Cal','Dee','Eli']
+ let seats=[0,1,2],roles=true
+ function place(i,j){
+  const old=seats.indexOf(i)
+  if(old>=0)seats[old]=seats[j]
+  seats[j]=i;paint()
+ }
+ function drag(b,i){b.draggable=true;b.ondragstart=e=>e.dataTransfer.setData('text/plain',String(i))}
+ function paint(){
+  const filled=seats.filter(i=>i!==null),left=3-filled.length
+  Array.from(el('rules').children).forEach((b,i)=>b.setAttribute('aria-pressed',roles===(i===0)))
+  Array.from(el('people').children).forEach((b,i)=>b.setAttribute('aria-pressed',filled.includes(i)))
+  el('places').replaceChildren()
+  seats.forEach((i,j)=>{
+   const b=document.createElement('button');b.className='slot'
+   b.innerHTML='<small>'+(roles?['Host','Writer','Editor'][j]:'Member')+'</small>'+(i===null?'＋':names[i])
+   if(i!==null)drag(b,i)
+   b.onclick=()=>{seats[j]=null;paint()}
+   b.ondragover=e=>e.preventDefault()
+   b.ondrop=e=>{e.preventDefault();const v=e.dataTransfer.getData('text/plain');if(/^[0-4]$/.test(v))place(+v,j)}
+   el('places').append(b)
+  })
+  const out=el('countout')
+  if(left){out.textContent='Choose '+left+' more. '+(5-filled.length)+' people are still available.';return}
+  const [a,b,c]=filled.map(i=>names[i][0]),orders=[a+b+c,a+c+b,b+a+c,b+c+a,c+a+b,c+b+a]
+  out.innerHTML='<small>'+(roles?'5 × 4 × 3':'60 ÷ (3 × 2 × 1)')+'</small><strong class="count">'+(roles?'60 role assignments':'10 teams')+'</strong><p>'+(roles?'Each ordering gives different jobs. Your assignment is highlighted.':'These six orders describe one team. Swapping people keeps the same team.')+'</p><div class="line">'+orders.sort().map(x=>'<span class="chip '+(!roles||x===a+b+c?'on':'')+'">'+x+'</span>').join('')+'</div>'
+ }
+ names.forEach((name,i)=>{
+  const b=document.createElement('button');b.textContent=name;drag(b,i)
+  b.onclick=()=>{let j=seats.indexOf(i);if(j>=0){seats[j]=null;paint()}else place(i,seats.includes(null)?seats.indexOf(null):2)}
+  el('people').append(b)
+ })
+ Array.from(el('rules').children).forEach((b,i)=>b.onclick=()=>{roles=!i;paint()})
+ el('swap2').onclick=()=>{[seats[0],seats[1]]=[seats[1],seats[0]];paint()}
+ el('restore3').onclick=()=>{seats=[0,1,2];roles=true;paint()}
+ function feedback(id,text){Array.from(el(id).children).forEach((b,i)=>b.onclick=()=>{el(id+'msg').textContent=text[i]})}
+ feedback('pair',['30 counts both orders of every pair. How many times does each team appear?','Correct. Every pair occurs twice, so 30 ÷ 2 = 15.','36 allows someone to be their own partner. Only five choices remain after the first.'])
+ feedback('tea',['Six counts only mixed pairs. Add four matching pairs.','16 distinguishes green–black from black–green. They are the same purchase.','Correct. Four matching pairs plus six mixed pairs give 10. Equivalently, C(5,2) = 10.','Dividing 16 by two also halves the four matching pairs. Only the 12 mixed orders need pairing.'])
+ paint()
+})()
+</script>
                             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                                 <!-- Calculator -->
                                 <div class="bg-slate-900 border border-slate-800/80 rounded-2xl p-6">
@@ -2204,7 +2279,7 @@
                                 <!-- WK 1 -->
                                 <div class="bg-slate-900 border border-indigo-800/40 rounded-2xl overflow-hidden">
                                     <button class="prob-week-header w-full flex items-center justify-between p-5 text-left hover:bg-slate-800/40 transition-all" onclick="toggleProbWeek(this)">
-                                        <div class="flex items-center gap-4"><span class="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-extrabold text-sm flex items-center justify-center shrink-0">01</span><div><h3 class="font-bold text-slate-100 text-sm">Combinatorics — קומבינטוריקה</h3><div class="flex flex-wrap gap-1.5 mt-1"><span class="text-[10px] bg-indigo-500/10 text-indigo-400 px-2 py-0.5 rounded-full">Permutations</span><span class="text-[10px] bg-indigo-500/10 text-indigo-400 px-2 py-0.5 rounded-full">Combinations</span><span class="text-[10px] bg-indigo-500/10 text-indigo-400 px-2 py-0.5 rounded-full">Counting Rules</span></div></div></div>
+                                        <div class="flex items-center gap-4"><span class="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-extrabold text-sm flex items-center justify-center shrink-0">01</span><div><h3 class="font-bold text-slate-100 text-sm">Combinatorics</h3><div class="flex flex-wrap gap-1.5 mt-1"><span class="text-[10px] bg-indigo-500/10 text-indigo-400 px-2 py-0.5 rounded-full">Permutations</span><span class="text-[10px] bg-indigo-500/10 text-indigo-400 px-2 py-0.5 rounded-full">Combinations</span><span class="text-[10px] bg-indigo-500/10 text-indigo-400 px-2 py-0.5 rounded-full">Counting Rules</span></div></div></div>
                                         <svg class="week-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                                     </button>
                                     <div class="prob-week-body"><div class="px-5 pb-5 border-t border-slate-800/60">
@@ -2276,7 +2351,7 @@
                                 <!-- WK 2 -->
                                 <div class="bg-slate-900 border border-indigo-800/40 rounded-2xl overflow-hidden">
                                     <button class="prob-week-header w-full flex items-center justify-between p-5 text-left hover:bg-slate-800/40 transition-all" onclick="toggleProbWeek(this)">
-                                        <div class="flex items-center gap-4"><span class="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-extrabold text-sm flex items-center justify-center shrink-0">02</span><div><h3 class="font-bold text-slate-100 text-sm">Basic Probability &amp; Set Theory — הסתברות בסיסית</h3><div class="flex flex-wrap gap-1.5 mt-1"><span class="text-[10px] bg-indigo-500/10 text-indigo-400 px-2 py-0.5 rounded-full">Sample Space</span><span class="text-[10px] bg-indigo-500/10 text-indigo-400 px-2 py-0.5 rounded-full">Kolmogorov Axioms</span><span class="text-[10px] bg-indigo-500/10 text-indigo-400 px-2 py-0.5 rounded-full">Inclusion-Exclusion</span></div></div></div>
+                                        <div class="flex items-center gap-4"><span class="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-extrabold text-sm flex items-center justify-center shrink-0">02</span><div><h3 class="font-bold text-slate-100 text-sm">Basic Probability &amp; Set Theory</h3><div class="flex flex-wrap gap-1.5 mt-1"><span class="text-[10px] bg-indigo-500/10 text-indigo-400 px-2 py-0.5 rounded-full">Sample Space</span><span class="text-[10px] bg-indigo-500/10 text-indigo-400 px-2 py-0.5 rounded-full">Kolmogorov Axioms</span><span class="text-[10px] bg-indigo-500/10 text-indigo-400 px-2 py-0.5 rounded-full">Inclusion-Exclusion</span></div></div></div>
                                         <svg class="week-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                                     </button>
                                     <div class="prob-week-body"><div class="px-5 pb-5 border-t border-slate-800/60"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4"><div><h4 class="text-xs font-bold text-indigo-400 uppercase tracking-wider mb-3">Key Concepts</h4><ul class="space-y-2 text-xs text-slate-300"><li class="flex items-start gap-2"><span class="text-indigo-400 mt-0.5">▸</span>Sample space $\Omega$, events $A \subseteq \Omega$, probability $P: 2^\Omega \to [0,1]$</li><li class="flex items-start gap-2"><span class="text-indigo-400 mt-0.5">▸</span><strong>Kolmogorov:</strong> $P(\Omega)=1$, $P(A)\geq 0$, $P(A\cup B)=P(A)+P(B)$ if disjoint</li><li class="flex items-start gap-2"><span class="text-indigo-400 mt-0.5">▸</span>Inclusion-Exclusion: $P(A\cup B) = P(A)+P(B)-P(A\cap B)$</li><li class="flex items-start gap-2"><span class="text-indigo-400 mt-0.5">▸</span>Complement: $P(A^c) = 1-P(A)$</li></ul></div><div><h4 class="text-xs font-bold text-indigo-400 uppercase tracking-wider mb-3">Infographic</h4><img src="assets/images/prob_wk2_set_theory.jpg" alt="Probability and Set Theory" class="rounded-xl border border-slate-700 cursor-pointer hover:border-indigo-500 transition-all object-cover w-full h-48" onclick="openLightbox(this.src, 'Probability and Set Theory')" onerror="this.style.display='none'"></div></div>
@@ -2284,7 +2359,7 @@
                                 <!-- WK 3 -->
                                 <div class="bg-slate-900 border border-emerald-800/40 rounded-2xl overflow-hidden">
                                     <button class="prob-week-header w-full flex items-center justify-between p-5 text-left hover:bg-slate-800/40 transition-all" onclick="toggleProbWeek(this)">
-                                        <div class="flex items-center gap-4"><span class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-extrabold text-sm flex items-center justify-center shrink-0">03</span><div><h3 class="font-bold text-slate-100 text-sm">Conditional Probability — הסתברות מותנית</h3><div class="flex flex-wrap gap-1.5 mt-1"><span class="text-[10px] bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded-full">P(A|B)</span><span class="text-[10px] bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded-full">Total Probability</span><span class="text-[10px] bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded-full">Bayes' Theorem</span></div></div></div>
+                                        <div class="flex items-center gap-4"><span class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-extrabold text-sm flex items-center justify-center shrink-0">03</span><div><h3 class="font-bold text-slate-100 text-sm">Conditional Probability</h3><div class="flex flex-wrap gap-1.5 mt-1"><span class="text-[10px] bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded-full">P(A|B)</span><span class="text-[10px] bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded-full">Total Probability</span><span class="text-[10px] bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded-full">Bayes' Theorem</span></div></div></div>
                                         <svg class="week-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                                     </button>
                                     <div class="prob-week-body"><div class="px-5 pb-5 border-t border-slate-800/60"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4"><div><h4 class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-3">Key Concepts</h4><ul class="space-y-2 text-xs text-slate-300"><li class="flex items-start gap-2"><span class="text-emerald-400 mt-0.5">▸</span>$P(A|B) = \frac{P(A\cap B)}{P(B)}$, requires $P(B)>0$</li><li class="flex items-start gap-2"><span class="text-emerald-400 mt-0.5">▸</span>Total Probability: $P(A)=\sum_i P(A|B_i)P(B_i)$ for partition $\{B_i\}$</li><li class="flex items-start gap-2"><span class="text-emerald-400 mt-0.5">▸</span>Bayes: $P(B_i|A)=\frac{P(A|B_i)P(B_i)}{\sum_j P(A|B_j)P(B_j)}$</li><li class="flex items-start gap-2"><span class="text-emerald-400 mt-0.5">▸</span>Prior → Likelihood → Posterior (Bayesian updating)</li></ul></div><div><h4 class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-3">Infographic</h4><img src="assets/images/prob_wk3_conditional.jpg" alt="Conditional Probability" class="rounded-xl border border-slate-700 cursor-pointer hover:border-emerald-500 transition-all object-cover w-full h-48" onclick="openLightbox(this.src, 'Conditional Probability')" onerror="this.style.display='none'"></div></div>
@@ -2300,7 +2375,7 @@
                                 <!-- WK 5 -->
                                 <div class="bg-slate-900 border border-amber-800/40 rounded-2xl overflow-hidden">
                                     <button class="prob-week-header w-full flex items-center justify-between p-5 text-left hover:bg-slate-800/40 transition-all" onclick="toggleProbWeek(this)">
-                                        <div class="flex items-center gap-4"><span class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-400 font-extrabold text-sm flex items-center justify-center shrink-0">05</span><div><h3 class="font-bold text-slate-100 text-sm">Discrete Random Variables — משתנה מקרי חד-ממדי</h3><div class="flex flex-wrap gap-1.5 mt-1"><span class="text-[10px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-full">PMF</span><span class="text-[10px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-full">CDF</span><span class="text-[10px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-full">E[X], Var[X]</span></div></div></div>
+                                        <div class="flex items-center gap-4"><span class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-400 font-extrabold text-sm flex items-center justify-center shrink-0">05</span><div><h3 class="font-bold text-slate-100 text-sm">Discrete Random Variables</h3><div class="flex flex-wrap gap-1.5 mt-1"><span class="text-[10px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-full">PMF</span><span class="text-[10px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-full">CDF</span><span class="text-[10px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-full">E[X], Var[X]</span></div></div></div>
                                         <svg class="week-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                                     </button>
                                     <div class="prob-week-body"><div class="px-5 pb-5 border-t border-slate-800/60"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4"><div><h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-3">Key Concepts</h4><ul class="space-y-2 text-xs text-slate-300"><li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">▸</span>PMF: $p_X(x)=P(X=x)$, $\sum_x p_X(x)=1$</li><li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">▸</span>CDF: $F_X(x)=P(X\leq x)=\sum_{t\leq x}p_X(t)$</li><li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">▸</span>$E[X]=\sum_x x\cdot p_X(x)$, $\text{Var}(X)=E[X^2]-(E[X])^2$</li><li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">▸</span>LOTUS: $E[g(X)]=\sum_x g(x)\cdot p_X(x)$</li></ul></div><div><h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-3">Infographic</h4><img src="assets/images/prob_wk5_discrete_rv.jpg" alt="Discrete RV" class="rounded-xl border border-slate-700 cursor-pointer hover:border-amber-500 transition-all object-cover w-full h-48" onclick="openLightbox(this.src, 'Discrete Random Variables')" onerror="this.style.display='none'"></div></div>
@@ -2308,7 +2383,7 @@
                                 <!-- WK 6 -->
                                 <div class="bg-slate-900 border border-amber-800/40 rounded-2xl overflow-hidden">
                                     <button class="prob-week-header w-full flex items-center justify-between p-5 text-left hover:bg-slate-800/40 transition-all" onclick="toggleProbWeek(this)">
-                                        <div class="flex items-center gap-4"><span class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-400 font-extrabold text-sm flex items-center justify-center shrink-0">06</span><div><h3 class="font-bold text-slate-100 text-sm">Discrete Distributions — התפלגויות בדידות</h3><div class="flex flex-wrap gap-1.5 mt-1"><span class="text-[10px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-full">Bernoulli</span><span class="text-[10px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-full">Binomial</span><span class="text-[10px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-full">Geometric</span><span class="text-[10px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-full">Poisson</span></div></div></div>
+                                        <div class="flex items-center gap-4"><span class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-400 font-extrabold text-sm flex items-center justify-center shrink-0">06</span><div><h3 class="font-bold text-slate-100 text-sm">Discrete Distributions</h3><div class="flex flex-wrap gap-1.5 mt-1"><span class="text-[10px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-full">Bernoulli</span><span class="text-[10px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-full">Binomial</span><span class="text-[10px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-full">Geometric</span><span class="text-[10px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-full">Poisson</span></div></div></div>
                                         <svg class="week-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                                     </button>
                                     <div class="prob-week-body"><div class="px-5 pb-5 border-t border-slate-800/60"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4"><div><h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-3">Key Concepts</h4><ul class="space-y-2 text-xs text-slate-300"><li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">▸</span><strong>Bernoulli(p):</strong> $P(X=1)=p$, $E[X]=p$, $\text{Var}=p(1-p)$</li><li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">▸</span><strong>Binomial(n,p):</strong> $P(X=k)=\binom{n}{k}p^k(1-p)^{n-k}$, $E[X]=np$</li><li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">▸</span><strong>Geometric(p):</strong> $P(X=k)=(1-p)^{k-1}p$, $E[X]=1/p$, memoryless!</li><li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">▸</span><strong>Poisson(λ):</strong> $P(X=k)=e^{-\lambda}\lambda^k/k!$, $E[X]=\text{Var}=\lambda$</li></ul></div><div><h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-3">Infographic</h4><img src="assets/images/prob_wk6_distributions.jpg" alt="Discrete Distributions" class="rounded-xl border border-slate-700 cursor-pointer hover:border-amber-500 transition-all object-cover w-full h-48" onclick="openLightbox(this.src, 'Discrete Distributions')" onerror="this.style.display='none'"></div></div>
@@ -2324,7 +2399,7 @@
                                 <!-- WK 8 -->
                                 <div class="bg-slate-900 border border-rose-800/40 rounded-2xl overflow-hidden">
                                     <button class="prob-week-header w-full flex items-center justify-between p-5 text-left hover:bg-slate-800/40 transition-all" onclick="toggleProbWeek(this)">
-                                        <div class="flex items-center gap-4"><span class="w-10 h-10 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-extrabold text-sm flex items-center justify-center shrink-0">08</span><div><h3 class="font-bold text-slate-100 text-sm">Continuous Random Variables — משתנה מקרי רציף</h3><div class="flex flex-wrap gap-1.5 mt-1"><span class="text-[10px] bg-rose-500/10 text-rose-400 px-2 py-0.5 rounded-full">PDF</span><span class="text-[10px] bg-rose-500/10 text-rose-400 px-2 py-0.5 rounded-full">Normal Distribution</span><span class="text-[10px] bg-rose-500/10 text-rose-400 px-2 py-0.5 rounded-full">Z-Score</span></div></div></div>
+                                        <div class="flex items-center gap-4"><span class="w-10 h-10 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-extrabold text-sm flex items-center justify-center shrink-0">08</span><div><h3 class="font-bold text-slate-100 text-sm">Continuous Random Variables</h3><div class="flex flex-wrap gap-1.5 mt-1"><span class="text-[10px] bg-rose-500/10 text-rose-400 px-2 py-0.5 rounded-full">PDF</span><span class="text-[10px] bg-rose-500/10 text-rose-400 px-2 py-0.5 rounded-full">Normal Distribution</span><span class="text-[10px] bg-rose-500/10 text-rose-400 px-2 py-0.5 rounded-full">Z-Score</span></div></div></div>
                                         <svg class="week-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                                     </button>
                                     <div class="prob-week-body"><div class="px-5 pb-5 border-t border-slate-800/60"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4"><div><h4 class="text-xs font-bold text-rose-400 uppercase tracking-wider mb-3">Key Concepts</h4><ul class="space-y-2 text-xs text-slate-300"><li class="flex items-start gap-2"><span class="text-rose-400 mt-0.5">▸</span>PDF: $f_X(x)\geq 0$, $\int_{-\infty}^{\infty}f_X(x)dx=1$, $P(a\leq X\leq b)=\int_a^b f_X(x)dx$</li><li class="flex items-start gap-2"><span class="text-rose-400 mt-0.5">▸</span>CDF: $F_X(x)=\int_{-\infty}^x f_X(t)dt$, $f_X(x)=F_X'(x)$</li><li class="flex items-start gap-2"><span class="text-rose-400 mt-0.5">▸</span><strong>Normal $\mathcal{N}(\mu,\sigma^2)$:</strong> $f(x)=\frac{1}{\sigma\sqrt{2\pi}}e^{-(x-\mu)^2/2\sigma^2}$</li><li class="flex items-start gap-2"><span class="text-rose-400 mt-0.5">▸</span>Standardize: $Z=\frac{X-\mu}{\sigma}\sim\mathcal{N}(0,1)$; 68-95-99.7 rule</li></ul></div><div><h4 class="text-xs font-bold text-rose-400 uppercase tracking-wider mb-3">Infographic</h4><img src="assets/images/prob_wk8_normal.jpg" alt="Normal Distribution" class="rounded-xl border border-slate-700 cursor-pointer hover:border-rose-500 transition-all object-cover w-full h-48" onclick="openLightbox(this.src, 'Normal Distribution Properties')" onerror="this.style.display='none'"></div></div></div>
@@ -2340,7 +2415,7 @@
                                 <!-- WK 10 -->
                                 <div class="bg-slate-900 border border-rose-800/40 rounded-2xl overflow-hidden">
                                     <button class="prob-week-header w-full flex items-center justify-between p-5 text-left hover:bg-slate-800/40 transition-all" onclick="toggleProbWeek(this)">
-                                        <div class="flex items-center gap-4"><span class="w-10 h-10 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-extrabold text-sm flex items-center justify-center shrink-0">10</span><div><h3 class="font-bold text-slate-100 text-sm">2D Random Variables — משתנה מקרי דו-מימדי</h3><div class="flex flex-wrap gap-1.5 mt-1"><span class="text-[10px] bg-rose-500/10 text-rose-400 px-2 py-0.5 rounded-full">Joint CDF</span><span class="text-[10px] bg-rose-500/10 text-rose-400 px-2 py-0.5 rounded-full">Conditional Dist.</span></div></div></div>
+                                        <div class="flex items-center gap-4"><span class="w-10 h-10 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-extrabold text-sm flex items-center justify-center shrink-0">10</span><div><h3 class="font-bold text-slate-100 text-sm">2D Random Variables</h3><div class="flex flex-wrap gap-1.5 mt-1"><span class="text-[10px] bg-rose-500/10 text-rose-400 px-2 py-0.5 rounded-full">Joint CDF</span><span class="text-[10px] bg-rose-500/10 text-rose-400 px-2 py-0.5 rounded-full">Conditional Dist.</span></div></div></div>
                                         <svg class="week-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                                     </button>
                                     <div class="prob-week-body"><div class="px-5 pb-5 border-t border-slate-800/60"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4"><div><h4 class="text-xs font-bold text-rose-400 uppercase tracking-wider mb-3">Key Concepts</h4><ul class="space-y-2 text-xs text-slate-300"><li class="flex items-start gap-2"><span class="text-rose-400 mt-0.5">▸</span>Joint CDF: $F_{X,Y}(x,y)=P(X\leq x, Y\leq y)$</li><li class="flex items-start gap-2"><span class="text-rose-400 mt-0.5">▸</span>Joint PDF: $f_{X,Y}(x,y)=\frac{\partial^2 F_{X,Y}}{\partial x\,\partial y}$</li><li class="flex items-start gap-2"><span class="text-rose-400 mt-0.5">▸</span>Conditional PDF: $f_{X|Y}(x|y)=\frac{f_{X,Y}(x,y)}{f_Y(y)}$</li><li class="flex items-start gap-2"><span class="text-rose-400 mt-0.5">▸</span>$E[XY]=\int\!\int xy\cdot f_{X,Y}(x,y)\,dx\,dy$</li></ul></div><div><h4 class="text-xs font-bold text-rose-400 uppercase tracking-wider mb-3">Infographic</h4><img src="assets/images/prob_wk10_joint.jpg" alt="Joint Probability Distribution" class="rounded-xl border border-slate-700 cursor-pointer hover:border-rose-500 transition-all object-cover w-full h-48" onclick="openLightbox(this.src, 'Joint Probability Distribution')" onerror="this.style.display='none'"></div></div></div>
@@ -2348,7 +2423,7 @@
                                 <!-- WK 11 -->
                                 <div class="bg-slate-900 border border-violet-800/40 rounded-2xl overflow-hidden">
                                     <button class="prob-week-header w-full flex items-center justify-between p-5 text-left hover:bg-slate-800/40 transition-all" onclick="toggleProbWeek(this)">
-                                        <div class="flex items-center gap-4"><span class="w-10 h-10 rounded-xl bg-violet-500/20 border border-violet-500/40 text-violet-400 font-extrabold text-sm flex items-center justify-center shrink-0">11</span><div><h3 class="font-bold text-slate-100 text-sm">Total Expectation &amp; Conditional Expectation — תוחלת שלמה</h3><div class="flex flex-wrap gap-1.5 mt-1"><span class="text-[10px] bg-violet-500/10 text-violet-400 px-2 py-0.5 rounded-full">Law of Total Expectation</span><span class="text-[10px] bg-violet-500/10 text-violet-400 px-2 py-0.5 rounded-full">Covariance</span></div></div></div>
+                                        <div class="flex items-center gap-4"><span class="w-10 h-10 rounded-xl bg-violet-500/20 border border-violet-500/40 text-violet-400 font-extrabold text-sm flex items-center justify-center shrink-0">11</span><div><h3 class="font-bold text-slate-100 text-sm">Total Expectation &amp; Conditional Expectation</h3><div class="flex flex-wrap gap-1.5 mt-1"><span class="text-[10px] bg-violet-500/10 text-violet-400 px-2 py-0.5 rounded-full">Law of Total Expectation</span><span class="text-[10px] bg-violet-500/10 text-violet-400 px-2 py-0.5 rounded-full">Covariance</span></div></div></div>
                                         <svg class="week-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                                     </button>
                                     <div class="prob-week-body"><div class="px-5 pb-5 border-t border-slate-800/60"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4"><div><h4 class="text-xs font-bold text-violet-400 uppercase tracking-wider mb-3">Key Concepts</h4><ul class="space-y-2 text-xs text-slate-300"><li class="flex items-start gap-2"><span class="text-violet-400 mt-0.5">▸</span>Conditional Expectation: $E[X|Y=y]=\sum_x x\cdot p_{X|Y}(x|y)$</li><li class="flex items-start gap-2"><span class="text-violet-400 mt-0.5">▸</span>Law of Total Expectation: $E[X]=E[E[X|Y]]$</li><li class="flex items-start gap-2"><span class="text-violet-400 mt-0.5">▸</span>Law of Total Variance: $\text{Var}(X)=E[\text{Var}(X|Y)]+\text{Var}(E[X|Y])$</li><li class="flex items-start gap-2"><span class="text-violet-400 mt-0.5">▸</span>Covariance: $\text{Cov}(X,Y)=E[XY]-E[X]E[Y]$</li></ul></div><div><h4 class="text-xs font-bold text-violet-400 uppercase tracking-wider mb-3">Infographic</h4><img src="assets/images/prob_wk11_covariance.jpg" alt="Covariance and Correlation" class="rounded-xl border border-slate-700 cursor-pointer hover:border-violet-500 transition-all object-cover w-full h-48" onclick="openLightbox(this.src, 'Covariance and Correlation')" onerror="this.style.display='none'"></div></div></div>
@@ -2466,7 +2541,7 @@
                                             <div class="bg-amber-500/10 p-2 rounded-lg text-amber-400 shrink-0 text-sm leading-none">🎲</div>
                                             <div class="text-xs space-y-1">
                                                 <span class="font-bold text-amber-300 block">Probability AI Tutor</span>
-                                                <p class="text-slate-300 leading-relaxed">שלום! I'm your probability tutor for מבוא להסתברות. Ask me about any topic — combinatorics, Bayes' theorem, distributions, expected value, or specific problems from your homework!</p>
+                                                <p class="text-slate-300 leading-relaxed">Hello! I'm your probability tutor for Introduction to Probability. Ask me about any topic — combinatorics, Bayes' theorem, distributions, expected value, or specific problems from your homework!</p>
                                             </div>
                                         </div>
                                     </div>
@@ -2612,6 +2687,7 @@
 
         // --- GEMINI API CALL HANDLER WITH EXPONENTIAL BACKOFF ---
         async function callGemini(prompt, systemInstruction = "") {
+            systemInstruction += " Answer in English only.";
             const apiKey = localStorage.getItem('gemini_api_key') || "";
             if (!apiKey) {
                 throw new Error("Please enter your Gemini API key first in the AI Tutor tab.");
@@ -4128,380 +4204,12 @@
         }
 
         // ═══════════════════════════════════════════════════════════════════
-        // HEBREW i18n — FULL TRANSLATION SYSTEM
-        // ═══════════════════════════════════════════════════════════════════
-        const i18n = {
-            en: {
-                // Sidebar nav
-                subtitle:       "Digital Hardware & Logic Design Interactive Companion",
-                nav_simulators: "Simulators & Tools",
-                nav_bases:      "Bases & Arithmetic",
-                nav_gates:      "Logic Gate Sandbox",
-                nav_kmaps:      "Karnaugh Map Minimizer",
-                nav_flipflops:  "Synchronous Flip-Flops",
-                nav_weekly:     "📅 Weekly Hub",
-                nav_revision:   "Revision & Practice",
-                nav_flashcards: "Smart Flashcards",
-                nav_quiz:       "Recitation Quiz Arena",
-                nav_ai:         "✨ Intelligent Copilot",
-                nav_ai_tutor:   "✨ AI Tutor & Lab",
-                quick_fact:     "Quick Fact",
-                next_tip:       "Next Tip →",
-            },
-            he: {
-                // Sidebar nav
-                subtitle:       "מעבדת למידה אינטראקטיבית — לוגיקה דיגיטלית וחומרה",
-                nav_simulators: "סימולטורים וכלים",
-                nav_bases:      "בסיסים ואריתמטיקה",
-                nav_gates:      "ארגז חול — שערים לוגיים",
-                nav_kmaps:      "מינימיזציה — מפת קרנו",
-                nav_flipflops:  "פליפ-פלופים סינכרוניים",
-                nav_weekly:     "📅 מרכז שבועי",
-                nav_revision:   "חזרה ותרגול",
-                nav_flashcards: "כרטיסיות חכמות",
-                nav_quiz:       "ארנת חידונים",
-                nav_ai:         "✨ עוזר AI",
-                nav_ai_tutor:   "✨ מדריך AI",
-                quick_fact:     "עובדה מהירה",
-                next_tip:       "טיפ הבא ←",
-            }
-        };
-
-        // ─── Selector-based text map for ALL module content ────────────────
-        // Format: [ cssSelector, english text, hebrew text ]
-        const CONTENT_TRANSLATIONS = [
-            // ── MODULE 1: BASES ─────────────────────────────────────────────
-            ['#tab-content-bases h2',
-                'Number Representation & Arithmetic',
-                'ייצוג מספרים ואריתמטיקה'],
-            ['#tab-content-bases > div:first-child > p',
-                'Computers process data as binary digits. Signed integers are represented using different strategies like Sign-Magnitude, 1\'s Complement, and 2\'s Complement. Learn how negative values and operational overflows are computed under the hood.',
-                'מחשבים מעבדים נתונים כספרות בינאריות. מספרים שלמים מיוצגים בשיטות שונות: Sign-Magnitude, משלים 1 ומשלים 2. למד כיצד מחושבים ערכים שליליים וגלישות.'],
-
-            // ── MODULE 2: GATES ──────────────────────────────────────────────
-            ['#tab-content-gates h2',
-                'Visual Logic Gate Sandbox',
-                'ארגז חול — שערים לוגיים ויזואליים'],
-            ['#tab-content-gates > div:first-child > p',
-                'Build and test combinational circuits in real-time. Select inputs for each gate, combine gate outputs, and explore the complete Boolean truth table.',
-                'בנה ובחן מעגלים קומבינטוריים בזמן אמת. בחר כניסות לכל שער, שלב יציאות, וחקור את טבלת האמת הבוליאנית המלאה.'],
-
-            // ── MODULE 3: KMAPS ──────────────────────────────────────────────
-            ['#tab-content-kmaps h2',
-                'Interactive 4-Variable Karnaugh Map',
-                'מפת קרנו אינטראקטיבית — 4 משתנים'],
-            ['#tab-content-kmaps > div:first-child > p',
-                'Click cells to toggle between 0, 1, and Don\'t Care (X). The solver automatically identifies maximal groupings and derives the minimized Boolean expression.',
-                'לחץ על תאים כדי להחליף בין 0, 1 ו-X (don\'t care). הסולבר מזהה אוטומטית קבוצות מקסימליות ומפיק את הביטוי הבוליאני המינימלי.'],
-
-            // ── MODULE 4: FLIP-FLOPS ─────────────────────────────────────────
-            ['#tab-content-flipflops h2',
-                'Synchronous Memory Units (Flip-Flops)',
-                'יחידות זיכרון סינכרוניות (פליפ-פלופ)'],
-            ['#tab-content-flipflops > div:first-child > p',
-                'Investigate how systems transition states. Set input parameters, click the Trigger Rising Clock Edge button, and watch state variables Q(t) update dynamically.',
-                'חקור מעברי מצב. הגדר פרמטרי כניסה, לחץ על "הפעל פולס שעון" וצפה כיצד Q(t) מתעדכן בזמן אמת.'],
-
-            // ── MODULE 5: FLASHCARDS ─────────────────────────────────────────
-            ['#tab-content-flashcards h2',
-                'TAU Revision Flashcards',
-                'כרטיסיות חזרה — אוניברסיטת תל אביב'],
-            ['#tab-content-flashcards > div:first-child > div > p',
-                'Tap a card to flip it and reveal the definition. Filter by week to focus your revision.',
-                'לחץ על כרטיסייה כדי להפוך ולגלות את ההגדרה. סנן לפי שבוע להתמקדות בחומר.'],
-
-            // ── MODULE 6: QUIZ ───────────────────────────────────────────────
-            ['#tab-content-quiz h2',
-                'Recitations Practice Arena',
-                'זירת תרגול — תרגילים'],
-            ['#tab-content-quiz > div:first-child > div > p',
-                'Test your mastery of TAU Spring 2025 materials. Filter by week to practice specific topics.',
-                'בחן את שליטתך בחומר קורס אביב 2025. סנן לפי שבוע לתרגול נושאים ספציפיים.'],
-
-            // ── MODULE 7: AI TUTOR ───────────────────────────────────────────
-            ['#tab-content-ai-chat h2',
-                '✨ LogiCraft AI Tutor & Lab Copilot',
-                '✨ מדריך AI — לוגיקרפט'],
-            ['#tab-content-ai-chat > div:first-child > p',
-                'Ask anything about digital logic design — uses Chrome Built-in AI (Gemini Nano) when available, or a smart course-content search engine powered by the 72 flashcards and all quiz explanations built into this page. No API key needed.',
-                'שאל כל שאלה על לוגיקה דיגיטלית — משתמש ב-Gemini Nano מובנה בכרום כשזמין, או במנוע חיפוש חכם המבוסס על 72 כרטיסיות ועל כל הסברי החידון. ללא מפתח API.'],
-
-            // ── MODULE 8: WEEKLY HUB ─────────────────────────────────────────
-            ['#tab-content-weekly h2',
-                '📅 Weekly Course Hub',
-                '📅 מרכז הקורס השבועי'],
-            ['#tab-content-weekly > div:first-child > p',
-                'Complete 12-week curriculum for Introduction to Digital Logic & Hardware Design — TAU Spring 2025. Click any week to expand infographics, key concepts, and topics covered.',
-                'תכנית לימודים מלאה של 12 שבועות — מבוא ללוגיקה דיגיטלית ועיצוב חומרה, אוניברסיטת תל אביב אביב 2025. לחץ על שבוע להרחבה.'],
-
-            // ── FLASHCARD FILTER BUTTONS ─────────────────────────────────────
-            ['#fc-filter-all', 'All Weeks', 'כל השבועות'],
-
-            // ── QUIZ FILTER BUTTONS ──────────────────────────────────────────
-            ['#qz-filter-all', 'All Weeks', 'כל השבועות'],
-
-            // ── QUIZ BUTTONS ─────────────────────────────────────────────────
-            ['button[onclick="restartQuiz()"]', 'Restart Quiz', 'התחל מחדש'],
-            ['#btn-next-question', 'Submit Answer', 'שלח תשובה'],
-
-            // ── FLASHCARD RESET BUTTON ───────────────────────────────────────
-            ['button[onclick="resetFlashcards()"]', 'Reset All', 'אפס הכל'],
-
-            // ── SEEN / TOTAL LABELS ──────────────────────────────────────────
-            ['#tab-content-flashcards .text-\\[10px\\].text-slate-400.block[class*="Seen"]', 'Seen', 'נראה'],
-
-            // ── AI CHAT PRESET LABELS ────────────────────────────────────────
-            ['#tab-content-ai-chat h3', 'Syllabus Preset Prompts', 'נושאי מבחן — פקודות מהירות'],
-            ['#tab-content-ai-chat h3 + p', 'Click to instantly challenge the AI on key exam topics:', 'לחץ להעמדת AI בנושאי מבחן מרכזיים:'],
-
-            // ── AI ENGINE STATUS ─────────────────────────────────────────────
-            ['#tab-content-ai-chat details > summary',
-                'Optional: Add Gemini API Key for full cloud AI (currently not required)',
-                'אופציונלי: הוסף מפתח API של Gemini ל-AI ענן (לא נדרש כרגע)'],
-
-            // ── WEEKLY HUB BADGES ────────────────────────────────────────────
-        ];
-
-        // Placeholder translations (for input elements)
-        const PLACEHOLDER_TRANSLATIONS = [
-            ['#ai-chat-input',
-                'Ask: What is metastability? / Explain NAND completeness...',
-                'שאל: מה זה מטסטביליות? / הסבר שלמות NAND...'],
-        ];
-
-        function applyTranslations(lang) {
-            // 1. Apply data-i18n sidebar translations
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (i18n[lang] && i18n[lang][key]) {
-                    el.textContent = i18n[lang][key];
-                }
-            });
-
-            // 2. Apply selector-based content translations
-            CONTENT_TRANSLATIONS.forEach(([selector, en, he]) => {
-                try {
-                    const el = document.querySelector(selector);
-                    if (el) {
-                        // Only update textContent if it roughly matches — avoid clobbering dynamic content
-                        const curr = el.textContent.trim().slice(0, 40);
-                        const target = lang === 'he' ? he : en;
-                        el.textContent = target;
-                    }
-                } catch(e) { /* ignore invalid selectors */ }
-            });
-
-            // 3. Placeholder translations
-            PLACEHOLDER_TRANSLATIONS.forEach(([selector, en, he]) => {
-                try {
-                    const el = document.querySelector(selector);
-                    if (el) el.placeholder = lang === 'he' ? he : en;
-                } catch(e) {}
-            });
-
-            // 4. All "Week N" filter buttons stay unchanged (numbers are universal)
-            // 5. Update Seen/Total counter labels
-            const seenLabels = document.querySelectorAll('#tab-content-flashcards .text-\\[10px\\].uppercase');
-            seenLabels.forEach(el => {
-                if (el.textContent.trim() === 'Seen' || el.textContent.trim() === 'נראה') {
-                    el.textContent = lang === 'he' ? 'נראה' : 'Seen';
-                }
-                if (el.textContent.trim() === 'Total' || el.textContent.trim() === 'סה"כ') {
-                    el.textContent = lang === 'he' ? 'סה"כ' : 'Total';
-                }
-            });
-
-            // 6. Course switcher label
-            const dldBtn = document.getElementById('course-btn-dld');
-            const probBtn = document.getElementById('course-btn-prob');
-            if (dldBtn) dldBtn.textContent = lang === 'he' ? '⚡ לוגיקה דיגיטלית' : '⚡ Digital Logic';
-            if (probBtn) probBtn.textContent = lang === 'he' ? '🎲 הסתברות' : '🎲 Probability';
-
-            // 7. AI engine status badges
-            const aiBadge = document.getElementById('ai-badge-engine');
-            // (don't overwrite — it changes dynamically based on detected engine)
-
-            // 8. AI chat welcome message
-            const chatLog = document.getElementById('ai-chat-log');
-            if (chatLog) {
-                const welcome = chatLog.querySelector('p.text-slate-300');
-                if (welcome && (welcome.textContent.includes('שלום') || welcome.textContent.includes("ready to help"))) {
-                    welcome.textContent = lang === 'he'
-                        ? 'שלום! אני כאן לעזור לך לשלוט בלוגיקה דיגיטלית. שאל שאלות על K-Map, FSM, פליפ-פלופ, 8086 ועוד — ללא מפתח API.'
-                        : 'שלום! I\'m ready to help you master Digital Logic Design. I can explain concepts, answer quiz-style questions, and walk you through K-Maps, FSMs, and more — no API key required.';
-                }
-            }
-
-            // 9. "Seen" / "Total" counter spans
-            const seenSpanLabel = document.querySelector('#tab-content-flashcards span.text-\\[10px\\].text-slate-400.block.font-bold.uppercase.tracking-wider');
-            // handled via broad selector above
-
-            // 10. TAU badge in header
-            const tauBadge = document.querySelector('header span.text-xs.bg-slate-800.text-slate-300');
-            if (tauBadge && tauBadge.querySelector('span.bg-emerald-500')) {
-                // keep as-is — course badge
-            }
-        }
-
-        // ─── UPDATED RTL TOGGLE ───────────────────────────────────────────
-        function toggleRTL() {
-            const html = document.documentElement;
-            const isRTL = html.getAttribute('dir') === 'rtl';
-            const newDir = isRTL ? 'ltr' : 'rtl';
-            const newLang = isRTL ? 'en' : 'he';
-            html.setAttribute('dir', newDir);
-            const lbl = document.getElementById('rtl-label');
-            if (lbl) lbl.textContent = isRTL ? 'עב' : 'EN';
-            applyTranslations(newLang);
-            localStorage.setItem('rtl_mode', isRTL ? '0' : '1');
-            localStorage.setItem('lang', newLang);
-        }
-        // Restore RTL preference on load
-        if (localStorage.getItem('rtl_mode') === '1') {
-            document.documentElement.setAttribute('dir', 'rtl');
-            document.addEventListener('DOMContentLoaded', () => {
-                const lbl = document.getElementById('rtl-label');
-                if (lbl) lbl.textContent = 'EN';
-                applyTranslations('he');
-            });
-        }
-
         // ═══════════════════════════════════════════════════════════════════
         // AI ENGINE — window.ai (Gemini Nano) → Gemini API → Smart Fallback
         // ═══════════════════════════════════════════════════════════════════
         let aiSession = null;
         let aiEngineMode = 'fallback'; // 'nano' | 'gemini' | 'fallback'
-        let aiResponseLang = 'en';    // 'en' | 'he' | 'both'
-
-        // ─── Language selector ────────────────────────────────────────────
-        function setAILang(lang) {
-            aiResponseLang = lang;
-            ['en','he','both'].forEach(l => {
-                const btn = document.getElementById('ai-lang-' + l);
-                if (!btn) return;
-                if (l === lang) {
-                    btn.className = 'ai-lang-btn text-[11px] font-bold px-3 py-1 rounded-lg bg-brand-600 text-white transition-all';
-                } else {
-                    btn.className = 'ai-lang-btn text-[11px] font-bold px-3 py-1 rounded-lg text-slate-400 hover:text-slate-200 transition-all';
-                }
-            });
-            // update send button
-            const sendLbl = document.getElementById('send-btn-label');
-            if (sendLbl) sendLbl.textContent = lang === 'he' ? 'שלח' : lang === 'both' ? 'Send | שלח' : 'Send';
-            localStorage.setItem('ai_lang', lang);
-        }
-
-        // ─── Hebrew DLD Glossary (60+ terms) ─────────────────────────────
-        const HE_GLOSSARY = {
-            'prime implicant':          'מרמז ראשוני',
-            'essential prime implicant':'מרמז ראשוני חיוני',
-            'k-map':                    'מפת קרנו',
-            'karnaugh map':             'מפת קרנו',
-            'karnaugh':                 'קרנו',
-            'flip-flop':                'פליפ-פלופ',
-            'd flip-flop':              'פליפ-פלופ מסוג D',
-            'jk flip-flop':             'פליפ-פלופ מסוג JK',
-            't flip-flop':              'פליפ-פלופ מסוג T',
-            'sr flip-flop':             'פליפ-פלופ מסוג SR',
-            'setup time':               'זמן הכנה (t_su)',
-            'hold time':                'זמן החזקה (t_h)',
-            'metastability':            'מטסטביליות',
-            'propagation delay':        'עיכוב הפצה',
-            'critical path':            'נתיב קריטי',
-            'clock skew':               'פיזור שעון',
-            'moore machine':            'מכונת מור',
-            'mealy machine':            'מכונת מילי',
-            'finite state machine':     'מכונת מצבים סופית (FSM)',
-            'fsm':                      'מכונת מצבים סופית',
-            'state reduction':          'צמצום מצבים',
-            'state minimization':       'מינימיזציה של מצבים',
-            'implication table':        'טבלת השתמעות',
-            'next state':               'מצב הבא',
-            'state diagram':            'דיאגרמת מצבים',
-            'sram':                     'SRAM — זיכרון גישה אקראית סטטי',
-            'dram':                     'DRAM — זיכרון גישה אקראית דינמי',
-            'rom':                      'ROM — זיכרון קריאה בלבד',
-            'eprom':                    'EPROM — זיכרון מחיק ומתוכנת',
-            'eeprom':                   'EEPROM — זיכרון מחיק חשמלית',
-            'memory':                   'זיכרון',
-            'mux':                      'מולטיפלקסר (MUX)',
-            'multiplexer':              'מולטיפלקסר',
-            'demux':                    'דמולטיפלקסר (DEMUX)',
-            'decoder':                  'מפענח',
-            'encoder':                  'מקודד',
-            'priority encoder':         'מקודד עדיפויות',
-            'one-hot':                  'קידוד חם-אחד (One-Hot)',
-            'boolean algebra':          'אלגברה בוליאנית',
-            'boolean':                  'בוליאני',
-            'nand':                     'שער NAND (לא-ו)',
-            'nor':                      'שער NOR (לא-או)',
-            'xor':                      'שער XOR (או-בלעדי)',
-            'functional completeness':  'שלמות פונקציונלית',
-            'de morgan':                'חוק דה מורגן',
-            "de morgan's law":          'חוק דה מורגן',
-            'static hazard':            'סיכון סטטי',
-            'dynamic hazard':           'סיכון דינמי',
-            'glitch':                   'ניצנוץ (glitch)',
-            'pla':                      'מערך לוגי מתוכנת (PLA)',
-            'programmable logic array': 'מערך לוגי מתוכנת',
-            'shannon decomposition':    'פירוק שאנון',
-            'minterm':                  'מינטרם',
-            'maxterm':                  'מקסטרם',
-            'sop':                      'SOP — סכום מכפלות',
-            'pos':                      'POS — מכפלת סכומים',
-            "don't care":               'תנאי חופשי (Don\'t Care)',
-            'binary':                   'בינארי',
-            'hexadecimal':              'הקסדצימלי (בסיס 16)',
-            'octal':                    'אוקטלי (בסיס 8)',
-            'bcd':                      'קידוד BCD',
-            'ascii':                    'קידוד ASCII',
-            'sign magnitude':           'קידוד סימן-גודל',
-            "2's complement":           'משלים 2',
-            "1's complement":           'משלים 1',
-            'overflow':                 'גלישה (Overflow)',
-            'msb':                      'ביט משמעותי ביותר (MSB)',
-            'lsb':                      'ביט פחות משמעותי (LSB)',
-            'sign extension':           'הרחבת סימן',
-            '8086':                     'מיקרופרוססור Intel 8086',
-            'segment register':         'רגיסטר קטע',
-            'instruction pipeline':     'צינור פקודות',
-            'bus':                      'אפיק (Bus)',
-            'alu':                      'יחידת חישוב אריתמטי-לוגית (ALU)',
-            'register':                 'רגיסטר',
-            'cache':                    'זיכרון מטמון (Cache)',
-            'word line':                'קו מילה',
-            'bit line':                 'קו ביט',
-        };
-
-        // ─── Build Hebrew summary from English text using glossary ────────
-        function addHebrewGlossarySection(englishText) {
-            const found = [];
-            const lower = englishText.toLowerCase();
-            // Find glossary terms that appear in the text
-            Object.entries(HE_GLOSSARY).forEach(([en, he]) => {
-                if (lower.includes(en.toLowerCase()) && !found.find(f => f.he === he)) {
-                    found.push({ en, he });
-                }
-            });
-            if (!found.length) return '';
-            const termsList = found.slice(0, 8).map(f =>
-                `• ${he_bold(f.en)} ← ${f.he}`
-            ).join('\n');
-            return `\n\n---\n**📖 מילון מונחים | Term Glossary:**\n${termsList}`;
-        }
-
-        function he_bold(s) {
-            return s.charAt(0).toUpperCase() + s.slice(1);
-        }
-
-        // ─── Language instruction for AI prompts ──────────────────────────
-        function getLangInstruction() {
-            if (aiResponseLang === 'he')   return ' Please respond ENTIRELY IN HEBREW (עברית). Use proper Hebrew technical terminology.';
-            if (aiResponseLang === 'both') return ' IMPORTANT: Respond in BOTH languages. First write the full answer in English, then add a section "**תרגום | Hebrew Summary:**" with a concise Hebrew translation of the key points.';
-            return ''; // 'en' — no special instruction
-        }
-
-        // ─── Engine initialization ────────────────────────────────────────
+        const aiResponseLang='en'; function getLangInstruction(){return ' Answer in English only.'}
         async function initAIEngine() {
             const badge = document.getElementById('ai-badge-engine');
             const dot   = document.getElementById('ai-engine-dot');
@@ -4578,9 +4286,6 @@
 
             if (!results.length) {
                 const noMatch_en = `No specific match found for **"${query}"** in course materials.\n\nTry: K-Map, Prime Implicant, NAND, 2's Complement, Setup Time, Moore Machine, SRAM, 8086, FSM, MUX, Decoder.`;
-                const noMatch_he = `לא נמצאה התאמה ספציפית עבור **"${query}"** בחומרי הקורס.\n\nנסה: מפת קרנו, מרמז ראשוני, NAND, משלים 2, זמן הכנה, מכונת מור, SRAM, 8086, FSM, מולטיפלקסר, מפענח.`;
-                if (lang === 'he')   return noMatch_he;
-                if (lang === 'both') return noMatch_en + '\n\n' + noMatch_he;
                 return noMatch_en;
             }
 
@@ -4604,16 +4309,7 @@
             }
             if (results.length > 3) enBlock += `_+${results.length - 3} more results. Ask a more specific question._\n`;
 
-            // ── Build Hebrew glossary / summary section ───────────────────
-            const heGloss = addHebrewGlossarySection(enBlock);
-
-            // ── Build Hebrew search header ────────────────────────────────
-            const heHeader = `**🔍 תוצאות חיפוש: "${query}"**\n`;
-            const heNote   = `_(תוכן הכרטיסיות והחידון בעברית מוגבלת — ראה מילון מונחים למטה)_`;
-
-            if (lang === 'he')   return heHeader + '\n' + heNote + (heGloss || '');
-            if (lang === 'both') return enBlock + '\n---\n**🇮🇱 Hebrew Summary | סיכום בעברית:**\n' + heHeader + heNote + (heGloss || '');
-            return enBlock + (heGloss || ''); // 'en' — add glossary when English too
+            return enBlock;
         }
 
         function scoreMatch(query, text) {
@@ -4677,11 +4373,6 @@
                     responseText = courseSearchFallback(prompt, aiResponseLang);
                 }
 
-                // If window.ai/gemini + both mode: add glossary
-                if (aiResponseLang === 'both' && aiEngineMode !== 'fallback') {
-                    const gloss = addHebrewGlossarySection(responseText);
-                    if (gloss) responseText += gloss;
-                }
 
                 if (typeof updateLastSystemMessage === 'function') {
                     updateLastSystemMessage(responseText);
@@ -4726,6 +4417,7 @@
             if (!isOpen) { body.classList.add('open'); btn.classList.add('week-open'); setTimeout(() => renderMath(), 150); }
         }
 
+        function ordered(n,r){let a=1n;for(let i=0;i<r;i++)a*=BigInt(n-i);return a}
         function factP(n) {
             if (n < 0) return 0; if (n <= 1) return 1;
             let r = 1; for (let i = 2; i <= n; i++) r *= i; return r;
@@ -4742,26 +4434,30 @@
         function calcCombinatorics() {
             const nEl = document.getElementById('comb-n'), rEl = document.getElementById('comb-r');
             if (!nEl || !rEl) return;
-            const n = parseInt(nEl.value), r = parseInt(rEl.value);
+            const n = nEl.valueAsNumber, r = rEl.valueAsNumber;
             const errEl = document.getElementById('comb-error'), errMsg = document.getElementById('comb-error-msg');
-            if (isNaN(n) || isNaN(r) || n < 0 || r < 0) {
+            if (!Number.isInteger(n) || !Number.isInteger(r) || n < 0 || r < 0) {
                 if (errEl) { errEl.classList.remove('hidden'); errMsg.textContent = 'Please enter non-negative integers.'; } return;
             }
-            if (n > 25) {
-                if (errEl) { errEl.classList.remove('hidden'); errMsg.textContent = 'n is limited to 25 to avoid overflow.'; } return;
+            if (n > 25 || r > 25) {
+                if (errEl) { errEl.classList.remove('hidden'); errMsg.textContent = 'Use integers from 0 to 25 for both fields.'; } return;
             }
             if (errEl) errEl.classList.add('hidden');
-            const fmt = x => isFinite(x) ? x.toLocaleString() : '∞';
+            const fmt = x => typeof x==='bigint'||isFinite(x) ? x.toLocaleString() : '∞';
             const s = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-            const pNoRep = r <= n ? factP(n) / factP(n - r) : 0;
+            const pNoRep = ordered(n,r);
             s('result-p-no-rep', fmt(pNoRep));
-            s('result-p-with-rep', fmt(Math.pow(n, r)));
+            s('result-p-with-rep', fmt(BigInt(n) ** BigInt(r)));
             s('result-c-no-rep', fmt(chooseC(n, r)));
-            s('result-c-with-rep', fmt(chooseC(n + r - 1, r)));
-            const nF = factP(n), rF = factP(r), nrF = r <= n ? factP(n - r) : 0;
+            s('result-c-with-rep', fmt((r===0 ? 1 : chooseC(n + r - 1, r))));
+            const nF = ordered(n,n), rF = ordered(r,r), nrF = r <= n ? ordered(n-r,n-r) : 0n;
             s('step-n-fact', `${n}! = ${fmt(nF)}`);
             s('step-denom', `${r}! × ${n - r}! = ${fmt(rF * nrF)}`);
             s('step-result', `${fmt(nF)} ÷ ${fmt(rF * nrF)} = ${fmt(chooseC(n, r))}`);
+            if (r>n) {
+                s('step-denom','Too few distinct items to choose '+r+'.');
+                s('step-result','0 selections without repetition');
+            }
             updateScenarioResult(n, r);
         }
 
@@ -4773,9 +4469,7 @@
             const s = (id, cls) => { const el = document.getElementById(id); if (el) el.className = cls; };
             s('sc-order-yes', scenarioOrder ? aI : iC); s('sc-order-no', !scenarioOrder ? aE : iC);
             s('sc-repeat-yes', scenarioRepeat ? aI : iC); s('sc-repeat-no', !scenarioRepeat ? aE : iC);
-            const n = parseInt((document.getElementById('comb-n') || {}).value) || 10;
-            const r = parseInt((document.getElementById('comb-r') || {}).value) || 3;
-            updateScenarioResult(n, r);
+            calcCombinatorics();
         }
 
         function updateScenarioResult(n, r) {
@@ -4783,11 +4477,11 @@
             if (!resDiv) return;
             let formula, desc, value, bg, border, tc;
             if (scenarioOrder && !scenarioRepeat) {
-                formula = 'P(n, r) = n! / (n−r)!'; value = r <= n ? factP(n) / factP(n - r) : 0;
+                formula = 'P(n, r) = n! / (n−r)!'; value = ordered(n,r);
                 desc = 'Order matters &amp; no repetition → <strong>Permutation</strong>. Use for race podiums, seating arrangements.';
                 bg = 'bg-indigo-950/30'; border = 'border-indigo-900/50'; tc = 'text-indigo-400';
             } else if (scenarioOrder && scenarioRepeat) {
-                formula = 'nʳ'; value = Math.pow(n, r);
+                formula = 'nʳ'; value = BigInt(n) ** BigInt(r);
                 desc = 'Order matters &amp; repetition allowed → <strong>Perm. with Repetition</strong>. Use for PIN codes, passwords with repeating characters.';
                 bg = 'bg-slate-800/50'; border = 'border-slate-700/50'; tc = 'text-slate-300';
             } else if (!scenarioOrder && !scenarioRepeat) {
@@ -4795,11 +4489,11 @@
                 desc = 'Order doesn\'t matter &amp; no repetition → <strong>Combination</strong>. Use for committees, lottery, choosing a subset.';
                 bg = 'bg-emerald-950/30'; border = 'border-emerald-900/50'; tc = 'text-emerald-400';
             } else {
-                formula = 'C(n+r−1, r)'; value = chooseC(n + r - 1, r);
+                formula = 'C(n+r−1, r)'; value = (r===0 ? 1 : chooseC(n + r - 1, r));
                 desc = 'Order doesn\'t matter &amp; repetition allowed → <strong>Comb. with Repetition</strong>. Use for ice cream scoops, distributing identical items.';
                 bg = 'bg-amber-950/30'; border = 'border-amber-900/50'; tc = 'text-amber-400';
             }
-            const fmt = x => isFinite(x) ? x.toLocaleString() : '∞';
+            const fmt = x => typeof x==='bigint'||isFinite(x) ? x.toLocaleString() : '∞';
             resDiv.className = `mt-5 p-4 ${bg} border ${border} rounded-xl`;
             const fmlDiv = document.getElementById('scenario-formula');
             const dscDiv = document.getElementById('scenario-desc');
@@ -5041,7 +4735,7 @@
         }
 
         // ── PROBABILITY AI TUTOR ──────────────────────────────────────────────────
-        const probAISysPrompt = `You are an expert probability and statistics tutor for TAU (Tel Aviv University) Digital Sciences students studying "מבוא להסתברות" (Introduction to Probability, Spring 2025).
+        const probAISysPrompt = `You are an expert probability and statistics tutor for TAU (Tel Aviv University) Digital Sciences students studying Introduction to Probability (Spring 2025). Respond only in English.
 
 Topics: Combinatorics (Wk1), Basic Probability & Set Theory (Wk2), Conditional Probability & Bayes (Wk3-4), Discrete RV & PMF/CDF (Wk5), Discrete Distributions (Wk6), Hypergeometric/Exponential/Uniform (Wk7), Continuous RV & Normal (Wk8), Expectation/Variance/2D RV (Wk9), Joint Distributions (Wk10), Total Expectation (Wk11), Bivariate Normal (Wk12), CLT & LLN (Wk13).
 
@@ -5270,13 +4964,7 @@ Instructions: Offer a hint first for homework. Give a worked solution when reque
 
             calcCombinatorics();
             // switchProbTab, toggleProbWeek, quiz, AI — defined globally below
-            // Restore AI language preference
-            const savedAILang = localStorage.getItem('ai_lang') || 'en';
-            setAILang(savedAILang);
-            // Restore RTL / UI language
-            if (localStorage.getItem('rtl_mode') === '1') {
-                applyTranslations('he');
-            }
+            if(location.hash==='#combinatorics'){switchCourse('prob');switchProbTab('combinatorics');document.getElementById('countlab').scrollIntoView()}
             neutralizeGoogleTranslateHighlights();
         }
     </script>

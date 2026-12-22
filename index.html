@@ -734,7 +734,7 @@
                         <div class="flex justify-between items-center mb-6">
                             <h3 class="text-md font-bold text-slate-300">Flip-Flop State Controller</h3>
                             <select id="ff-type-select" onchange="switchFFType()" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500">
-                                <option value="D">D Flip-Flop (Data Latch)</option>
+                                <option value="D">D Flip-Flop (rising edge)</option>
                                 <option value="JK">JK Flip-Flop (Universal)</option>
                                 <option value="T">T Flip-Flop (Toggle)</option>
                                 <option value="SR">SR Flip-Flop (Set/Reset)</option>
@@ -1041,7 +1041,7 @@
                 { week:9, label:"WEEK 9", term:"Finite State Machine (FSM)",
                   def:"A sequential system with a <strong>finite set of states</strong>, a next-state function, and an output function. It 'remembers' history via its current state. Formally: FSM = (States, Inputs, Outputs, Next-State function, Output function, Initial state)." },
                 { week:9, label:"WEEK 9", term:"Moore Machine",
-                  def:"An FSM where outputs depend <strong>only on the current state</strong>, not on inputs. Output changes only at clock edges. More states needed than Mealy, but simpler output logic and glitch-free outputs. Used when output stability is critical." },
+                  def:"An FSM where outputs depend <strong>only on the current state</strong>, not on inputs. Decoded outputs may glitch briefly as state bits change at different times." },
                 { week:9, label:"WEEK 9", term:"Mealy Machine",
                   def:"An FSM where outputs depend on <strong>both current state AND current inputs</strong>. Output can change immediately with input changes (combinational path). Requires fewer states than Moore, but outputs can glitch between clock edges." },
                 { week:9, label:"WEEK 9", term:"State Diagram",
@@ -1053,7 +1053,7 @@
 
                 // ── WEEK 10: FSM Design & State Reduction ──
                 { week:10, label:"WEEK 10", term:"State Minimization",
-                  def:"The process of finding the <strong>minimum number of states</strong> that produce the same input-output behavior. Two states are equivalent if they produce identical outputs for all input sequences. Fewer states = fewer flip-flops = smaller circuit." },
+                  def:"The process of finding the <strong>minimum number of states</strong> that produce the same input-output behavior. Two states are equivalent if they produce identical outputs for all input sequences. Eight and seven states both need three binary bits." },
                 { week:10, label:"WEEK 10", term:"Equivalent States",
                   def:"States S₁ and S₂ are equivalent if: (1) they produce the <strong>same output</strong> for every input, AND (2) their <strong>next states are also equivalent</strong> for every input. Equivalent states can be merged without changing the FSM's external behavior." },
                 { week:10, label:"WEEK 10", term:"Implication Table Method",
@@ -1073,7 +1073,7 @@
                 { week:11, label:"WEEK 11", term:"Northbridge & Southbridge",
                   def:"Historic chipset division. <strong>Northbridge</strong>: Memory Controller Hub — managed CPU↔RAM and CPU↔GPU traffic via high-speed buses. <strong>Southbridge</strong>: I/O Controller Hub — managed USB, SATA, Ethernet. Modern CPUs have integrated the Northbridge directly onto the CPU die." },
                 { week:11, label:"WEEK 11", term:"Memory Array Organization",
-                  def:"A memory array of W words × B bits: <strong>W address lines</strong> (decoded by an W-output decoder), <strong>B data lines</strong>. Each address selects one row (word). The decoder output enables exactly one word line, connecting that row's cells to the data bus." },
+                  def:"A memory array of W words × B bits: <strong>⌈log₂ W⌉ binary address bits</strong> (W word-select lines after decoding), <strong>B data lines</strong>. Each address selects one row (word). The decoder output enables exactly one word line, connecting that row's cells to the data bus." },
                 { week:11, label:"WEEK 11", term:"ROM as Combinational Logic",
                   def:"A ROM with n address bits and m data bits implements <strong>m Boolean functions of n variables</strong> simultaneously. Program each cell: 1 if the function is 1 for that minterm, 0 otherwise. Instant, maskable, no minimization needed — useful for lookup tables." },
                 { week:11, label:"WEEK 11", term:"Memory Hierarchy",
@@ -1535,7 +1535,12 @@
                                 <div class="space-y-3">
                                     <h4 class="text-xs font-bold text-emerald-300 uppercase tracking-wider">Key Concepts</h4>
                                     <ul class="space-y-1.5 text-xs text-slate-300">
-                                        <li class="flex gap-2"><span class="text-emerald-400 shrink-0">▸</span>Programmable Logic Array (PLA): programmable AND + OR planes</li>
+                                        <li class="flex gap-2"><span class="text-emerald-400 shrink-0">▸</span>Programmable Logic Array (PLA): programmable AND + OR planes<details class="mt-3"><summary class="cursor-pointer text-amber-300">PLA practice · Course example and new variant</summary>
+<p>Rec_11.pdf · Exercise adapted from the course. Use a 3×4×2 PLA with optional output inversion. In abc order, F₁ = Σm(3,5,6,7), F₂ = Σm(0,2,4,7).</p>
+<details><summary class="cursor-pointer">Hint</summary>Compare the zero cells of F₁ with the one cells of F₂.</details>
+<details><summary class="cursor-pointer">Solution</summary>F₁′ = a′b′ + a′c′ + b′c′. F₂ = a′c′ + b′c′ + abc. Share the two terms containing c′, then invert output 1.</details>
+<p>Try a new pair with the same hardware. F₁ = Σm(1,2,3,7), F₂ = Σm(0,3,4,6).</p>
+<details><summary class="cursor-pointer">Check your work</summary>F₁′ = b′c′ + ac′ + ab′. F₂ = b′c′ + ac′ + a′bc. Reuse b′c′ and ac′. Invert output 1 and verify all eight rows.</details></details></li>
                                         <li class="flex gap-2"><span class="text-emerald-400 shrink-0">▸</span>Static-1 hazard: output glitches to 0 during stable 1→1 transition</li>
                                         <li class="flex gap-2"><span class="text-emerald-400 shrink-0">▸</span>Static-0 hazard: glitches to 1 during stable 0→0 transition</li>
                                         <li class="flex gap-2"><span class="text-emerald-400 shrink-0">▸</span>Dynamic hazard: output oscillates multiple times before settling</li>
@@ -1686,7 +1691,7 @@
                                 <div class="space-y-3">
                                     <h4 class="text-xs font-bold text-rose-300 uppercase tracking-wider">Key Concepts</h4>
                                     <ul class="space-y-1.5 text-xs text-slate-300">
-                                        <li class="flex gap-2"><span class="text-rose-400 shrink-0">▸</span>Moore Machine: output depends only on current state (glitch-free)</li>
+                                        <li class="flex gap-2"><span class="text-rose-400 shrink-0">▸</span>Moore Machine: output depends only on current state (combinational decoding can glitch)</li>
                                         <li class="flex gap-2"><span class="text-rose-400 shrink-0">▸</span>Mealy Machine: output depends on state AND current inputs (faster, fewer states)</li>
                                         <li class="flex gap-2"><span class="text-rose-400 shrink-0">▸</span>State diagram: nodes = states, arcs = transitions with input/output labels</li>
                                         <li class="flex gap-2"><span class="text-rose-400 shrink-0">▸</span>Next-state logic: combinational block computing Q(t+1) from Q(t) + inputs</li>
@@ -1723,7 +1728,7 @@
                                 <div class="space-y-3">
                                     <h4 class="text-xs font-bold text-rose-300 uppercase tracking-wider">Key Concepts</h4>
                                     <ul class="space-y-1.5 text-xs text-slate-300">
-                                        <li class="flex gap-2"><span class="text-rose-400 shrink-0">▸</span>State minimization: merge equivalent states → fewer flip-flops</li>
+                                        <li class="flex gap-2"><span class="text-rose-400 shrink-0">▸</span>State minimization: merge equivalent states → potentially fewer flip-flops</li>
                                         <li class="flex gap-2"><span class="text-rose-400 shrink-0">▸</span>Equivalent states: identical outputs for all input sequences</li>
                                         <li class="flex gap-2"><span class="text-rose-400 shrink-0">▸</span>Implication table: triangle table — mark non-equivalent pairs iteratively</li>
                                         <li class="flex gap-2"><span class="text-rose-400 shrink-0">▸</span>FSM design steps: diagram → encoding → transition table → K-maps → flip-flops</li>
@@ -1762,7 +1767,7 @@
                                         <li class="flex gap-2"><span class="text-violet-400 shrink-0">▸</span>SRAM: 6-transistor latch/cell, no refresh, fast → CPU cache</li>
                                         <li class="flex gap-2"><span class="text-violet-400 shrink-0">▸</span>DRAM: 1T+1C/cell, needs periodic refresh, cheap, dense → main memory</li>
                                         <li class="flex gap-2"><span class="text-violet-400 shrink-0">▸</span>ROM: non-volatile; types: PROM, EPROM, EEPROM, Flash</li>
-                                        <li class="flex gap-2"><span class="text-violet-400 shrink-0">▸</span>Memory array W×B: W address lines → decoder → B data lines</li>
+                                        <li class="flex gap-2"><span class="text-violet-400 shrink-0">▸</span>Memory array W×B: ⌈log₂ W⌉ address bits → W word selects, B data lines. Example: 1024×8 uses 10 address bits.</li>
                                         <li class="flex gap-2"><span class="text-violet-400 shrink-0">▸</span>ROM as logic: n address bits = n-variable Boolean functions × m outputs</li>
                                         <li class="flex gap-2"><span class="text-violet-400 shrink-0">▸</span>Hierarchy: Registers → L1/L2 Cache (SRAM) → DRAM → SSD → Network</li>
                                     </ul>
@@ -2360,7 +2365,7 @@
                                         <div class="flex items-center gap-4"><span class="w-10 h-10 rounded-xl bg-violet-500/20 border border-violet-500/40 text-violet-400 font-extrabold text-sm flex items-center justify-center shrink-0">13</span><div><h3 class="font-bold text-slate-100 text-sm">Limit Theorems — LLN &amp; CLT</h3><div class="flex flex-wrap gap-1.5 mt-1"><span class="text-[10px] bg-violet-500/10 text-violet-400 px-2 py-0.5 rounded-full">Law of Large Numbers</span><span class="text-[10px] bg-violet-500/10 text-violet-400 px-2 py-0.5 rounded-full">CLT</span><span class="text-[10px] bg-violet-500/10 text-violet-400 px-2 py-0.5 rounded-full">MGF</span></div></div></div>
                                         <svg class="week-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                                     </button>
-                                    <div class="prob-week-body"><div class="px-5 pb-5 border-t border-slate-800/60"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4"><div><h4 class="text-xs font-bold text-violet-400 uppercase tracking-wider mb-3">Key Concepts</h4><ul class="space-y-2 text-xs text-slate-300"><li class="flex items-start gap-2"><span class="text-violet-400 mt-0.5">▸</span><strong>LLN:</strong> $\bar{X}_n\xrightarrow{p}\mu$ as $n\to\infty$</li><li class="flex items-start gap-2"><span class="text-violet-400 mt-0.5">▸</span><strong>CLT:</strong> $\frac{\bar{X}_n-\mu}{\sigma/\sqrt{n}}\xrightarrow{d}\mathcal{N}(0,1)$</li><li class="flex items-start gap-2"><span class="text-violet-400 mt-0.5">▸</span>MGF: $M_X(t)=E[e^{tX}]$ — uniquely determines distribution</li><li class="flex items-start gap-2"><span class="text-violet-400 mt-0.5">▸</span>Markov &amp; Chebyshev inequalities for probability bounds</li></ul></div><div><h4 class="text-xs font-bold text-violet-400 uppercase tracking-wider mb-3">Infographic</h4><img src="assets/images/prob_wk13_covariance.jpg" alt="Limit Theorems" class="rounded-xl border border-slate-700 cursor-pointer hover:border-violet-500 transition-all object-cover w-full h-48" onclick="openLightbox(this.src, 'Limit Theorems')" onerror="this.style.display='none'"></div></div></div>
+                                    <div class="prob-week-body"><div class="px-5 pb-5 border-t border-slate-800/60"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4"><div><h4 class="text-xs font-bold text-violet-400 uppercase tracking-wider mb-3">Key Concepts</h4><ul class="space-y-2 text-xs text-slate-300"><li class="flex items-start gap-2"><span class="text-violet-400 mt-0.5">▸</span><strong>LLN:</strong> $\bar{X}_n\xrightarrow{p}\mu$ as $n\to\infty$</li><li class="flex items-start gap-2"><span class="text-violet-400 mt-0.5">▸</span><strong>CLT (IID, finite positive variance):</strong> $\frac{\bar{X}_n-\mu}{\sigma/\sqrt{n}}\xrightarrow{d}\mathcal{N}(0,1)$</li><li class="flex items-start gap-2"><span class="text-violet-400 mt-0.5">▸</span>MGF: $M_X(t)=E[e^{tX}]$ — uniquely determines the distribution if finite in a neighborhood of zero</li><li class="flex items-start gap-2"><span class="text-violet-400 mt-0.5">▸</span>Markov &amp; Chebyshev inequalities for probability bounds</li></ul></div><div><h4 class="text-xs font-bold text-violet-400 uppercase tracking-wider mb-3">Infographic</h4><img src="assets/images/prob_wk13_covariance.jpg" alt="Limit Theorems" class="rounded-xl border border-slate-700 cursor-pointer hover:border-violet-500 transition-all object-cover w-full h-48" onclick="openLightbox(this.src, 'Limit Theorems')" onerror="this.style.display='none'"></div></div></div>
                                 </div>
                             </div>
                         </section>
@@ -2383,7 +2388,7 @@
                             <div class="bg-gradient-to-r from-slate-900 to-slate-800 p-6 rounded-2xl border border-amber-800/40 flex justify-between items-center">
                                 <div>
                                     <h2 class="text-2xl font-bold mb-1">📝 Test Zone — Probability</h2>
-                                    <p class="text-sm text-slate-400">Quiz yourself by week. Questions from actual course material.</p>
+                                    <p class="text-sm text-slate-400">Practice by week with course topics and new exercises.</p>
                                 </div>
                                 <div class="bg-slate-950 px-4 py-2 rounded-xl border border-slate-800 text-right">
                                     <span class="text-[10px] text-slate-400 block font-bold uppercase tracking-wider">Score</span>
@@ -2392,20 +2397,31 @@
                             </div>
                             <!-- Week Selector -->
                             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
-                                <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Select a Week to Test</p>
+                                <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Select a week · 65 questions · 5 per week</p>
                                 <div class="flex flex-wrap gap-2">
-                                    <button onclick="startProbQuiz(1)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25 transition-all">Wk 1 — Combinatorics</button>
-                                    <button onclick="startProbQuiz(2)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25 transition-all">Wk 2 — Basic Probability</button>
-                                    <button onclick="startProbQuiz(3)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 transition-all">Wk 3 — Conditional Prob</button>
-                                    <button onclick="startProbQuiz(5)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 transition-all">Wk 5 — Discrete RV</button>
-                                    <button onclick="startProbQuiz(6)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 transition-all">Wk 6 — Distributions</button>
-                                    <button onclick="startProbQuiz(8)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30 hover:bg-rose-500/25 transition-all">Wk 8 — Normal Dist.</button>
-                                </div>
+                                    <button onclick="startProbQuiz(1)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25 transition-all">Wk 1 — Counting</button>
+                                    <button onclick="startProbQuiz(2)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25 transition-all">Wk 2 — Events</button>
+                                    <button onclick="startProbQuiz(3)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25 transition-all">Wk 3 — Bayes</button>
+                                    <button onclick="startProbQuiz(4)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25 transition-all">Wk 4 — Independence</button>
+                                    <button onclick="startProbQuiz(5)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25 transition-all">Wk 5 — Discrete RV</button>
+                                    <button onclick="startProbQuiz(6)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25 transition-all">Wk 6 — Distributions</button>
+                                    <button onclick="startProbQuiz(7)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25 transition-all">Wk 7 — Sampling</button>
+                                    <button onclick="startProbQuiz(8)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25 transition-all">Wk 8 — Normal</button>
+                                    <button onclick="startProbQuiz(9)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25 transition-all">Wk 9 — Joint PMF</button>
+                                    <button onclick="startProbQuiz(10)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25 transition-all">Wk 10 — Joint CDF</button>
+                                    <button onclick="startProbQuiz(11)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25 transition-all">Wk 11 — Expectation</button>
+                                    <button onclick="startProbQuiz(12)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25 transition-all">Wk 12 — Correlation</button>
+                                    <button onclick="startProbQuiz(13)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25 transition-all">Wk 13 — Limits</button>
+                                </div><details class="mt-4 text-sm text-slate-300"><summary class="cursor-pointer text-amber-300">Worked example · Week 4 · Pólya’s urn</summary>
+<p class="my-2">Start with one red and one blue ball. After each draw, return the ball and add another of its color. What is the probability of red on draw two?</p>
+<details><summary class="cursor-pointer">Hint</summary>Split the sample space according to the first color.</details>
+<details><summary class="cursor-pointer">Show solution</summary>Each first color has probability 1/2. After red, two of three balls are red. After blue, one of three is red. Hence P(R₂) = (1/2)(2/3) + (1/2)(1/3) = 1/2. The draws are dependent because P(R₂ given R₁) = 2/3 differs from 1/2.</details>
+<details><summary class="cursor-pointer">New variant · Start with two red and one blue. Check your answer.</summary>P(R₂) = (2/3)(3/4) + (1/3)(2/4) = 2/3.</details></details>
                             </div>
                             <!-- Quiz Card -->
                             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 max-w-3xl mx-auto">
                                 <div class="flex justify-between items-center mb-3">
-                                    <span id="prob-quiz-week-label" class="text-xs font-bold text-amber-400">Select a week above to start</span>
+                                    <span id="prob-quiz-week-label" class="text-xs font-bold text-amber-400">Select a week to start</span>
                                 </div>
                                 <div class="w-full bg-slate-950 rounded-full h-1.5 mb-6">
                                     <div id="prob-quiz-bar" class="bg-amber-500 h-1.5 rounded-full transition-all" style="width:0%"></div>
@@ -3817,7 +3833,7 @@
             { week:9, question:"A Moore state machine output depends on:",
               options:["Current state and current inputs","Only current inputs","Only current state","The previous output"],
               correct:2,
-              explanation:"Moore outputs are a pure function of the current state only. This means outputs change only at clock edges (when the state register updates), providing glitch-free, stable output behavior." },
+              explanation:"Moore outputs are a pure function of the current state only. Unequal delays in state bits can still cause transient glitches in decoded outputs." },
             { week:9, question:"In a Mealy machine, outputs can change mid-cycle because:",
               options:["The clock is asynchronous","Outputs have a direct combinational path from the inputs","The state register is transparent","There are no memory elements"],
               correct:1,
@@ -3840,9 +3856,9 @@
               correct:1,
               explanation:"State equivalence requires: (1) identical output for all inputs, AND (2) equivalent next states for all inputs. Both conditions must hold simultaneously." },
             { week:10, question:"State minimization in FSM design primarily reduces the:",
-              options:["Operating clock frequency","Number of flip-flops in the state register","Propagation delay of combinational logic","Number of input variables"],
+              options:["Operating clock frequency","Number of distinct states to implement","Propagation delay of combinational logic","Number of input variables"],
               correct:1,
-              explanation:"Fewer states → fewer bits to encode them → fewer flip-flops needed. This reduces hardware area, power, and potentially simplifies the next-state and output logic." },
+              explanation:"Merging equivalent states may reduce the number of state bits when a binary width threshold is crossed. This can simplify the next-state and output logic." },
             { week:10, question:"In a SAFE FSM design, unused binary state codes must:",
               options:["Be permanently grounded","Transition to a known valid state (e.g., reset state) to prevent lock-up","Be disabled via an enable pin","Generate all-zero outputs and stay there forever"],
               correct:1,
@@ -4650,7 +4666,7 @@
 
                 } else if (aiEngineMode === 'gemini') {
                     const apiKey = localStorage.getItem('gemini_api_key') || '';
-                    const sys = "You are a TAU Digital Logic & Hardware Design teaching assistant. Be concise, use math notation ($...$)." + langInstr;
+                    const sys = "You are a TAU Digital Logic & Hardware Design teaching assistant. For homework, give a hint first and a worked solution on request. Never claim access to unseen course files. Distinguish a level-sensitive latch from an edge-triggered flip-flop. Be concise, use math notation ($...$)." + langInstr;
                     responseText = await callGemini(prompt, sys);
 
                 } else {
@@ -4799,7 +4815,7 @@
             'Poisson(λ) approximates Bin(n,p) when n is large and p is small, λ=np.',
             'For independent events: P(A∩B) = P(A)·P(B).',
             'Geometric is the only discrete memoryless distribution.',
-            'CLT: averages of large samples approach Normal, regardless of the original distribution.',
+            'CLT: for IID samples with finite positive variance, standardized sample means converge in distribution to the standard normal.',
             'Variance ≥ 0 always: Var(X) = E[X²]−(E[X])² ≥ 0.',
             'Correlation ρ ∈ [−1,1]: |ρ|=1 means perfect linear relationship.',
             "Pascal's Triangle: row n gives C(n,0), C(n,1), ..., C(n,n).",
@@ -4857,6 +4873,55 @@
 
         // ── PROBABILITY QUIZ ──────────────────────────────────────────────────────
         const probQuizByWeek = {
+            13: [
+                {"q": "Approximate P(X ≤ 30) for a binomial X by a normal CDF. Corrected boundary?", "opts": ["31.5", "29.5", "30.5", "30"], "ans": 2, "exp": "Include the entire unit cell centered at 30."},
+                {"q": "Variance 4. Chebyshev bound for deviation of at least 4 from the mean?", "opts": ["1/2", "1/4", "1", "1/16"], "ans": 1, "exp": "Divide variance 4 by squared distance 16."},
+                {"q": "For nonnegative X with mean 3, Markov upper bound for P(X ≥ 12)?", "opts": ["3/4", "1/16", "1/4", "1/3"], "ans": 2, "exp": "Divide the mean by the threshold."},
+                {"q": "The weak law for IID observations of finite mean says the average approaches…", "opts": ["Zero always", "Population mean in probability", "Population variance", "Sample maximum"], "ans": 1, "exp": "The probability of any fixed positive deviation tends to zero."},
+                {"q": "IID observations with SD 10. Standard error of the mean for n=25?", "opts": ["2", "10", "0.4", "5"], "ans": 0, "exp": "Divide 10 by the square root of 25."},
+            ],
+            12: [
+                {"q": "X,Y jointly normal with positive definite covariance. Distribution of 2X+Y?", "opts": ["Normal", "Poisson", "Uniform", "Exponential"], "ans": 0, "exp": "Every linear combination is Gaussian."},
+                {"q": "Which correlation is impossible?", "opts": ["0.9", "0", "1.2", "−1"], "ans": 2, "exp": "Absolute correlation cannot exceed one."},
+                {"q": "Standard normal marginals, correlation 0.4. Var(X−Y)?", "opts": ["2.8", "2", "1.2", "0.6"], "ans": 2, "exp": "Subtract twice the covariance from 2."},
+                {"q": "Standard deviations 2 and 3, correlation −0.5. Covariance?", "opts": ["−0.5", "−6", "−3", "3"], "ans": 2, "exp": "Multiply correlation by both standard deviations."},
+                {"q": "Jointly normal X,Y with zero covariance are…", "opts": ["Always constants", "Independent", "Perfectly correlated", "Identical"], "ans": 1, "exp": "For a Gaussian pair zero covariance implies independence."},
+            ],
+            11: [
+                {"q": "P(A)=0.2. Mean cost is 50 on A and 10 otherwise. Expected cost?", "opts": ["42", "30", "20", "18"], "ans": 3, "exp": "Compute 0.2×50 + 0.8×10."},
+                {"q": "X is integrable and independent of Y. E[X given Y] equals…", "opts": ["E[X]", "X+Y", "Y", "0 always"], "ans": 0, "exp": "Knowing Y leaves the mean of X unchanged."},
+                {"q": "E[Var(X given Y)]=3 and Var(E[X given Y])=5. Var(X)?", "opts": ["2", "15", "8", "4"], "ans": 2, "exp": "Total variance adds within-group and between-group variance."},
+                {"q": "Roll a fair die N times independently of N. E[N]=4. Expected total?", "opts": ["14", "4", "24", "3.5"], "ans": 0, "exp": "Given N the mean is 3.5N. Average over N."},
+                {"q": "Two equally likely groups have means 4 and 10. Overall mean?", "opts": ["6", "14", "5", "7"], "ans": 3, "exp": "Average the conditional means."},
+            ],
+            10: [
+                {"q": "How do we obtain the marginal density of X from a joint density?", "opts": ["Integrate over x", "Differentiate in x", "Integrate over y", "Set y to zero"], "ans": 2, "exp": "Accumulate density over every possible Y for fixed x."},
+                {"q": "Uniform on the unit square. P(Y ≤ X)?", "opts": ["1/2", "1", "0", "1/4"], "ans": 0, "exp": "The diagonal splits the square into equal triangles."},
+                {"q": "For independent X,Y, marginal CDFs at x,y are 0.4 and 0.7. Joint CDF?", "opts": ["0.28", "0.7", "0.4", "0.3"], "ans": 0, "exp": "Independence factors the joint CDF."},
+                {"q": "P(X=1,Y=2)=0.12 and P(Y=2)=0.4. P(X=1 given Y=2)?", "opts": ["0.3", "0.048", "0.52", "0.12"], "ans": 0, "exp": "Normalize by the marginal of Y."},
+                {"q": "F(2,3)=0.7 and F(1,3)=0.4. P(1 &lt; X ≤ 2, Y ≤ 3)?", "opts": ["0.4", "0.3", "0.7", "0.28"], "ans": 1, "exp": "Subtract the nested lower rectangle."},
+            ],
+            9: [
+                {"q": "Three cells of a four-cell PMF are 0.2, 0.3, 0.1. Missing cell?", "opts": ["0.2", "0.3", "0.6", "0.4"], "ans": 3, "exp": "All entries sum to one."},
+                {"q": "Var(X)=2, Var(Y)=3, Cov(X,Y)=1. Var(X+Y)?", "opts": ["7", "5", "3", "6"], "ans": 0, "exp": "Add twice the covariance to the two variances."},
+                {"q": "E[XY]=7 and both means are 2. Cov(X,Y)?", "opts": ["5", "4", "3", "7"], "ans": 2, "exp": "Subtract the product of means from 7."},
+                {"q": "E[X]=2 and E[Y]=5. Find E[2X−Y].", "opts": ["1", "9", "−1", "Need independence"], "ans": 2, "exp": "Linearity gives 4−5 even under dependence."},
+                {"q": "Joint PMF row for X=1 contains 0.1, 0.2 and 0.15. P(X=1)?", "opts": ["0.15", "0.45", "0.3", "0.55"], "ans": 1, "exp": "Sum over all values of Y."},
+            ],
+            7: [
+                {"q": "A rate 4 exponential waiting time has mean…", "opts": ["2", "0.25", "4", "16"], "ans": 1, "exp": "The mean is the reciprocal rate."},
+                {"q": "Exponential lifetime of rate 2. Given survival to 3, P(survival to 4)?", "opts": ["exp(−6)", "exp(−8)", "1/2", "exp(−2)"], "ans": 3, "exp": "Memorylessness leaves one extra unit of time."},
+                {"q": "X uniform on [2,8]. Find P(3 ≤ X ≤ 5).", "opts": ["1/4", "2/3", "1/3", "1/2"], "ans": 2, "exp": "Divide interval length 2 by total length 6."},
+                {"q": "Draw twice with replacement from 3 red and 2 blue. P(both red)?", "opts": ["1/5", "3/10", "2/5", "9/25"], "ans": 3, "exp": "Both draws have probability 3/5 independently."},
+                {"q": "Draw twice without replacement from 3 red and 2 blue. P(both red)?", "opts": ["1/5", "9/25", "2/5", "3/10"], "ans": 3, "exp": "Multiply 3/5 by 2/4."},
+            ],
+            4: [
+                {"q": "Two independent fair coins. Given at least one head, P(two heads)?", "opts": ["1/4", "1/3", "1/2", "2/3"], "ans": 1, "exp": "HH, HT and TH remain equally likely."},
+                {"q": "Given B with P(B)>0, P(A given B)=0.7=P(A). What follows?", "opts": ["B implies A", "A implies B", "Independence", "Disjointness"], "ans": 2, "exp": "Multiplication by P(B) gives the independence criterion. Neither implication is required."},
+                {"q": "Can two disjoint events of positive probability be independent?", "opts": ["Only if equally likely", "Only if their union is certain", "No", "Always"], "ans": 2, "exp": "Their intersection has probability zero but the product is positive."},
+                {"q": "An urn has one red and one blue ball. The first draw is red. Replace it and add another red ball. P(next red)?", "opts": ["1", "1/3", "2/3", "1/2"], "ans": 2, "exp": "The new urn contains two red balls out of three."},
+                {"q": "Independent A,B have probabilities 0.3 and 0.6. Find P(A∩B).", "opts": ["0.3", "0.5", "0.18", "0.9"], "ans": 2, "exp": "Independence gives the product."},
+            ],
             1: [
                 { q: 'How many ways to arrange 5 people in a row?', opts: ['24','120','60','720'], ans: 1, exp: 'P(5,5) = 5! = 120. Arrange ALL 5 people in sequence.' },
                 { q: '3-digit codes from digits 0–9 with repetition allowed. How many?', opts: ['720','504','1,000','900'], ans: 2, exp: 'Permutation with repetition: 10³ = 1,000. Each of 3 positions has 10 independent choices.' },
@@ -4865,27 +4930,36 @@
                 { q: 'Choose 2 toppings from 5 — repetition is allowed. How many combos?', opts: ['10','15','20','25'], ans: 1, exp: 'Combination with repetition: C(5+2−1, 2) = C(6,2) = 15.' }
             ],
             2: [
+                {"q": "Two fair coins. P(at least one head)?", "opts": ["1/4", "1", "1/2", "3/4"], "ans": 3, "exp": "Only TT fails, so subtract 1/4 from 1."},
                 { q: 'A fair die is rolled. P(even number) = ?', opts: ['1/6','1/3','1/2','2/3'], ans: 2, exp: 'Even: {2,4,6} = 3 outcomes out of 6. P = 3/6 = 1/2.' },
                 { q: 'P(A)=0.4, P(B)=0.3, A and B mutually exclusive. P(A∪B) = ?', opts: ['0.12','0.58','0.70','0.43'], ans: 2, exp: 'Disjoint events: P(A∪B) = P(A)+P(B) = 0.7.' },
                 { q: 'P(A∪B)=0.7, P(A)=0.5, P(B)=0.4. Find P(A∩B).', opts: ['0.20','0.10','0.30','0.60'], ans: 0, exp: 'Inclusion-Exclusion: P(A∩B) = P(A)+P(B)−P(A∪B) = 0.5+0.4−0.7 = 0.2.' },
                 { q: 'P(A)=0.35. What is P(Aᶜ)?', opts: ['0.35','0.65','0.50','0.75'], ans: 1, exp: 'Complement rule: P(Aᶜ) = 1−P(A) = 0.65.' }
             ],
             3: [
+                {"q": "Two equally likely boxes give red with probabilities 0.2 and 0.8. P(red)?", "opts": ["1", "0.5", "0.16", "0.6"], "ans": 1, "exp": "Weight both conditional probabilities by 1/2."},
+                {"q": "P(A)=0.3 and P(A∩B)=0.12. Find P(B given A).", "opts": ["0.12", "0.36", "0.4", "0.18"], "ans": 2, "exp": "Divide 0.12 by 0.3."},
                 { q: 'P(B|A)=0.6, P(A)=0.5. Find P(A∩B).', opts: ['0.10','0.30','0.60','1.10'], ans: 1, exp: 'Multiplication rule: P(A∩B) = P(B|A)·P(A) = 0.6×0.5 = 0.3.' },
                 { q: 'If P(A|B) = P(A), what can we conclude?', opts: ['A,B mutually exclusive','A and B are independent','P(A)=P(B)','B is impossible'], ans: 1, exp: 'P(A|B)=P(A) means B gives no information about A → A⊥B (independent).' },
                 { q: 'Bayes\' theorem computes:', opts: ['P(A∪B)','P(A)·P(B)','P(Bᵢ|A) from P(A|Bᵢ)','E[X]'], ans: 2, exp: 'Bayes: P(Bᵢ|A) = P(A|Bᵢ)P(Bᵢ)/P(A). Reverses conditioning.' }
             ],
             5: [
+                {"q": "Var(X)=2. Find Var(3X+4).", "opts": ["18", "22", "6", "10"], "ans": 0, "exp": "Square the scale factor and ignore the shift."},
+                {"q": "For a discrete X, F(3)=0.8 and F(3−)=0.55. Find P(X=3).", "opts": ["0.25", "0.2", "0.8", "0.55"], "ans": 0, "exp": "The jump of the CDF is the point mass."},
                 { q: 'X has PMF: P(X=1)=0.3, P(X=2)=0.5, P(X=3)=0.2. Find E[X].', opts: ['1.9','2.0','2.1','1.8'], ans: 0, exp: 'E[X] = 1×0.3+2×0.5+3×0.2 = 0.3+1.0+0.6 = 1.9.' },
                 { q: 'E[X]=3, E[X²]=13. Find Var(X).', opts: ['4','9','10','13'], ans: 0, exp: 'Var(X) = E[X²]−(E[X])² = 13−9 = 4.' },
                 { q: 'Which is ALWAYS true?', opts: ['Var(X)≥0','Var(X)=E[X]','Var(X)<1','Var(X)=σ'], ans: 0, exp: 'Variance = E[(X−μ)²] is a sum/integral of squares → always ≥ 0.' }
             ],
             6: [
+                {"q": "Poisson rate 3 per hour. P(no arrivals in two hours)?", "opts": ["exp(−6)", "exp(−3)", "0", "1/6"], "ans": 0, "exp": "The interval mean is six. Substitute zero in the PMF."},
+                {"q": "For X binomial with n=4 and p=0.5, find P(X=2).", "opts": ["1/8", "1/2", "3/8", "1/4"], "ans": 2, "exp": "Six of sixteen equally likely outcomes have two successes."},
                 { q: 'X~Bin(10,0.3). Find E[X].', opts: ['3','0.3','7','1.45'], ans: 0, exp: 'Binomial: E[X]=np=10×0.3=3.' },
                 { q: 'X~Geom(0.25). Find E[X].', opts: ['0.25','4','0.75','2'], ans: 1, exp: 'Geometric: E[X]=1/p=1/0.25=4. Average trials until first success.' },
                 { q: 'X~Poi(5). Find Var(X).', opts: ['25','5','√5','2.5'], ans: 1, exp: 'Poisson: E[X]=Var(X)=λ=5.' }
             ],
             8: [
+                {"q": "Mean 80, standard deviation 5. What is the z-score of 70?", "opts": ["−0.4", "−10", "−2", "2"], "ans": 2, "exp": "Subtract 80 and divide by 5."},
+                {"q": "For a continuous normal variable, P(X=2)?", "opts": ["0", "1", "0.5", "Depends on mean"], "ans": 0, "exp": "Single points have zero area."},
                 { q: 'X~N(10,4). Find P(X≤10).', opts: ['0.25','0.50','0.75','1.00'], ans: 1, exp: '10 is the mean μ. Normal is symmetric around μ, so P(X≤μ)=0.5.' },
                 { q: 'Z~N(0,1). P(−1≤Z≤1) ≈ ?', opts: ['68%','95%','99.7%','50%'], ans: 0, exp: '68-95-99.7 rule: 68% of data lies within ±1σ of mean.' },
                 { q: 'To standardize X~N(μ,σ²), use:', opts: ['Z=X/σ','Z=(X−μ)/σ','Z=X−μ','Z=X·σ'], ans: 1, exp: 'Z=(X−μ)/σ transforms to N(0,1), enabling the standard normal table.' }
@@ -4918,7 +4992,7 @@
                     <span class="font-mono text-amber-400 mr-2">${['A','B','C','D'][i]}.</span>${opt}
                 </button>`).join('')}
                 </div>
-                <div id="prob-quiz-exp" class="hidden mt-4 p-3 rounded-xl bg-slate-800 border border-slate-700 text-xs text-slate-300 leading-relaxed"></div>`;
+                <div role="status" id="prob-quiz-exp" class="hidden mt-4 p-3 rounded-xl bg-slate-800 border border-slate-700 text-xs text-slate-300 leading-relaxed"></div>`;
             if (nextBtn) { nextBtn.disabled = true; nextBtn.textContent = probQuizIdx < total-1 ? 'Next →' : 'Finish'; }
             probQuizAnswered = false;
         }
@@ -4944,9 +5018,11 @@
             if (nextBtn) nextBtn.disabled = false;
         }
         function nextProbQuiz() {
+            if (!probQuizAnswered) return;
             const questions = probQuizByWeek[probQuizWeek];
             if (probQuizIdx < questions.length - 1) { probQuizIdx++; renderProbQuiz(); }
             else {
+                document.getElementById("prob-quiz-bar").style.width = "100%";
                 const pct = Math.round((probQuizScore / questions.length) * 100);
                 const medal = pct >= 80 ? '🏆' : pct >= 60 ? '👍' : '📚';
                 const card = document.getElementById('prob-quiz-card');
@@ -4967,7 +5043,7 @@
 
 Topics: Combinatorics (Wk1), Basic Probability & Set Theory (Wk2), Conditional Probability & Bayes (Wk3-4), Discrete RV & PMF/CDF (Wk5), Discrete Distributions (Wk6), Hypergeometric/Exponential/Uniform (Wk7), Continuous RV & Normal (Wk8), Expectation/Variance/2D RV (Wk9), Joint Distributions (Wk10), Total Expectation (Wk11), Bivariate Normal (Wk12), CLT & LLN (Wk13).
 
-Instructions: Always give step-by-step solutions. Use clear math notation. Give intuitive explanations alongside formulas. Provide worked examples when helpful. Be concise yet thorough. When showing calculations, show each step.`;
+Instructions: Offer a hint first for homework. Give a worked solution when requested. Never claim access to unseen lecture notes. State distribution assumptions and check the result. Use clear math notation. Give intuitive explanations alongside formulas. Provide worked examples when helpful. Be concise yet thorough. When showing calculations, show each step.`;
 
         async function sendProbChat() {
             const input = document.getElementById('prob-chat-input');

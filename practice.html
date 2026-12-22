@@ -41,15 +41,16 @@ function bank(p,k){
  ]}
 let p,mode,week,items
 function home(){
- p=location.hash==='#probability';week=0
+ p=['#probability','#bayes'].includes(location.hash);week=0
  $('#title').textContent=p?'Probability':'Digital logic & hardware'
- show(0)
+ show(["#bayes","#mux"].includes(location.hash)?4:0)
 }
 function show(i){main.oninput=null;
  mode=i;items=bank(p,i<2?0:i-1)
- $('#tabs').innerHTML=['Weekly practice','Interactive lab','Mock exam A','Mock exam B'].map((s,j)=>'<button aria-pressed="'+(j===i)+'" onclick="show('+j+')">'+s+'</button>').join('')
+ $('#tabs').innerHTML=['Weekly practice','Interactive lab','Mock exam A','Mock exam B',p?'Bayes · בייס':'MUX · מרבב'].map((s,j)=>'<button aria-pressed="'+(j===i)+'" onclick="show('+j+')">'+s+'</button>').join('')
  if(!i)practice()
  else if(i===1)lab()
+ else if(i===4)explore()
  else main.innerHTML='<article><small>Practice assessment · Form '+(i===2?'A':'B')+'</small><h2>'+items.length+' questions · 30 minutes</h2>One numeric problem per week. Work on paper, then enter your answers. Each is worth one point. Blank answers score zero. Solutions appear after submission or timeout. Switching sections ends the attempt.<p><button class="go" onclick="begin()">Start exam</button></p></article>'
 }
 const promptRow=j=>'<article id="q'+j+'"><small>Week '+(j+1)+' / '+items[j][0]+'</small><label>'+items[j][1]+'<br><input type="text" autocomplete="off" placeholder="Answer"></label><output aria-live="polite"></output></article>'
@@ -110,6 +111,30 @@ function draw(){
  $('#result').innerHTML='<aside><small>Output · Carry | Sum</small><h2>'+((a&b)|(x&c))+' '+(x^c)+'₂ = '+(a+b+c)+' decimal</h2>First XOR: A ⊕ B = '+x+'<br>Sum: '+x+' ⊕ '+c+' = '+(x^c)+'<br>Carry: (A AND B) OR (XOR AND input carry) = '+((a&b)|(x&c))+'</aside>Try all eight inputs. A carry occurs whenever at least two bits are set.'
  }
 }
+let he=false, rates=[20,80,10], bits=[0,1,1,0,1,0]
+const tr=(en,il)=>he?il:en
+function explore(){
+ main.innerHTML='<article lang="'+(he?'he':'en')+'" dir="'+(he?'rtl':'ltr')+'"><div class="row"><small>'+tr('Week ','שבוע ')+(p?3:6)+'</small><button onclick="he=!he;explore()">'+tr('עברית','English')+'</button><button onclick="resetLab()">'+tr('Reset','איפוס')+'</button></div><h2>'+ (p?tr('Bayes’ theorem · Which box?','משפט בייס · מאיזו קופסה?'):tr('4-to-1 multiplexer','מרבב 4 ל־1'))+'</h2><p>'+ (p?tr('Pick a box, then draw one ball. Given a red ball, how likely is box A? Adjust the starting odds and the fraction of red balls in each box.','בוחרים קופסה ומוציאים ממנה כדור. אם הכדור אדום, מה ההסתברות שנבחרה קופסה A? שנו את הסתברות הבחירה ואת שיעור הכדורים האדומים בכל קופסה.'):tr('Two select bits route one of four inputs to Y. Toggle any bit and trace the highlighted path.','שתי סיביות בחירה מנתבות אחד מארבעה קלטים למוצא Y. שנו סיבית ועקבו אחר המסלול המודגש.'))+'</p><div id="controls"></div><div id="calc" aria-live="polite"></div><details><summary>'+tr('Try a challenge','תרגיל נוסף')+'</summary><p>'+ (p?tr('Reset. Change only the chance of choosing A until both boxes are equally likely given red.','אפסו ושנו רק את ההסתברות לבחור בקופסה A עד שלאחר קבלת כדור אדום שתי הקופסאות יהיו סבירות באותה מידה.'):tr('Reset. The data bits implement XOR of the selectors. Which one bit turns it into OR?','אפסו. סיביות הנתונים מממשות XOR של סיביות הבחירה. איזו סיבית אחת יש לשנות כדי לממש OR?'))+'</p><details><summary>'+tr('Solution','פתרון')+'</summary>'+ (p?tr('Solve 0.8x = 0.1(1−x). The exact prior is 1/9. Try 11.1% for an approximation.','פתרו את המשוואה <bdi dir="ltr">0.8x = 0.1(1−x)</bdi>. ההסתברות המדויקת היא תשיעית. נסו 11.1% לקירוב.'):tr('Set D3 to 1. Only address 11 differs between XOR and OR.','שנו את D3 ל־1. רק בכתובת 11 יש הבדל בין XOR לבין OR.'))+'</details></details></article>'
+ if(p){
+ $('#controls').innerHTML=[tr('Choose A','בחירה בקופסה A'),tr('Red in A','אדומים בקופסה A'),tr('Red in B','אדומים בקופסה B')].map((s,i)=>'<label>'+s+' · <b dir="ltr">'+rates[i]+'%</b><input style="display:block;width:100%" dir="ltr" type="range" min="0" max="100" step="0.1" value="'+rates[i]+'" oninput="rates['+i+']=+this.value;this.previousElementSibling.textContent=this.value+\'%\';bayes()"></label>').join('')
+ bayes()
+ }else{
+ $('#controls').innerHTML='<div dir="ltr" class="row">'+bits.map((v,i)=> (i===4?'</div><div dir="ltr" class="row" style="margin-top:12px">':'')+'<button onclick="bits['+i+']^=1;mux()"></button>').join('')+'</div>'
+ mux()
+ }
+}
+function resetLab(){rates=[20,80,10];bits=[0,1,1,0,1,0];explore()}
+function bayes(){
+ const [x,y,z]=rates.map(v=>Math.round(10*v)),a=x*y,b=(1000-x)*z,total=a+b
+ const pct=v=>fmt(v/10000)+'%'
+ $('#calc').innerHTML='<aside><div dir="ltr">P(A ∩ R) = '+pct(a)+'<br>P(B ∩ R) = '+pct(b)+'<br>P(R) = '+pct(total)+'</div><p>'+tr('Among red draws','מתוך כל ההוצאות של כדור אדום')+'</p>'+(total?'<div dir="ltr" class="bar" style="background:#ffcd80"><i style="width:'+100*a/total+'%"></i></div><div dir="ltr"><strong>A · '+fmt(100*a/total)+'%</strong> &nbsp; <b>B · '+fmt(100*b/total)+'%</b></div><p dir="ltr">P(A | R) = '+pct(a)+' / '+pct(total)+' ≈ '+fmt(100*a/total)+'%</p>'+tr('The numerator counts red draws from A. The denominator includes red draws from both boxes.','המונה מייצג הוצאת כדור אדום מקופסה A. המכנה כולל את כל הדרכים להוציא כדור אדום משתי הקופסאות.'):tr('Undefined. Red is impossible with these settings.','ההסתברות המותנית אינה מוגדרת כי אין אפשרות להוציא כדור אדום.'))+'</aside>'
+}
+function mux(){
+ const j=2*bits[4]+bits[5]
+ main.querySelectorAll('#controls button').forEach((el,i)=>{el.textContent=['D0','D1','D2','D3','S1','S0'][i]+' = '+bits[i];el.setAttribute('aria-pressed',!!bits[i])})
+ $('#calc').innerHTML='<aside dir="ltr"><svg viewBox="0 0 320 158" style="width:100%;max-width:460px" aria-hidden="true"><path d="M120 3 L200 35 V123 L120 155Z" fill="#18354c" stroke="#8ca3bc"/>'+bits.slice(0,4).map((v,i)=>'<g fill="'+(i===j?'#65eed3':'#a3b1c9')+'"><text x="3" y="'+(24+40*i)+'">D'+i+' = '+v+'</text><path stroke="currentColor" style="color:'+(i===j?'#65eed3':'#51667e')+'" stroke-width="3" fill="none" d="M66 '+(19+40*i)+' H120 '+(i===j?'L200 79 H242':'')+'"/></g>').join('')+'<text x="252" y="85" fill="#65eed3">Y = '+bits[j]+'</text></svg><div>S1 S0 = '+bits[4]+bits[5]+'₂ → 2 × '+bits[4]+' + '+bits[5]+' = '+j+'</div><strong>Y = D'+j+' = '+bits[j]+'</strong></aside>'
+}
+
 function leave(){
  if(!active||confirm('End the exam and discard your answers?')){active=false;clearInterval(timer);main.oninput=null;return true}
  return false

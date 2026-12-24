@@ -1840,6 +1840,7 @@
                         </button>
 <button onclick="switchProbTab('events')" id="prob-tab-btn-events" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 2 · Events &amp; Probability</button>
 <button onclick="switchProbTab('conditional')" id="prob-tab-btn-conditional" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 3 · Conditional Probability</button>
+<button onclick="switchProbTab('independence')" id="prob-tab-btn-independence" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 4 · Independence</button>
                         <div class="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-3 mt-6 mb-2">📅 Course Content</div>
                         <button onclick="switchProbTab('prob-weekly')" id="prob-tab-btn-prob-weekly" class="prob-tab-btn flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
@@ -2266,28 +2267,28 @@
                         <!-- MODULE: WEEKLY HUB -->
 <section id="prob-tab-content-events" class="prob-tab-content hidden">
 <style>
-:is(#eventlesson,#bayeslesson){max-width:930px;margin:auto;color:#d7e4f6;font:15px/1.68 system-ui;overflow-wrap:anywhere}
-:is(#eventlesson,#bayeslesson) article{padding:clamp(14px,3vw,28px);background:#101c30;border:1px solid #293d57;border-radius:18px;margin-bottom:18px}
-:is(#eventlesson,#bayeslesson) h2,:is(#eventlesson,#bayeslesson) h3{font-weight:750;line-height:1.2;color:white;margin:8px 0 16px;font-size:22px}
-:is(#eventlesson,#bayeslesson) h2{font-size:clamp(24px,4vw,36px)}
-:is(#eventlesson,#bayeslesson) p{max-width:74ch;margin:12px 0}
-:is(#eventlesson,#bayeslesson) small{letter-spacing:.09em;color:#ffcb77;font-weight:700}
-:is(#eventlesson,#bayeslesson) strong,:is(#eventlesson,#bayeslesson) summary{color:#74e6d5;font-weight:650}
-:is(#eventlesson,#bayeslesson) summary{cursor:pointer;padding:9px 0}
-:is(#eventlesson,#bayeslesson) .buttons{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
-:is(#eventlesson,#bayeslesson) button{font-weight:600;color:white;border:1px solid #49617c;border-radius:10px;padding:9px 12px;background:#1b2c44}
-:is(#eventlesson,#bayeslesson) button:hover,:is(#eventlesson,#bayeslesson) button:focus-visible{outline:2px solid #ffc369}
-:is(#eventlesson,#bayeslesson) button[aria-pressed=true],:is(#eventlesson,#bayeslesson) .action{background:#7de7d5;color:#08212b}
-:is(#eventlesson,#bayeslesson) table{width:100%;max-width:460px;text-align:center;margin:15px 0;font-variant-numeric:tabular-nums}
-:is(#eventlesson,#bayeslesson) td,:is(#eventlesson,#bayeslesson) th{padding:7px;border:1px solid #3c516a}
-:is(#eventlesson,#bayeslesson) th{background:#1a3148}:is(#eventlesson,#bayeslesson) td.same{background:#f7c56d;color:#142033;font-weight:bold}
-:is(#eventlesson,#bayeslesson) output,:is(#eventlesson,#bayeslesson) .note{display:block;background:#081426;border-radius:12px;padding:14px;margin:10px 0;color:#c6f8ef}
-:is(#eventlesson,#bayeslesson) output:empty{display:none}
-:is(#eventlesson,#bayeslesson) .diagram{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:center}
-:is(#eventlesson,#bayeslesson) svg{width:100%;max-width:470px}
-:is(#eventlesson,#bayeslesson) .track{background:#33435a;border-radius:5px;height:10px;overflow:hidden;margin:6px 0 14px}
-:is(#eventlesson,#bayeslesson) .track i{display:block;height:100%;background:#74e6d5}
-@media(max-width:760px){:is(#eventlesson,#bayeslesson) .diagram{grid-template-columns:1fr}}
+:is(#eventlesson,#bayeslesson,#indlesson){max-width:930px;margin:auto;color:#d7e4f6;font:15px/1.68 system-ui;overflow-wrap:anywhere}
+:is(#eventlesson,#bayeslesson,#indlesson) article{padding:clamp(14px,3vw,28px);background:#101c30;border:1px solid #293d57;border-radius:18px;margin-bottom:18px}
+:is(#eventlesson,#bayeslesson,#indlesson) h2,:is(#eventlesson,#bayeslesson,#indlesson) h3{font-weight:750;line-height:1.2;color:white;margin:8px 0 16px;font-size:22px}
+:is(#eventlesson,#bayeslesson,#indlesson) h2{font-size:clamp(24px,4vw,36px)}
+:is(#eventlesson,#bayeslesson,#indlesson) p{max-width:74ch;margin:12px 0}
+:is(#eventlesson,#bayeslesson,#indlesson) small{letter-spacing:.09em;color:#ffcb77;font-weight:700}
+:is(#eventlesson,#bayeslesson,#indlesson) strong,:is(#eventlesson,#bayeslesson,#indlesson) summary{color:#74e6d5;font-weight:650}
+:is(#eventlesson,#bayeslesson,#indlesson) summary{cursor:pointer;padding:9px 0}
+:is(#eventlesson,#bayeslesson,#indlesson) .buttons{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+:is(#eventlesson,#bayeslesson,#indlesson) button{font-weight:600;color:white;border:1px solid #49617c;border-radius:10px;padding:9px 12px;background:#1b2c44}
+:is(#eventlesson,#bayeslesson,#indlesson) button:hover,:is(#eventlesson,#bayeslesson,#indlesson) button:focus-visible{outline:2px solid #ffc369}
+:is(#eventlesson,#bayeslesson,#indlesson) button[aria-pressed=true],:is(#eventlesson,#bayeslesson,#indlesson) .action{background:#7de7d5;color:#08212b}
+:is(#eventlesson,#bayeslesson,#indlesson) table{width:100%;max-width:460px;text-align:center;margin:15px 0;font-variant-numeric:tabular-nums}
+:is(#eventlesson,#bayeslesson,#indlesson) td,:is(#eventlesson,#bayeslesson,#indlesson) th{padding:7px;border:1px solid #3c516a}
+:is(#eventlesson,#bayeslesson,#indlesson) th{background:#1a3148}:is(#eventlesson,#bayeslesson,#indlesson) td.same{background:#f7c56d;color:#142033;font-weight:bold}
+:is(#eventlesson,#bayeslesson,#indlesson) output,:is(#eventlesson,#bayeslesson,#indlesson) .note{display:block;background:#081426;border-radius:12px;padding:14px;margin:10px 0;color:#c6f8ef}
+:is(#eventlesson,#bayeslesson,#indlesson) output:empty{display:none}
+:is(#eventlesson,#bayeslesson,#indlesson) .diagram{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:center}
+:is(#eventlesson,#bayeslesson,#indlesson) svg{width:100%;max-width:470px}
+:is(#eventlesson,#bayeslesson,#indlesson) .track{background:#33435a;border-radius:5px;height:10px;overflow:hidden;margin:6px 0 14px}
+:is(#eventlesson,#bayeslesson,#indlesson) .track i{display:block;height:100%;background:#74e6d5}
+@media(max-width:760px){:is(#eventlesson,#bayeslesson,#indlesson) .diagram{grid-template-columns:1fr}}
 </style>
 <div id="eventlesson">
 <article>
@@ -2496,6 +2497,7 @@
 <details><summary>Reveal the two paths</summary>If the original was white, drawing white is certain. This path weighs 1/2 × 1. If it was black, the path weighs 1/2 × 1/2. Only the first path leaves a white ball. Its share of both white-draw paths is (1/2)/(1/2 + 1/4) = 2/3.</details></details>
 <p>Before the quiz, say which event fixes the denominator, why the branches of a fork sum to one and why equal marginal probabilities need not imply independence.</p>
 <button class="action" onclick="switchProbTab('prob-quiz');startProbQuiz(3)">Take the Week 3 quiz →</button>
+<button class="action" onclick="switchProbTab('independence')">Continue to Week 4 →</button>
 </article>
 </div>
 <script>
@@ -2518,7 +2520,82 @@ group('parts3','partsout3',['4% is the rate of defects given A. What do you know
 })()
 </script>
 </section>
-                        <section id="prob-tab-content-prob-weekly" class="prob-tab-content hidden space-y-6">
+                        <section id="prob-tab-content-independence" class="prob-tab-content hidden">
+<div id="indlesson" class="space-y-5">
+<article>
+<small>WEEK 04 · INDEPENDENCE</small>
+<h2>When does a clue change the odds?</h2>
+<p>You roll two fair, independent dice. A friend tells you the first die is odd. Does that help you predict whether the second is odd? What if you already know the sum is odd?</p>
+<p>In Week 3 we changed the denominator when we learned a clue. Now compare the fraction before and after the change. By the end you should be able to test independence, explain what a third event can change and decide when to multiply probabilities.</p>
+</article>
+<article>
+<small>01 · WORKED EXAMPLE · HOMEWORK 4, QUESTION 2</small>
+<h3>Follow the odd outcomes</h3>
+<p>Let <strong>A</strong> mean the first die is odd, <strong>B</strong> the second is odd and <strong>C</strong> the sum is odd. Each die has three odd and three even faces. Each cell below represents 3 × 3 = 9 of the 36 equally likely ordered rolls.</p>
+<p>Choose a clue. Count the highlighted rolls in the odd column and divide by all highlighted rolls.</p>
+<div class="buttons" id="dice4"><button>All rolls</button><button>A only known</button><button>C only known</button><button>Both A and C known</button></div>
+<table class="mt-4"><caption>First die ↓ &nbsp; Second die →</caption><thead><tr><th scope="col">First</th><th scope="col">Odd (B)</th><th scope="col">Even</th></tr></thead>
+<tbody id="grid4"><tr><th scope="row">Odd</th><td>9</td><td>9</td></tr><tr><th scope="row">Even</th><td>9</td><td>9</td></tr></tbody></table>
+<output id="read4" aria-live="polite"></output>
+<p>For any events, <strong>independence means P(A ∩ B) = P(A) × P(B)</strong>. When P(A) is positive, dividing by P(A) gives P(B | A) = P(B). Here the fraction stays at 1/2 when we learn A alone.</p>
+<details><summary>Why do we sometimes multiply different numbers?</summary>
+<p>The general rule is P(A ∩ B) = P(A) × P(B | A) when P(A) &gt; 0. For three events, multiply P(A) × P(B | A) × P(C | A ∩ B) whenever the conditions have positive probability. Each factor accounts for everything learned so far.</p>
+<p>Disjoint events with positive probabilities cannot be independent. Learning one happened makes the other impossible, so their intersection has probability zero while their product is positive.</p></details>
+</article>
+<article>
+<small>02 · THREE EVENTS</small>
+<h3>Can every pair pass while the triple fails?</h3>
+<p>A, B and C each have probability 1/2. A and B share the odd–odd cell. A and C share odd–even. B and C share even–odd. Each intersection has probability 9/36 = 1/4, exactly 1/2 × 1/2. This proves <strong>pairwise independence</strong>.</p>
+<p>For <strong>mutual independence</strong> of three events, all three pair tests must pass and the triple intersection must equal the product of the three probabilities. What is the actual probability of A ∩ B ∩ C?</p>
+<div class="buttons" id="triple4"><button>0</button><button>1/8</button><button>1/4</button></div><output id="tripleout4" aria-live="polite"></output>
+<details><summary>Check the triple and explain the result</summary>Two odd numbers add to an even number. The triple is impossible, so 0 ≠ 1/8. Any two of these parity clues determine the third.</details>
+<h3 class="mt-5">What changes once C is known?</h3>
+<p>Conditional independence asks the same question inside C, with P(C) &gt; 0. Test whether P(A ∩ B | C) = P(A | C) × P(B | C).</p>
+<p>Only the two off-diagonal cells remain. Each die is still odd half the time, but they can never both be odd. The left side is 0 and the right side is 1/4. A and B are dependent given C.</p>
+</article>
+<article>
+<small>03 · GUIDED PRACTICE · EXERCISE SESSION 4, PROBLEM 2</small>
+<h3>How much does a backup help?</h3>
+<p>Two components each fail with probability 10%. A parallel system works if at least one works. First assume independent failures. What is the probability the system works?</p>
+<details><summary>Hint</summary>Describe the one way the system can stop. Compute its probability first, then subtract from 1.</details>
+<div class="buttons" id="backup4"><button>81%</button><button>90%</button><button>99%</button></div><output id="backupout4" aria-live="polite"></output>
+<details><summary>New scenario · What if the components share a power supply?</summary>Suppose a power cut occurs with probability 10% and is the only cause of failure. Both fail together. Given one failure, the other fails with probability 1. The system now works with probability 1 − 0.10 × 1 = 90%. Each component still has the same failure rate.</details>
+</article>
+<article>
+<small>04 · APPLY WEEK 3 · HOMEWORK 4, QUESTION 1</small>
+<h3>Where was the problem solved?</h3>
+<p>A student chooses the office, lawn or cafeteria with equal probability. The chances of solving a problem there are 90%, 70% and 30% respectively. You see the completed solution. How likely is it the student chose the lawn?</p>
+<details><summary>Hint</summary>Imagine 30 attempts split equally among the locations. Count the expected successes at each location before choosing your denominator.</details>
+<div class="buttons" id="lawn4"><button>7/10</button><button>1/3</button><button>7/19</button></div><output id="lawnout4" aria-live="polite"></output>
+<details><summary>Compare your reasoning</summary>Expect 9 + 7 + 3 = 19 successes. Seven come from the lawn. Bayes’ rule gives (0.7/3) ÷ ((0.9 + 0.7 + 0.3)/3) = 7/19. This differs from 1/3, so solving and choosing the lawn are dependent.</details>
+<p>Before the quiz, explain why a backup can be useless even when each component works 90% of the time.</p>
+<button class="action" onclick="switchProbTab('prob-quiz');startProbQuiz(4)">Take the Week 4 quiz →</button>
+</article>
+</div>
+<script>
+(function(){
+ const root=document.getElementById('indlesson');
+ function bind(id,answers,output){
+ const buttons=root.querySelectorAll('#'+id+' button');
+ buttons.forEach((btn,i)=>btn.onclick=()=>{
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+ root.querySelector('#'+output).textContent=answers[i];
+ if(id==='dice4')root.querySelectorAll('#grid4 td').forEach((cell,j)=>{
+ const keep=['1111','1100','0110','0100'][i][j]==='1';
+ cell.textContent=keep?'9':'—';
+ cell.style.backgroundColor=keep?'#115e59':'#101827';
+ });
+ });
+ if(id==='dice4')buttons[0].click();
+ }
+ bind('dice4',['P(B) = 18/36 = 1/2. Both rows count.','P(B | A) = 9/18 = 1/2. Removing the even row halves both counts.','P(B | C) = 9/18 = 1/2. An odd sum requires opposite parities.','P(B | A ∩ C) = 0/9 = 0. An odd first die and an odd sum force an even second die.'],'read4');
+ bind('triple4',['Correct. Odd plus odd is even. No cell satisfies all three clues.','That product would require mutual independence. Try adding two odd numbers.','This counts two odd dice. Can their sum also be odd?'],'tripleout4');
+ bind('backup4',['That counts both working. One working component is enough.','That is the reliability of one component. The backup can still rescue a failure.','Correct. Both fail with probability 0.1 × 0.1 = 0.01, so the system works with probability 0.99.'],'backupout4');
+ bind('lawn4',['That is the chance of success given the lawn. Reverse the condition.','That is the chance before learning the result. Compare the three success rates.','Correct. The lawn accounts for 7 of 19 expected successes.'],'lawnout4');
+})();
+</script>
+</section>
+<section id="prob-tab-content-prob-weekly" class="prob-tab-content hidden space-y-6">
                             <div class="bg-gradient-to-r from-slate-900 to-slate-800 p-6 rounded-2xl border border-amber-800/40 relative overflow-hidden">
                                 <div class="absolute top-0 right-0 w-64 h-64 bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>
                                 <h2 class="text-2xl font-bold mb-2">📅 Weekly Study Hub — Probability</h2>
@@ -2626,7 +2703,7 @@ group('parts3','partsout3',['4% is the rate of defects given A. What do you know
                                         <div class="flex items-center gap-4"><span class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-extrabold text-sm flex items-center justify-center shrink-0">04</span><div><h3 class="font-bold text-slate-100 text-sm">Independence &amp; Conditional Probability (cont.)</h3><div class="flex flex-wrap gap-1.5 mt-1"><span class="text-[10px] bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded-full">Independence</span><span class="text-[10px] bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded-full">Bayes Applications</span></div></div></div>
                                         <svg class="week-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                                     </button>
-                                    <div class="prob-week-body"><div class="px-5 pb-5 border-t border-slate-800/60"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4"><div><h4 class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-3">Key Concepts</h4><ul class="space-y-2 text-xs text-slate-300"><li class="flex items-start gap-2"><span class="text-emerald-400 mt-0.5">▸</span>Independence: $A\perp B \iff P(A\cap B)=P(A)\cdot P(B)$</li><li class="flex items-start gap-2"><span class="text-emerald-400 mt-0.5">▸</span>Pairwise vs mutual independence (subtle difference!)</li><li class="flex items-start gap-2"><span class="text-emerald-400 mt-0.5">▸</span>Conditional independence: $A\perp B\,|\,C$</li><li class="flex items-start gap-2"><span class="text-emerald-400 mt-0.5">▸</span>Generalized product rule: $P(A\cap B)=P(A|B)\cdot P(B)$</li></ul></div><div><h4 class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-3">Infographic</h4><img src="assets/images/prob_wk4_concepts.jpg" alt="Probability Concepts" class="rounded-xl border border-slate-700 cursor-pointer hover:border-emerald-500 transition-all object-cover w-full h-48" onclick="openLightbox(this.src, 'Probability Concepts')" onerror="this.style.display='none'"></div></div></div></div>
+                                    <div class="prob-week-body"><div class="px-5 pb-5 border-t border-slate-800/60"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4"><div><button class="text-amber-300 font-bold mb-4" onclick="switchProbTab('independence')">Open Week 4 lesson →</button><h4 class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-3">Key Concepts</h4><ul class="space-y-2 text-xs text-slate-300"><li class="flex items-start gap-2"><span class="text-emerald-400 mt-0.5">▸</span>Independence: $A\perp B \iff P(A\cap B)=P(A)\cdot P(B)$</li><li class="flex items-start gap-2"><span class="text-emerald-400 mt-0.5">▸</span>Pairwise vs mutual independence (subtle difference!)</li><li class="flex items-start gap-2"><span class="text-emerald-400 mt-0.5">▸</span>Conditional independence: $A\perp B\,|\,C$</li><li class="flex items-start gap-2"><span class="text-emerald-400 mt-0.5">▸</span>Generalized product rule: $P(A\cap B)=P(A|B)\cdot P(B)$</li></ul></div><div><h4 class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-3">Infographic</h4><img src="assets/images/prob_wk4_concepts.jpg" alt="Probability Concepts" class="rounded-xl border border-slate-700 cursor-pointer hover:border-emerald-500 transition-all object-cover w-full h-48" onclick="openLightbox(this.src, 'Probability Concepts')" onerror="this.style.display='none'"></div></div></div></div>
                                 </div>
                                 <!-- WK 5 -->
                                 <div class="bg-slate-900 border border-amber-800/40 rounded-2xl overflow-hidden">
@@ -5224,6 +5301,7 @@ Instructions: Offer a hint first for homework. Give a worked solution when reque
             if(location.hash==='#combinatorics'){switchCourse('prob');switchProbTab('combinatorics');document.getElementById('countlab').scrollIntoView()}
             if(location.hash==='#week2'){switchCourse('prob');switchProbTab('events')}
             if(location.hash==='#week3'){switchCourse('prob');switchProbTab('conditional')}
+            if(location.hash==='#week4'){switchCourse('prob');switchProbTab('independence')}
             neutralizeGoogleTranslateHighlights();
         }
     </script>

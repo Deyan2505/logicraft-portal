@@ -1836,8 +1836,9 @@
                         <div class="text-[10px] font-bold text-amber-500/80 uppercase tracking-widest px-3 mb-2">Simulators &amp; Tools</div>
                         <button onclick="switchProbTab('combinatorics')" id="prob-tab-btn-combinatorics" class="prob-tab-btn active flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all bg-amber-600 text-white shadow-md">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-                            <span>Combinatorics Calc</span>
+                            <span>Week 1 · Combinatorics</span>
                         </button>
+<button onclick="switchProbTab('events')" id="prob-tab-btn-events" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 2 · Events &amp; Probability</button>
                         <div class="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-3 mt-6 mb-2">📅 Course Content</div>
                         <button onclick="switchProbTab('prob-weekly')" id="prob-tab-btn-prob-weekly" class="prob-tab-btn flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
@@ -1936,7 +1937,7 @@
 <p>A café sells four tea varieties. You buy two packets and may choose the same variety twice. How many different purchases can you make? Predict the answer before checking.</p>
 <div class="line" id="tea"><button>6</button><button>16</button><button>10</button><button>8</button></div><output id="teamsg"></output>
 <p><strong>Before using the calculator</strong> ask whether exchanging two choices changes the outcome and whether the same item can appear twice. Try n = 5 and r = 3 below. Can you match 60, 10, 125 and 35 to their stories?</p>
-<button onclick="switchProbTab('prob-quiz');startProbQuiz(1)">Take the Week 1 quiz →</button>
+<button onclick="switchProbTab('prob-quiz');startProbQuiz(1)">Take the Week 1 quiz →</button> <button onclick="switchProbTab('events')">Continue to Week 2 →</button>
 </article>
 <script>
 (()=>{
@@ -2262,6 +2263,155 @@
                         </section>
 
                         <!-- MODULE: WEEKLY HUB -->
+<section id="prob-tab-content-events" class="prob-tab-content hidden">
+<style>
+#eventlesson{max-width:930px;margin:auto;color:#d7e4f6;font:15px/1.68 system-ui;overflow-wrap:anywhere}
+#eventlesson article{padding:clamp(14px,3vw,28px);background:#101c30;border:1px solid #293d57;border-radius:18px;margin-bottom:18px}
+#eventlesson h2,#eventlesson h3{font-weight:750;line-height:1.2;color:white;margin:8px 0 16px;font-size:22px}
+#eventlesson h2{font-size:clamp(24px,4vw,36px)}
+#eventlesson p{max-width:74ch;margin:12px 0}
+#eventlesson small{letter-spacing:.09em;color:#ffcb77;font-weight:700}
+#eventlesson strong,#eventlesson summary{color:#74e6d5;font-weight:650}
+#eventlesson summary{cursor:pointer;padding:9px 0}
+#eventlesson .buttons{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+#eventlesson button{font-weight:600;color:white;border:1px solid #49617c;border-radius:10px;padding:9px 12px;background:#1b2c44}
+#eventlesson button:hover,#eventlesson button:focus-visible{outline:2px solid #ffc369}
+#eventlesson button[aria-pressed=true],#eventlesson .action{background:#7de7d5;color:#08212b}
+#eventlesson table{width:100%;max-width:460px;text-align:center;margin:15px 0;font-variant-numeric:tabular-nums}
+#eventlesson td,#eventlesson th{padding:7px;border:1px solid #3c516a}
+#eventlesson th{background:#1a3148}#eventlesson td.same{background:#f7c56d;color:#142033;font-weight:bold}
+#eventlesson output,#eventlesson .note{display:block;background:#081426;border-radius:12px;padding:14px;margin:10px 0;color:#c6f8ef}
+#eventlesson output:empty{display:none}
+#eventlesson .diagram{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:center}
+#eventlesson svg{width:100%;max-width:470px}
+#eventlesson .track{background:#33435a;border-radius:5px;height:10px;overflow:hidden;margin:6px 0 14px}
+#eventlesson .track i{display:block;height:100%;background:#74e6d5}
+@media(max-width:760px){#eventlesson .diagram{grid-template-columns:1fr}}
+</style>
+<div id="eventlesson">
+<article>
+<small>PROBABILITY &nbsp; / &nbsp; WEEK 02</small>
+<h2>Basic probability &amp; set theory</h2>
+<p>Last week you learned to count outcomes. This week, ask a question before dividing two counts. <strong>Are all the outcomes equally likely?</strong> You will learn to choose a sample space, combine events without counting twice and check a prediction with repeated trials.</p>
+<h3>1 · Nine ways to give, six possible totals</h3>
+<small>ADAPTED FROM HOMEWORK 2 · QUESTION 1</small>
+<p>Two people each decide whether to give 0, 5 or 15 shekels. If we record both gifts, an <strong>outcome</strong> is an ordered pair. The <strong>sample space Ω</strong> contains all nine pairs. Each cell below shows their sum.</p>
+<table><caption>First gift ↓ &nbsp; Second gift →</caption><thead><tr><th>+</th><th>0</th><th>5</th><th>15</th></tr></thead><tbody>
+<tr><th>0</th><td>0</td><td>5</td><td>15</td></tr>
+<tr><th>5</th><td>5</td><td>10</td><td class="same">20</td></tr>
+<tr><th>15</th><td>15</td><td class="same">20</td><td>30</td></tr></tbody></table>
+<p>An <strong>event</strong> is a set of outcomes. “The total is 20” contains (5,15) and (15,5). If we record only the total, our sample space becomes {0, 5, 10, 15, 20, 30}. We lose the information about who gave what.</p>
+<details><summary>Is the chance of 20 equal to 1/6?</summary>
+<p>The list of possible gifts alone cannot tell us. For this extension, suppose both people choose independently and each amount is equally likely. Then each pair has probability 1/3 × 1/3 = 1/9. Two cells give 20, but only one gives 30. Their probabilities are 2/9 and 1/9. The six totals have different weights.</p></details>
+</article>
+<article>
+<small>EXPLORE &nbsp; / &nbsp; ONE FAIR DIE</small>
+<h3>2 · What does “or” include?</h3>
+<p>Let A be an even roll {2, 4, 6} and B a roll above 3 {4, 5, 6}. Predict which numbers belong to both. Select a rule to shade its outcomes. Count the numbers, since the areas are schematic.</p>
+<div class="buttons" id="setbuttons"></div>
+<div class="diagram"><svg viewBox="0 0 340 210" role="img" aria-label="Sample space of one die. The selected event is listed beside the diagram.">
+<defs><clipPath id="w2left"><circle cx="121" cy="108" r="79"/></clipPath>
+<mask id="w2notA"><rect width="340" height="210" fill="white"/><circle cx="121" cy="108" r="79" fill="black"/></mask>
+<mask id="w2notB"><rect width="340" height="210" fill="white"/><circle cx="219" cy="108" r="79" fill="black"/></mask></defs>
+<rect width="340" height="210" rx="16" fill="#081426"/>
+<g id="regions" fill="#137569">
+<circle cx="121" cy="108" r="79" mask="url(#w2notB)"/>
+<circle cx="219" cy="108" r="79" clip-path="url(#w2left)"/>
+<circle cx="219" cy="108" r="79" mask="url(#w2notA)"/>
+<g mask="url(#w2notA)"><rect width="340" height="210" mask="url(#w2notB)"/></g></g>
+<g fill="none" stroke="#bdd1ed" stroke-width="2"><circle cx="121" cy="108" r="79"/><circle cx="219" cy="108" r="79"/></g>
+<g fill="white" text-anchor="middle" font-size="18" font-weight="bold"><text x="20" y="25">Ω</text><text x="95" y="22">A</text><text x="245" y="22">B</text><text x="95" y="114">2</text><text x="170" y="95">4</text><text x="170" y="134">6</text><text x="245" y="114">5</text><text x="25" y="172">1</text><text x="315" y="172">3</text></g></svg>
+<output id="eventresult"></output></div>
+<h3>3 · Why the rules work</h3>
+<p>Kolmogorov’s axioms give us three starting points.</p>
+<p><strong>Nonnegativity.</strong> Every event has probability at least zero. Each face of our fair die contributes 1/6.</p>
+<p><strong>Normalization.</strong> P(Ω) = 1. One of the six faces must appear, so their total weight is 6/6.</p>
+<p><strong>Countable additivity.</strong> For a finite or countably infinite collection of pairwise disjoint events, the probability of their union is the sum of their probabilities. Rolling 2 and rolling 5 cannot both happen in one roll, so the chance of either is 1/6 + 1/6.</p>
+<div class="note">A and its complement partition Ω. Therefore P(A) + P(Aᶜ) = 1, giving <strong>P(Aᶜ) = 1 − P(A)</strong>.</div>
+<p>A and B overlap. Adding 3/6 and 3/6 counts 4 and 6 twice. Keep A, then add only the part of B outside A. That part has probability P(B) − P(A ∩ B).</p>
+<div class="note">P(A ∪ B) = P(A) + P(B) − P(A ∩ B)<br> = 3/6 + 3/6 − 2/6 = <strong>4/6</strong>.</div>
+<details><summary>Why does “neither” mean “not A and not B”?</summary>Outside the union, 1 and 3 avoid both circles. So (A ∪ B)ᶜ = Aᶜ ∩ Bᶜ. Similarly, missing at least one circle means you are outside the intersection. This gives (A ∩ B)ᶜ = Aᶜ ∪ Bᶜ. These are De Morgan’s laws.</details>
+<details><summary>Extend the rule to three events</summary><p>Add all three probabilities. Subtract the three pairwise intersections. An outcome in all three was added three times and removed three times, so restore it once.</p>
+<p>P(A ∪ B ∪ C) = P(A) + P(B) + P(C) − P(A ∩ B) − P(A ∩ C) − P(B ∩ C) + P(A ∩ B ∩ C).</p>
+<p>Let C = {1, 4}. The numerator becomes 3 + 3 + 2 − 2 − 1 − 1 + 1 = 5. Only 3 is outside the union.</p></details>
+</article>
+<article>
+<small>SIMULATION &nbsp; / &nbsp; HOMEWORK 2 · QUESTION 2, ADAPTED</small>
+<h3>4 · Does a short run match the theory?</h3>
+<p>Flip a fair coin three times independently, recording 0 or 1. Order matters. Each sequence has probability (1/2)³ = 1/8.</p>
+<div class="note">000 · 001 · 010 · 011 · 100 · 101 · 110 · 111</div>
+<p>Only 010 matches that exact sequence. For exactly one 1, its position can vary. The event contains 001, 010 and 100. For at least one 1, exclude only 000. That is the complement rule in action.</p>
+<label for="trialkind">Choose an event and predict its frequency</label>
+<select id="trialkind" style="display:block;width:100%;background:#081426;color:white;padding:12px;border-radius:10px;margin-top:8px">
+<option>Three flips · exactly one 1</option><option>Three flips · sequence 010</option><option>Three flips · at least one 1</option><option>One die · even or above 3</option><option>Two dice · at least one 6</option></select>
+<div id="prediction" class="note"></div>
+<div class="buttons" id="runtrials"><button>+1 trial</button><button>+10</button><button>+1,000</button><button>Reset</button></div>
+<output id="trialresults"></output>
+<p>Compare 10 trials with 1,010. With independent repetitions, large deviations become less likely as the sample grows. The observed fraction can still move farther from the theoretical value on the next run.</p>
+</article>
+<article>
+<small>GUIDED PRACTICE &nbsp; / &nbsp; NEW EXAMPLES</small>
+<h3>5 · Check your reasoning</h3>
+<p>Of 20 students, 9 take logic, 8 take probability and 3 take both. How many take at least one course?</p>
+<details><summary>Hint</summary>Start with all nine logic students. How many of the eight probability students have you already included?</details>
+<div class="buttons" id="students"><button>17</button><button>14</button><button>11</button></div><output id="studentsout"></output>
+<p>Now pick one of the 20 students uniformly. What is the probability that this student takes neither course?</p>
+<div class="buttons" id="neither"><button>6/20</button><button>3/20</button><button>14/20</button></div><output id="neitherout"></output>
+<p><strong>Try a different setting.</strong> Two independent fair dice are rolled. Which is more likely, a sum of 7 or a sum of 12? Explain why using the number of ordered pairs.</p>
+<details><summary>Compare your argument</summary>For each first die there is one way to complete 7. That gives six pairs out of 36. Only (6,6) makes 12. As in the donation problem, different totals can combine different numbers of equally likely outcomes.</details>
+<p>Before moving on, explain when counting outcomes works, why overlap is subtracted once and when counting the opposite event is easier.</p>
+<button class="action" onclick="switchProbTab('prob-quiz');startProbQuiz(2)">Take the Week 2 quiz →</button>
+</article>
+</div>
+<script>
+(()=>{
+ const id=x=>document.getElementById(x)
+ const sets=[
+ ['A ∪ B · Either','1110','2, 4, 5, 6','Include both circles, including their overlap.'],
+ ['A ∩ B · Both','0100','4, 6','Both conditions must hold on the same roll.'],
+ ['Aᶜ · Not A','0011','1, 3, 5','The odd numbers lie outside A, including 5 inside B.'],
+ ['A ∖ B · A only','1000','2','Remove every even number that also belongs to B.'],
+ ['Neither','0001','1, 3','Stay outside both circles.']]
+ sets.forEach(([name,mask,list,why],i)=>{
+  const b=document.createElement('button');b.textContent=name
+  b.onclick=()=>{
+   Array.from(id('setbuttons').children).forEach(x=>x.setAttribute('aria-pressed',x===b))
+   Array.from(id('regions').children).forEach((x,j)=>x.style.opacity=mask[j])
+   id('eventresult').innerHTML='<strong>'+name+'</strong><p>{'+list+'}</p>'+why+'<p>Probability = '+list.split(',').length+'/6</p>'
+  }
+  id('setbuttons').append(b)
+ })
+ id('setbuttons').firstChild.click()
+ const trials=[
+ [2,3,3,8,a=>a[0]+a[1]+a[2]===1,'Three choices for the position of the 1.'],
+ [2,3,1,8,a=>a.join('')==='010','Only the sequence 010 counts.'],
+ [2,3,7,8,a=>a.includes(1),'Exclude 000. Its probability is 1/8.'],
+ [6,1,4,6,a=>[2,4,5,6].includes(a[0]),'The union contains four faces.'],
+ [6,2,11,36,a=>a.includes(6),'Each independent die misses 6 with probability 5/6. Subtract (5/6)² from 1.']]
+ let hits=0,total=0
+ function run(n){
+  const [faces,size,k,d,match,why]=trials[id('trialkind').selectedIndex]
+  if(!n)hits=total=0
+  let latest=[]
+  for(let i=0;i<n;i++){
+   const a=Array.from({length:size},()=>Math.floor(Math.random()*faces)+(faces===6?1:0))
+   const yes=match(a);hits+=Number(yes);total++
+   if(i>=n-6)latest.push(a.join(faces===2?'':' + ')+(yes?' ✓':' ×'))
+  }
+  const pct=v=>(v*100).toFixed(2)+'%'
+  const bar=v=>'<div class="track"><i style="width:'+pct(v)+'"></i></div>'
+  id('prediction').innerHTML=why+'<br>Theoretical probability · '+k+'/'+d+' = '+pct(k/d)+bar(k/d)
+  id('trialresults').innerHTML=total?'Observed · '+hits+' hits in '+total+' trials = '+pct(hits/total)+bar(hits/total)+'Latest outcomes (✓ hit, × miss)<br>'+latest.join(' &nbsp; '):'No trials yet. Each click adds to this experiment. Changing events resets the count.'
+ }
+ id('trialkind').onchange=()=>run(0)
+ Array.from(id('runtrials').children).forEach((b,i)=>b.onclick=()=>run([1,10,1000,0][i]))
+ run(0)
+ function explain(key,msg){Array.from(id(key).children).forEach((b,i)=>b.onclick=()=>id(key+'out').textContent=msg[i])}
+ explain('students',['17 counts the three students in both classes twice. Remove one copy of each.','Correct. Nine plus five new students gives 14.','11 counts students taking exactly one course. Include those taking both as well.'])
+ explain('neither',['Correct. Six students are outside the union. The probability is 1 − 14/20 = 6/20.','Three take both. Look outside the circles instead of in their overlap.','14/20 is the chance of at least one. Subtract it from 1.'])
+})()
+</script>
+</section>
                         <section id="prob-tab-content-prob-weekly" class="prob-tab-content hidden space-y-6">
                             <div class="bg-gradient-to-r from-slate-900 to-slate-800 p-6 rounded-2xl border border-amber-800/40 relative overflow-hidden">
                                 <div class="absolute top-0 right-0 w-64 h-64 bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>
@@ -2354,7 +2504,7 @@
                                         <div class="flex items-center gap-4"><span class="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-extrabold text-sm flex items-center justify-center shrink-0">02</span><div><h3 class="font-bold text-slate-100 text-sm">Basic Probability &amp; Set Theory</h3><div class="flex flex-wrap gap-1.5 mt-1"><span class="text-[10px] bg-indigo-500/10 text-indigo-400 px-2 py-0.5 rounded-full">Sample Space</span><span class="text-[10px] bg-indigo-500/10 text-indigo-400 px-2 py-0.5 rounded-full">Kolmogorov Axioms</span><span class="text-[10px] bg-indigo-500/10 text-indigo-400 px-2 py-0.5 rounded-full">Inclusion-Exclusion</span></div></div></div>
                                         <svg class="week-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                                     </button>
-                                    <div class="prob-week-body"><div class="px-5 pb-5 border-t border-slate-800/60"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4"><div><h4 class="text-xs font-bold text-indigo-400 uppercase tracking-wider mb-3">Key Concepts</h4><ul class="space-y-2 text-xs text-slate-300"><li class="flex items-start gap-2"><span class="text-indigo-400 mt-0.5">▸</span>Sample space $\Omega$, events $A \subseteq \Omega$, probability $P: 2^\Omega \to [0,1]$</li><li class="flex items-start gap-2"><span class="text-indigo-400 mt-0.5">▸</span><strong>Kolmogorov:</strong> $P(\Omega)=1$, $P(A)\geq 0$, $P(A\cup B)=P(A)+P(B)$ if disjoint</li><li class="flex items-start gap-2"><span class="text-indigo-400 mt-0.5">▸</span>Inclusion-Exclusion: $P(A\cup B) = P(A)+P(B)-P(A\cap B)$</li><li class="flex items-start gap-2"><span class="text-indigo-400 mt-0.5">▸</span>Complement: $P(A^c) = 1-P(A)$</li></ul></div><div><h4 class="text-xs font-bold text-indigo-400 uppercase tracking-wider mb-3">Infographic</h4><img src="assets/images/prob_wk2_set_theory.jpg" alt="Probability and Set Theory" class="rounded-xl border border-slate-700 cursor-pointer hover:border-indigo-500 transition-all object-cover w-full h-48" onclick="openLightbox(this.src, 'Probability and Set Theory')" onerror="this.style.display='none'"></div></div>
+                                    <div class="prob-week-body"><div class="px-5 pb-5 border-t border-slate-800/60"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4"><div><button class="text-amber-300 font-bold mb-4" onclick="switchProbTab('events')">Open Week 2 lesson →</button><h4 class="text-xs font-bold text-indigo-400 uppercase tracking-wider mb-3">Key Concepts</h4><ul class="space-y-2 text-xs text-slate-300"><li class="flex items-start gap-2"><span class="text-indigo-400 mt-0.5">▸</span>Sample space $\Omega$, events $A \subseteq \Omega$, probability $P: 2^\Omega \to [0,1]$</li><li class="flex items-start gap-2"><span class="text-indigo-400 mt-0.5">▸</span><strong>Kolmogorov:</strong> $P(\Omega)=1$, $P(A)\geq 0$, $P(A\cup B)=P(A)+P(B)$ if disjoint</li><li class="flex items-start gap-2"><span class="text-indigo-400 mt-0.5">▸</span>Inclusion-Exclusion: $P(A\cup B) = P(A)+P(B)-P(A\cap B)$</li><li class="flex items-start gap-2"><span class="text-indigo-400 mt-0.5">▸</span>Complement: $P(A^c) = 1-P(A)$</li></ul></div><div><h4 class="text-xs font-bold text-indigo-400 uppercase tracking-wider mb-3">Infographic</h4><img src="assets/images/prob_wk2_set_theory.jpg" alt="Probability and Set Theory" class="rounded-xl border border-slate-700 cursor-pointer hover:border-indigo-500 transition-all object-cover w-full h-48" onclick="openLightbox(this.src, 'Probability and Set Theory')" onerror="this.style.display='none'"></div></div>
                                 </div>
                                 <!-- WK 3 -->
                                 <div class="bg-slate-900 border border-emerald-800/40 rounded-2xl overflow-hidden">
@@ -4399,6 +4549,7 @@
             });
             const content = document.getElementById('prob-tab-content-' + tabId);
             if (content) content.classList.remove('hidden');
+            if(content) content.parentElement.scrollTop=0;
             const activeBtn = document.getElementById('prob-tab-btn-' + tabId);
             if (activeBtn) activeBtn.className = 'prob-tab-btn active flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all bg-amber-600 text-white shadow-md';
             if (tabId === 'prob-flashcards') renderProbFlashcards();
@@ -4965,6 +5116,7 @@ Instructions: Offer a hint first for homework. Give a worked solution when reque
             calcCombinatorics();
             // switchProbTab, toggleProbWeek, quiz, AI — defined globally below
             if(location.hash==='#combinatorics'){switchCourse('prob');switchProbTab('combinatorics');document.getElementById('countlab').scrollIntoView()}
+            if(location.hash==='#week2'){switchCourse('prob');switchProbTab('events')}
             neutralizeGoogleTranslateHighlights();
         }
     </script>

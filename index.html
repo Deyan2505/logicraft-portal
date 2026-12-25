@@ -1838,6 +1838,7 @@
 <button onclick="switchProbTab('conditional')" id="prob-tab-btn-conditional" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 3 · Conditional Probability</button>
 <button onclick="switchProbTab('independence')" id="prob-tab-btn-independence" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 4 · Independence</button>
 <button onclick="switchProbTab('discrete')" id="prob-tab-btn-discrete" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 5 · Discrete Random Variables</button>
+<button onclick="switchProbTab('distributions')" id="prob-tab-btn-distributions" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 6 · Discrete Distributions</button>
                         <div class="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-3 mt-6 mb-2">📅 Course Content</div>
                         <button onclick="switchProbTab('prob-weekly')" id="prob-tab-btn-prob-weekly" class="prob-tab-btn flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
@@ -2264,28 +2265,28 @@
                         <!-- MODULE: WEEKLY HUB -->
 <section id="prob-tab-content-events" class="prob-tab-content hidden">
 <style>
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5){max-width:930px;margin:auto;color:#d7e4f6;font:15px/1.68 system-ui;overflow-wrap:anywhere}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5) article{padding:clamp(14px,3vw,28px);background:#101c30;border:1px solid #293d57;border-radius:18px;margin-bottom:18px}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5) h2,:is(#eventlesson,#bayeslesson,#indlesson,#rv5) h3{font-weight:750;line-height:1.2;color:white;margin:8px 0 16px;font-size:22px}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5) h2{font-size:clamp(24px,4vw,36px)}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5) p{max-width:74ch;margin:12px 0}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5) small{letter-spacing:.09em;color:#ffcb77;font-weight:700}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5) strong,:is(#eventlesson,#bayeslesson,#indlesson,#rv5) summary{color:#74e6d5;font-weight:650}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5) summary{cursor:pointer;padding:9px 0}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5) .buttons{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5) button{font-weight:600;color:white;border:1px solid #49617c;border-radius:10px;padding:9px 12px;background:#1b2c44}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5) button:hover,:is(#eventlesson,#bayeslesson,#indlesson,#rv5) button:focus-visible{outline:2px solid #ffc369}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5) button[aria-pressed=true],:is(#eventlesson,#bayeslesson,#indlesson,#rv5) .action{background:#7de7d5;color:#08212b}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5) table{width:100%;max-width:460px;text-align:center;margin:15px 0;font-variant-numeric:tabular-nums}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5) td,:is(#eventlesson,#bayeslesson,#indlesson,#rv5) th{padding:7px;border:1px solid #3c516a}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5) th{background:#1a3148}:is(#eventlesson,#bayeslesson,#indlesson,#rv5) td.same{background:#f7c56d;color:#142033;font-weight:bold}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5) output,:is(#eventlesson,#bayeslesson,#indlesson,#rv5) .note{display:block;background:#081426;border-radius:12px;padding:14px;margin:10px 0;color:#c6f8ef}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5) output:empty{display:none}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5) .diagram{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:center}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5) svg{width:100%;max-width:470px}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5) .track{background:#33435a;border-radius:5px;height:10px;overflow:hidden;margin:6px 0 14px}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5) .track i{display:block;height:100%;background:#74e6d5}
-@media(max-width:760px){:is(#eventlesson,#bayeslesson,#indlesson,#rv5) .diagram{grid-template-columns:1fr}}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6){max-width:930px;margin:auto;color:#d7e4f6;font:15px/1.68 system-ui;overflow-wrap:anywhere}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) article{padding:clamp(14px,3vw,28px);background:#101c30;border:1px solid #293d57;border-radius:18px;margin-bottom:18px}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) h2,:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) h3{font-weight:750;line-height:1.2;color:white;margin:8px 0 16px;font-size:22px}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) h2{font-size:clamp(24px,4vw,36px)}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) p{max-width:74ch;margin:12px 0}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) small{letter-spacing:.09em;color:#ffcb77;font-weight:700}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) strong,:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) summary{color:#74e6d5;font-weight:650}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) summary{cursor:pointer;padding:9px 0}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) .buttons{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) button{font-weight:600;color:white;border:1px solid #49617c;border-radius:10px;padding:9px 12px;background:#1b2c44}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) button:hover,:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) button:focus-visible{outline:2px solid #ffc369}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) button[aria-pressed=true],:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) .action{background:#7de7d5;color:#08212b}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) table{width:100%;max-width:460px;text-align:center;margin:15px 0;font-variant-numeric:tabular-nums}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) td,:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) th{padding:7px;border:1px solid #3c516a}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) th{background:#1a3148}:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) td.same{background:#f7c56d;color:#142033;font-weight:bold}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) output,:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) .note{display:block;background:#081426;border-radius:12px;padding:14px;margin:10px 0;color:#c6f8ef}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) output:empty{display:none}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) .diagram{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:center}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) svg{width:100%;max-width:470px}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) .track{background:#33435a;border-radius:5px;height:10px;overflow:hidden;margin:6px 0 14px}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) .track i{display:block;height:100%;background:#74e6d5}
+@media(max-width:760px){:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) .diagram{grid-template-columns:1fr}}
 </style>
 <div id="eventlesson">
 <article>
@@ -2656,6 +2657,7 @@ group('parts3','partsout3',['4% is the rate of defects given A. What do you know
 <p>Before the quiz, explain why P(T = 1.5) is zero even though 1.5 is the mean, and find P(T ≤ 2).</p>
 <details><summary>Check your explanation</summary>Each run takes a whole number of draws. The mean averages many runs. The first two paths give P(T ≤ 2) = 50/56 = 25/28.</details>
 <button class="action" onclick="switchProbTab('prob-quiz');startProbQuiz(5)">Take the Week 5 quiz →</button>
+<button class="action" onclick="switchProbTab('distributions')">Continue to Week 6 →</button>
 </article>
 </div>
 <script>
@@ -2687,6 +2689,186 @@ group('parts3','partsout3',['4% is the rate of defects given A. What do you know
  bind('interval5',['That counts only 8. The interval also includes 7.','Correct. Counts for 7 and 8 give 6 + 5 = 11. Equivalently, F(8) − F(6) = (26 − 15)/36.','That includes 6. The strict lower bound excludes its five outcomes.']);
  bind('score5',['Mean 7 · Variance 35/6. A roll totaling 9 sits 2 above the mean.','Mean 11 · Variance 35/6. The score 13 is still 2 above the new mean.','Mean 18 · Variance 70/3. The score 22 is 4 above the mean. Doubling every distance quadruples the variance.'],true);
  bind('urn5',['That assumes the first ball was red. Include the probability of that first draw.','This keeps eight balls in the urn. After the first red, only seven remain.','Correct. Red then blue has probability (3/8) × (5/7) = 15/56.']);
+})();
+</script>
+</section>
+<section id="prob-tab-content-distributions" class="prob-tab-content hidden">
+<style>
+#lab6 .stageV svg{max-width:456px}
+#lab6 input,#dist6 input{display:block;width:100%;accent-color:#69ead0;margin:10px 0}
+#lab6 label,#dist6 label{display:block;margin-top:14px;font-weight:600}
+#lab6 .run6{color:#13213b;background:#ffcf83}
+#lab6 button:disabled{opacity:.52}
+#lab6 .labelV{min-height:34px;max-width:350px}
+#lab6 .controlsV{margin-top:12px}
+#lab6 .answerV{font-variant-numeric:tabular-nums}
+#lab6 .bar6{transition:y .35s,height .35s}
+#dist6 .strip6{display:flex;gap:4px;margin:15px 0}
+#dist6 .strip6 b{flex:1;text-align:center;background:#263955;border-radius:6px;padding:10px 0;transition:background .3s,transform .3s}
+#dist6 .strip6 .yes6{background:#74e6d5;color:#10213e;transform:translateY(-5px)}
+#dist6 .strip6 .no6{background:#704050;color:white}
+#dist6 .line6{display:flex;align-items:center;gap:6px;margin:12px 0}
+#dist6 .line6 i{flex:1;height:25px;border-radius:5px;background:linear-gradient(90deg,#ffc876 var(--fill),#253654 var(--fill))}
+#dist6 .line6 b{width:75px}
+@media(prefers-reduced-motion:reduce){#lab6 .bar6,#dist6 .strip6 b{transition:none}}
+</style>
+<div class="vlab" id="lab6">
+<div class="layoutV"><div class="copyV">
+<div class="tagV">WEEK 06 / DISCRETE DISTRIBUTIONS</div>
+<h2>Can guessing get you a pass?</h2>
+<p>Ten questions. Two choices each. You need seven correct. Predict where most scores will land, then drop a ball.</p>
+<div class="controlsV" id="scenario6"><button>All 10 unknown</button><button>First 2 correct</button></div>
+<label for="chance6">Chance per unknown answer · <b id="val6"></b></label>
+<input type="range" id="chance6" min="0" max="100" value="50" step="5">
+<p id="rule6"></p>
+<div class="controlsV"><button class="run6" id="drop6">▶ Drop one</button><button id="many6">Run 100</button><button id="reset6">Reset</button></div>
+</div>
+<div class="stageV">
+<div class="labelV">↙ Wrong &nbsp; · &nbsp; Correct ↘<br>One row per question</div>
+<svg viewBox="0 0 396 354" role="img" aria-label="Ten rows of pegs lead to scores zero through ten. Seven or more passes.">
+<defs>
+<radialGradient id="gloss6" cx=".3" cy=".25" r=".8"><stop stop-color="#fff"/><stop offset=".4" stop-color="#ffd890"/><stop offset="1" stop-color="#dc7317"/></radialGradient>
+<linearGradient id="mint6" x2="0" y2="1"><stop stop-color="#91ffe0"/><stop offset="1" stop-color="#219987"/></linearGradient>
+</defs>
+<rect x="251" y="236" width="142" height="116" rx="10" fill="#15544d" opacity=".42"/>
+<g id="pegs6"></g><g id="bins6"></g>
+<path id="trail6" fill="none" stroke="#ffcc77" stroke-width="2.8" stroke-linejoin="round"/>
+<circle id="ball6" r="7" cx="198" cy="12" fill="url(#gloss6)"/>
+</svg>
+<div class="labelV" id="state6" aria-live="polite"></div>
+<div class="labelV">▮ Theory · Teal ≥ 7 &nbsp; <b style="color:#ffcf83">— Observed</b><br>Tap a score to inspect it</div>
+</div></div>
+<div class="answerV" aria-live="polite"><b class="numberV" id="pass6"></b><span id="result6"></span></div>
+</div>
+<div id="dist6" class="space-y-5">
+<article><small>01 · RECITATION 6, QUESTION 1</small>
+<h3>One question or a whole test?</h3>
+<p>A single answer earns 1 with probability p and 0 otherwise. This is a <strong>Bernoulli</strong> variable. Its mean is p and its variance is p(1 − p).</p>
+<p>Count successes in n independent trials with the same p and you get a <strong>binomial</strong> variable X. Each path with k right turns has probability pᵏ(1 − p)ⁿ⁻ᵏ. Choose which k turns go right to count the paths.</p>
+<div class="note">P(X = k) = C(n,k) pᵏ(1 − p)ⁿ⁻ᵏ<br>Mean = np &nbsp; · &nbsp; Variance = np(1 − p)</div>
+<p>Return the slider to 50%. Are the 11 scores equally likely? Only one path scores 10. There are 252 ways to score 5. The bars show the exact distribution. The gold marks show your simulated frequencies on the same scale. Changing the setup clears the sample.</p>
+<details><summary>Why does locking two correct answers matter?</summary>
+<p>With independent fair guesses, 120 + 45 + 10 + 1 = 176 of 1,024 paths score at least 7. That gives 17.19%. Given two correct answers, only eight random choices remain. You need five more. Now 56 + 28 + 8 + 1 = 93 of 256 paths pass, or 36.33%. The chance on each remaining question stays at 50%.</p></details>
+<p>What if each question has four choices and exactly one correct answer? Try 25% with all ten unknown. Predict the mean first.</p>
+<div class="buttons" id="mean6"><button>0.25</button><button>2.5</button><button>5</button></div><output aria-live="polite"></output>
+</article>
+<article><small>02 · RECITATION 6, QUESTION 2</small>
+<h3>How long until the first win?</h3>
+<p>Each week brings an independent 1% chance of winning. Move the slider to place the first win there. Compare that path with waiting beyond the same week.</p>
+<div class="strip6" id="weeks6" aria-hidden="true"></div>
+<label for="wait6">Week <b id="k6"></b></label><input id="wait6" type="range" min="1" max="10" value="10">
+<div class="buttons" id="kind6"><button>First win this week</button><button>Still waiting</button></div>
+<output id="waitout6" aria-live="polite"></output>
+<p>The <strong>geometric</strong> variable T counts trials including the first success. For k ≥ 1, P(T = k) = (1 − p)ᵏ⁻¹p and P(T &gt; k) = (1 − p)ᵏ. For p &gt; 0, the mean is 1/p and variance is (1 − p)/p².</p>
+<details><summary>After ten losses, is a win overdue?</summary>Next week still has a 1% chance. Independent trials have no memory. The chance of losing the next seven given ten losses is 0.99¹⁷ / 0.99¹⁰ = 0.99⁷ ≈ 93.21%. The average wait of 100 weeks is no deadline.</details>
+</article>
+<article><small>03 · ARRIVALS IN A TIME WINDOW</small>
+<h3>What changes when the window doubles?</h3>
+<p>Messages arrive independently at a constant average rate of three per hour in a Poisson process. Change the time window. Watch zero messages become less likely as the average count grows.</p>
+<div class="buttons" id="time6"><button>30 min</button><button>1 hour</button><button>2 hours</button></div>
+<div id="chart6"></div><output id="arrive6" aria-live="polite"></output>
+<p>The <strong>Poisson</strong> count N can be any nonnegative integer. If λ is the expected count in the chosen interval, P(N = k) = exp(−λ) λᵏ/k!. Both mean and variance equal λ. At k = 0, the formula reduces to exp(−λ).</p>
+</article>
+<article><small>04 · HOMEWORK 5–6, QUESTION 1A</small>
+<h3>One event, two ways to count</h3>
+<p>A daily draw has a win probability of 0.0005. Assume independent days and 365 days per year. What is the chance of at least one win in four years?</p>
+<details><summary>Hint</summary>Count wins in 1,460 days or wait for the first win. In both models, the opposite event is losing on every day.</details>
+<div class="buttons" id="daily6"><button>0.73</button><button>≈ 0.482</button><button>≈ 0.518</button></div><output aria-live="polite"></output>
+<details><summary>Connect the two models</summary>For X wins and first win time T, P(X ≥ 1) = P(T ≤ 1460) = 1 − 0.9995¹⁴⁶⁰ ≈ 0.51818. The expected count 1460 × 0.0005 = 0.73 includes repeated wins.</details>
+<details><summary>When should I choose a different model?</summary>A fair die has a discrete uniform distribution because each face has probability 1/6. For a fixed number of draws without replacement from a finite urn, count blue balls with the hypergeometric distribution. The changing fraction of blue balls breaks the independent fixed-p assumption.</details>
+<p>Before the quiz, explain what is fixed in each experiment. Is it the number of trials, the first success you are waiting for, or the time window?</p>
+<button class="action" onclick="switchProbTab('prob-quiz');startProbQuiz(6)">Take the Week 6 quiz →</button>
+</article></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id+'6'),range=n=>Array.from({length:n},(_,j)=>j),pct=x=>(100*x).toFixed(2)+'%';
+let locked=0,p=.5,hist,total,pass,probs,frame,tail=false;
+function group(id,fn){
+ const bs=$(id).querySelectorAll('button');
+ bs.forEach((b,i)=>b.onclick=()=>{
+ bs.forEach(c=>c.setAttribute('aria-pressed',String(c===b)));
+ if(Array.isArray(fn))$(id).nextElementSibling.textContent=fn[i];else fn(i);
+ });
+}
+function point(r,k){return [198+36*k-18*r,12+21*r]}
+function move(x,y){$('ball').setAttribute('cx',x);$('ball').setAttribute('cy',y)}
+$('bins').innerHTML=range(11).map(k=>'<g tabindex="0" role="button" style="cursor:pointer"><rect class="bar6" x="'+(6+k*36)+'" width="24" rx="4" fill="'+(k>=7?'url(#mint6)':'#869dec')+'"/><path stroke="#ffcb72" stroke-width="3"/><text fill="white" font-size="14" x="'+(18+k*36)+'" y="346" text-anchor="middle">'+k+'</text><rect x="'+k*36+'" y="236" width="36" height="118" fill="transparent"/></g>').join('');
+const bins=[...$('bins').children];
+bins.forEach((g,k)=>{
+ g.onclick=()=>{$('state').textContent='Score '+k+' · Theory '+pct(probs[k])+' · Seen '+hist[k]+' times'};
+ g.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();g.onclick()}};
+});
+function graph(){
+ const scale=90/Math.max(...probs,...hist.map(x=>x/(total||1)));
+ bins.forEach((g,k)=>{
+ const h=scale*probs[k],y=327-scale*hist[k]/(total||1);
+ g.children[0].setAttribute('height',h);g.children[0].setAttribute('y',327-h);
+ g.children[1].setAttribute('d',hist[k]?'M'+(4+36*k)+' '+y+'h28':'');
+ g.setAttribute('aria-label','Score '+k+', probability '+pct(probs[k])+', observed '+hist[k]+' times');
+ });
+ $('result').textContent='Chance of passing · Mean score '+(locked+(10-locked)*p).toFixed(2)+' / 10. '+(total?pass+' of '+total+' passed ('+pct(pass/total)+').':'Drop one to follow a path, then run 100 to compare.');
+}
+function setup(){
+ cancelAnimationFrame(frame);$('drop').disabled=$('many').disabled=false;
+ total=pass=0;hist=range(11).map(()=>0);p=+$('chance').value/100;
+ $('val').textContent=Math.round(p*100)+'%';
+ $('rule').textContent='Need '+(7-locked)+' of '+(10-locked)+' unknown answers. '+(p===.5?'Fair guesses.':'Custom success probability.');
+ $('pegs').innerHTML=range(10).map(r=>range(r+1).map(k=>{
+ const [x,y]=point(r,k);
+ return '<circle cx="'+x+'" cy="'+(y+9)+'" r="3.4" fill="'+(k<Math.min(r,locked)?'#253450':'#afc6eb')+'"/>';
+ }).join('')).join('');
+ $('trail').setAttribute('d',locked?'M198 12L234 54':'');
+ move(...point(locked,locked));
+ probs=range(11).map(k=>+(k===locked));
+ for(let r=locked;r<10;r++)probs=probs.map((q,k)=>q*(1-p)+(probs[k-1]||0)*p);
+ $('pass').textContent=pct(probs.slice(7).reduce((a,b)=>a+b,0));
+ $('state').textContent=locked?'Two right turns already known':'Ready · 10 unknown answers';
+ graph();
+}
+function run(n){
+ const paths=range(n).map(()=>{
+ let k=0;return [0,...range(10).map(r=>k+=+(r<locked||Math.random()<p))];
+ });
+ $('drop').disabled=$('many').disabled=true;
+ const instant=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const start=performance.now();let done=0;
+ function tick(now){
+ const t=instant?1:Math.min(1,Math.max(0,(now-start)/(n===1?2400:1600)));
+ while(done<Math.floor(t*n)){
+ const score=paths[done++][10];hist[score]++;total++;if(score>=7)pass++;
+ }
+ const path=paths[Math.min(done,n-1)],pos=locked+(10-locked)*(n===1?t:1),r=Math.floor(pos),f=pos-r;
+ const [x,y]=point(r,path[r]),xx=x+(r<10?(path[r+1]>path[r]?18:-18)*f:0),yy=y+21*f-28*f*(1-f);
+ $('trail').setAttribute('d','M'+path.slice(0,r+1).map((v,j)=>point(j,v).join(',')).join(' L')+' L'+xx+','+yy);
+ move(xx,yy);
+ if(n>1||t===1)graph();
+ if(t<1)frame=requestAnimationFrame(tick);
+ else { $('state').textContent=(n>1?'Last of 100':'Score')+' · '+path[10]+'/10 · '+(path[10]>=7?'Pass':'Below 7');$('drop').disabled=$('many').disabled=false; }
+ }
+ frame=requestAnimationFrame(tick);
+}
+$('drop').onclick=()=>run(1);$('many').onclick=()=>run(100);
+$('chance').oninput=setup;
+group('scenario',i=>{locked=2*i;setup()});
+$('reset').onclick=()=>{$('chance').value=50;$('scenario').firstElementChild.click()};
+$('reset').click();
+group('mean',['That is the mean for one question. Add ten such means.','Correct. Ten trials × 0.25 gives 2.5 on average.','Five assumes a 50% chance. Each question now has four choices.']);
+function wait(){
+ const k=+$('wait').value;$('k').textContent=k;
+ $('weeks').innerHTML=range(10).map(j=>'<b class="'+(j>=k?'':j===k-1&&!tail?'yes6':'no6')+'">'+(j>=k?'·':j===k-1&&!tail?'✓':'×')+'</b>').join('');
+ $('waitout').textContent=tail?k+' losses · P(T > '+k+') = 0.99^'+k+' ≈ '+pct(.99**k):(k-1)+' losses then a win · P(T = '+k+') = 0.99^'+(k-1)+' × 0.01 ≈ '+pct(.99**(k-1)*.01);
+}
+$('wait').oninput=wait;group('kind',i=>{tail=!!i;wait()});$('kind').firstElementChild.click();
+group('time',i=>{
+ const h=[.5,1,2][i],l=3*h;let q=Math.exp(-l),sum=0;
+ $('chart').innerHTML=range(9).map(k=>{
+ if(k)q*=l/k;
+ const v=k===8?1-sum:q;sum+=q;
+ return '<div class="line6"><b>'+(k===8?'8+':k)+'</b><i style="--fill:'+v*100+'%"></i><b>'+pct(v)+'</b></div>';
+ }).join('');
+ $('arrive').textContent='Mean = variance = 3 × '+h+' = '+l+'. Chance of zero messages = '+pct(Math.exp(-l))+'.';
+});$('time').children[1].click();
+group('daily',['That is the expected number of wins. Consider the chance of zero wins.','That is the chance of losing every day. Take its complement.','Correct. One minus the probability of 1,460 losses gives about 51.82%.']);
 })();
 </script>
 </section>
@@ -2814,7 +2996,7 @@ group('parts3','partsout3',['4% is the rate of defects given A. What do you know
                                         <div class="flex items-center gap-4"><span class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-400 font-extrabold text-sm flex items-center justify-center shrink-0">06</span><div><h3 class="font-bold text-slate-100 text-sm">Discrete Distributions</h3><div class="flex flex-wrap gap-1.5 mt-1"><span class="text-[10px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-full">Bernoulli</span><span class="text-[10px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-full">Binomial</span><span class="text-[10px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-full">Geometric</span><span class="text-[10px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-full">Poisson</span></div></div></div>
                                         <svg class="week-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                                     </button>
-                                    <div class="prob-week-body"><div class="px-5 pb-5 border-t border-slate-800/60"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4"><div><h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-3">Key Concepts</h4><ul class="space-y-2 text-xs text-slate-300"><li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">▸</span><strong>Bernoulli(p):</strong> $P(X=1)=p$, $E[X]=p$, $\text{Var}=p(1-p)$</li><li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">▸</span><strong>Binomial(n,p):</strong> $P(X=k)=\binom{n}{k}p^k(1-p)^{n-k}$, $E[X]=np$</li><li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">▸</span><strong>Geometric(p):</strong> $P(X=k)=(1-p)^{k-1}p$, $E[X]=1/p$, memoryless!</li><li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">▸</span><strong>Poisson(λ):</strong> $P(X=k)=e^{-\lambda}\lambda^k/k!$, $E[X]=\text{Var}=\lambda$</li></ul></div><div><h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-3">Infographic</h4><img src="assets/images/prob_wk6_distributions.jpg" alt="Discrete Distributions" class="rounded-xl border border-slate-700 cursor-pointer hover:border-amber-500 transition-all object-cover w-full h-48" onclick="openLightbox(this.src, 'Discrete Distributions')" onerror="this.style.display='none'"></div></div></div></div>
+                                    <div class="prob-week-body"><div class="px-5 pb-5 border-t border-slate-800/60"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4"><div><button class="text-amber-300 font-bold mb-4" onclick="switchProbTab('distributions')">Open Week 6 lesson →</button><h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-3">Key Concepts</h4><ul class="space-y-2 text-xs text-slate-300"><li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">▸</span><strong>Bernoulli(p):</strong> $P(X=1)=p$, $E[X]=p$, $\text{Var}=p(1-p)$</li><li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">▸</span><strong>Binomial(n,p):</strong> $P(X=k)=\binom{n}{k}p^k(1-p)^{n-k}$, $E[X]=np$</li><li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">▸</span><strong>Geometric(p):</strong> $P(X=k)=(1-p)^{k-1}p$, $E[X]=1/p$, memoryless!</li><li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">▸</span><strong>Poisson(λ):</strong> $P(X=k)=e^{-\lambda}\lambda^k/k!$, $E[X]=\text{Var}=\lambda$</li></ul></div><div><h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-3">Infographic</h4><img src="assets/images/prob_wk6_distributions.jpg" alt="Discrete Distributions" class="rounded-xl border border-slate-700 cursor-pointer hover:border-amber-500 transition-all object-cover w-full h-48" onclick="openLightbox(this.src, 'Discrete Distributions')" onerror="this.style.display='none'"></div></div></div></div>
                                 </div>
                                 <!-- WK 7 -->
                                 <div class="bg-slate-900 border border-amber-800/40 rounded-2xl overflow-hidden">
@@ -5399,6 +5581,7 @@ Instructions: Offer a hint first for homework. Give a worked solution when reque
             if(location.hash==='#week3'){switchCourse('prob');switchProbTab('conditional')}
             if(location.hash==='#week4'){switchCourse('prob');switchProbTab('independence')}
             if(location.hash==='#week5'){switchCourse('prob');switchProbTab('discrete')}
+            if(location.hash==='#week6'){switchCourse('prob');switchProbTab('distributions')}
             neutralizeGoogleTranslateHighlights();
         }
     </script>

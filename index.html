@@ -1842,6 +1842,7 @@
 <button onclick="switchProbTab('sampling')" id="prob-tab-btn-sampling" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 7 · Sampling &amp; Waiting Times</button>
 <button onclick="switchProbTab('normal')" id="prob-tab-btn-normal" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 8 · Normal Distribution</button>
 <button onclick="switchProbTab('joint')" id="prob-tab-btn-joint" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 9 · Joint Probability</button>
+<button onclick="switchProbTab('density')" id="prob-tab-btn-density" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 10 · Joint Densities</button>
                         <div class="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-3 mt-6 mb-2">📅 Course Content</div>
                         <button onclick="switchProbTab('prob-weekly')" id="prob-tab-btn-prob-weekly" class="prob-tab-btn flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
@@ -3602,7 +3603,7 @@ group('check',['Area applies to a density. This curve already gives the probabil
 <details><summary>What if each black car earns four chips and each red car earns two crackers?</summary>Var(X) = 2×0.3×0.7 = 0.42 and Var(Y) = 2×0.2×0.8 = 0.32. Thus Var(4X) = 16×0.42 = 6.72 and Var(2Y) = 4×0.32 = 1.28.</details>
 <p>Before the quiz, explain the difference between a cell, a total and a conditional probability using the same pair of outcomes.</p>
 <div class="deepLab" id="deep9"></div>
-<button class="action" onclick="switchProbTab('prob-quiz');startProbQuiz(9)">Take the Week 9 quiz →</button>
+<button class="action" onclick="switchProbTab('prob-quiz');startProbQuiz(9)">Take the Week 9 quiz →</button> <button class="action" onclick="switchProbTab('density')">Continue to Week 10 →</button>
 </article></div>
 <script>
 (()=>{
@@ -3643,6 +3644,139 @@ group('check',['Area applies to a density. This curve already gives the probabil
  for(const [k,answers] of Object.entries({dep:['Correct. Independent matches can still produce dependent win counts.','Try the pair (2,2). Can both teams win both matches?'],snack:['That counts only the black cars. Add the extra snack.','Correct. Two cars × 0.3 plus one extra gives 1.6.','Count the extra snack once for the entire day.']})){
  [...el(k).children].forEach((b,i)=>b.onclick=()=>{el(k).nextElementSibling.textContent=answers[i]})}
 })();
+</script>
+</section>
+<section id="prob-tab-content-density" class="prob-tab-content hidden">
+<style>
+#tenLab{max-width:880px;margin:auto}
+#tenLab .deepLab{margin:0 auto 20px}
+#tenLab h2{font-size:clamp(24px,4vw,34px);line-height:1.2;font-weight:750;margin:10px 0}
+#tenLab #meet10{max-width:360px}
+#tenLab canvas{width:100%;display:block;touch-action:pan-y;cursor:grab}
+#tenLab .split10{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:18px;align-items:center}
+#stage10{background:#060f20;border-radius:14px;padding:10px}
+#stage10:fullscreen{overflow:auto}
+#stage10:fullscreen canvas{max-height:68vh;object-fit:contain}
+#tenLab table{width:100%;text-align:center;margin:14px auto}
+#tenLab td,#tenLab th{padding:7px;border:1px solid #344766}
+#tenLab th,#tenLab summary{color:#78e8d7;cursor:pointer}
+#tenLab details{margin:16px 0}
+</style>
+<div id="tenLab">
+<article class="deepLab">
+<small>WEEK 10 · JOINT DENSITIES</small>
+<h2>Will they meet for lunch?</h2>
+<p>Two friends arrive independently between noon and 1 pm. Every arrival time is equally likely. Each waits 15 minutes. Before moving the slider, predict whether they meet more than half the time.</p>
+<div class="split10">
+<svg id="meet10" viewBox="0 0 320 320" role="img" aria-label="The teal diagonal band shows arrival pairs close enough to meet.">
+<rect x="46" y="16" width="256" height="256" fill="#694437"/>
+<polygon id="band10" fill="#51d8c1"/>
+<path d="M46 272L302 16" stroke="#123448" stroke-width="2" stroke-dasharray="5 4"/>
+<g fill="#d4e9ff" font-size="13" text-anchor="middle"><text x="174" y="308">X · First friend (min)</text><text transform="translate(15 144) rotate(-90)">Y · Second friend (min)</text><text x="33" y="276">0</text><text x="32" y="26">60</text><text x="297" y="289">60</text><text x="46" y="289">0</text></g>
+</svg>
+<div><small>01 · ARRIVAL MAP</small><p>One point records both delays. The dashed line means they arrive together. Teal means |X − Y| ≤ w. In either brown corner, one friend leaves too soon.</p>
+<label>Wait · <b id="w10"></b> minutes<input id="wait10" type="range" min="0" max="60" value="15"></label>
+<div class="result" id="chance10" aria-live="polite"></div>
+<p>Each missed region is half a square of side 60 − w. Subtract both triangles from the full square and divide by 60².</p></div></div>
+<details open><summary>Why does the answer change if one friend is on time?</summary><p>With X fixed at 0 and a 15-minute wait, only Y ≤ 15 works, giving 15/60 = 25%. With both arrivals random, either friend can arrive first. The chance becomes 1 − 45²/60² = 7/16 = 43.75%. At zero wait only a line remains, with zero area.</p></details>
+<p><b>Quick check.</b> With a 30-minute wait, what fraction meet?</p><div class="try10"><button>½</button><button>¾</button></div><span class="reply" role="status"></span>
+</article>
+<article class="deepLab">
+<small>02 · FROM AREA TO VOLUME</small><h3>What if later arrivals are more likely?</h3>
+<p>Measure time in hours from noon. On the unit square, a flat density gives each equal-sized patch the same probability. Switch to f(x,y) = 4xy. Late pairs now carry more weight. Both densities are zero outside the square.</p>
+<div id="stage10">
+<div><button id="flat10" aria-pressed="false">Uniform</button><button id="rise10" aria-pressed="true">Late arrivals</button><button id="full10">Full screen</button></div>
+<canvas id="mesh10" width="1200" height="700" aria-label="Rotatable joint surface. Gold marks the selected lower rectangle."></canvas>
+<button id="pdf10" aria-pressed="true">Density · f</button><button id="cdf10" aria-pressed="false">Cumulative · F</button>
+<label>Rotate view<input id="turn10" type="range" min="-180" max="180" value="-145"></label>
+<div class="split10"><label>X cutoff · <b id="tx10"></b><input id="x10" type="range" min="0" max="1" step=".05" value=".5"></label><label>Y cutoff · <b id="ty10"></b><input id="y10" type="range" min="0" max="1" step=".05" value=".75"></label></div>
+<div id="read10" class="result" aria-live="polite"></div></div>
+<p>Drag sideways to rotate. Gold marks the region X ≤ x and Y ≤ y. In Density view, probability is the <b>volume</b> under that patch. In Cumulative view, read the <b>height</b> of the white dot. Each view scales its vertical axis to its own maximum.</p>
+<p>For late arrivals, integrate 4uv over v from 0 to y to get 2uy². Integrate that over u from 0 to x to get F(x,y) = x²y². At (1,1) the volume is 1, even though the density there is 4. In the interior, differentiating F once in each variable recovers f.</p>
+<details><summary>Recover a marginal and check independence</summary><p>Allow every Y. Integrating 4xy over y from 0 to 1 gives fₓ(x) = 2x. Similarly fᵧ(y) = 2y. Their product gives the joint density, so X and Y are independent. The CDF also factors. For example, marginal probabilities 0.4 and 0.7 give joint probability 0.28.</p><p>E[XY] weights each patch by xy. The double integral of 4x²y² over the square is 4 × ⅓ × ⅓ = 4/9. This equals E[X]E[Y] = (2/3)².</p></details>
+<details><summary>How do I isolate a strip?</summary><p>Subtract nested rectangles. P(a &lt; X ≤ b, Y ≤ c) = F(b,c) − F(a,c). If the larger rectangle holds 0.7 and the smaller holds 0.4, the strip holds 0.3. For a bounded rectangle subtract both lower strips and add their shared corner back once.</p></details>
+<p>For the uniform square, what is P(Y ≤ X)?</p><div class="try10"><button>½</button><button>0</button></div><span class="reply" role="status"></span>
+</article>
+<article class="deepLab"><small>03 · CONDITIONAL DENSITY</small><h3>What does knowing Y tell you?</h3>
+<p>Now keep only pairs with 0 ≤ X ≤ Y ≤ 1 and spread probability uniformly over that triangle. Its area is ½, so the density must be 2. Move the horizontal slice and watch the possible values of X change.</p>
+<svg viewBox="0 0 360 205" aria-label="Horizontal slice from zero to y in a triangular region"><path d="M88 12H268L88 192Z" fill="#267e80"/><path id="slice10" stroke="#ffd284" stroke-width="5"/><g fill="white" font-size="14"><text x="55" y="23">1</text><text x="60" y="193">0</text><text x="275" y="25">1</text><text x="38" y="105">Y</text><text x="175" y="193">X</text></g></svg>
+<label>Known y · <b id="sy10"></b><input id="sliceY10" type="range" min=".05" max="1" step=".05" value=".6"></label>
+<div id="sresult10" class="result" aria-live="polite"></div>
+<p>Integrating across the slice gives fᵧ(y) = 2y. Divide the joint density by this positive marginal to get f(X | Y = y) = 1/y on [0,y], zero elsewhere. Its area is y × 1/y = 1. We use a density ratio because the event Y = y alone has probability zero.</p>
+<p>Vertical slices give fₓ(x) = 2(1−x). The product of the marginals is positive even in the forbidden region x > y. This proves dependence.</p>
+<p>Given Y = 0.6, how likely is X ≤ 0.3?</p><div class="try10"><button>30%</button><button>50%</button></div><span class="reply" role="status"></span>
+</article>
+<article class="deepLab"><small>04 · TWO ROUNDS</small><h3>Can the first game change the second?</h3>
+<p>Alex always plays scissors. Blair chooses rock, paper or scissors uniformly. If Blair wins the first round, Blair repeats rock. Otherwise Blair chooses uniformly again. Count Alex’s wins as X and Blair’s as Y.</p>
+<details open><summary>Build the table from the game tree</summary><p>Rock first guarantees two wins for Blair, so (0,2) gets ⅓. The other two starts each split into three equally likely continuations of probability 1/9. Alex can win once with a draw in either order, giving (1,0) mass 2/9.</p>
+<table><caption>Joint probability by win count</caption><tr><th>Y ↓ / X →</th><th>0</th><th>1</th><th>2</th><th>Total</th></tr>
+<tr><th>0</th><td>1/9</td><td>2/9</td><td>1/9</td><td>4/9</td></tr>
+<tr><th>1</th><td>1/9</td><td>1/9</td><td>0</td><td>2/9</td></tr>
+<tr><th>2</th><td>3/9</td><td>0</td><td>0</td><td>3/9</td></tr>
+<tr><th>Total</th><td>5/9</td><td>3/9</td><td>1/9</td><td>1</td></tr></table></details>
+<p>Given one Blair win, divide the mass of (1,1) by the Y = 1 row total. P(X = 1 | Y = 1) = (1/9)/(2/9) = ½. The unconditional chance was ⅓.</p>
+<p>Given Y = 0, what is P(X = 2 | Y = 0)?</p><div class="try10"><button>¼</button><button>1/9</button></div><span class="reply" role="status"></span>
+<p>Before the quiz, explain when to sum cells, when to integrate a density and which marginal belongs in a conditional denominator.</p>
+<button onclick="switchProbTab('prob-quiz');startProbQuiz(10)">Take the Week 10 quiz →</button></article></div>
+<script>
+(()=>{
+ const el=k=>document.getElementById(k+'10'), val=k=>+el(k).value, put=(k,t)=>el(k).textContent=t
+ const feedback=[
+ ['That would work with one friend fixed at noon. Remove both missed triangles.','Correct. Together the missed triangles cover ¼ of the square.'],
+ ['Correct. The diagonal cuts the square into equal halves.','Only the diagonal has zero area. Include the triangle below it.'],
+ ['The available interval ends at 0.6. Divide its first 0.3 by its full length.','Correct. The first 0.3 covers half the slice.'],
+ ['Correct. Divide 1/9 by 4/9.','That is the joint mass. Restrict the denominator to the first row.']]
+ document.querySelectorAll('#tenLab .try10').forEach((row,i)=>[...row.children].forEach((b,j)=>b.onclick=()=>row.nextElementSibling.textContent=feedback[i][j]))
+ function meeting(){
+ const w=val('wait'),d=w*256/60
+ el('band').setAttribute('points',[[46,272],[46,272-d],[302-d,16],[302,16],[302,16+d],[46+d,272]].join(' '))
+ put('w',w);put('chance','P(meet) = 1 − ('+(60-w)+'/60)² = '+(100*(1-(1-w/60)**2)).toFixed(2)+'%')
+ }
+ function slice(){
+ const y=val('sliceY');put('sy',y)
+ el('slice').setAttribute('d','M88 '+(192-180*y)+' h'+180*y)
+ put('sresult','Slice width = '+y+'. Marginal density = '+(2*y).toFixed(2)+'. Conditional density = '+(1/y).toFixed(3)+'. P(X ≤ 0.3 | Y = '+y+') = '+Math.min(1,.3/y).toFixed(3)+'.')
+ }
+ el('wait').oninput=meeting;meeting();el('sliceY').oninput=slice;slice()
+ const cv=el('mesh'),g=cv.getContext('2d')
+ let late=true,cdf=false
+ function paint(){
+ const a=val('turn')*Math.PI/180,c=Math.cos(a),s=Math.sin(a),x=val('x'),y=val('y')
+ const f=(u,v)=>late?4*u*v:1,F=(u,v)=>late?(u*v)**2:u*v,z=(u,v)=>cdf?F(u,v):f(u,v)/(late?4:1)
+ const depth=(u,v)=>(u-.5)*s+(v-.5)*c
+ const p=(u,v,h=0)=>[300+315*((u-.5)*c-(v-.5)*s),215+133*depth(u,v)-112*h]
+ function shape(points,color,fill){
+ g.beginPath();points.forEach(t=>g.lineTo(...t));if(fill){g.closePath();g.fillStyle=fill;g.fill()}g.strokeStyle=color;g.stroke()
+ }
+ g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,600,350);g.lineWidth=.75
+ const tiles=[]
+ for(let i=0;i<=20;i++){
+ const u=i/20;shape([p(u,0),p(u,1)],'#314762');shape([p(0,u),p(1,u)],'#314762')
+ for(let j=0;j<20&&i<20;j++){
+ const v=j/20,next=(i+1)/20,b=(j+1)/20
+ tiles.push([depth(u,v),[[u,v],[next,v],[next,b],[u,b]].map(([l,m])=>p(l,m,z(l,m))),next<=x&&b<=y,z(u,v)])
+ }}
+ shape([p(0,0),p(x,0),p(x,y),p(0,y)],'#ffc765','#eaa13b44')
+ tiles.sort((a,b)=>a[0]-b[0]).forEach(([,pts,hit,h])=>shape(pts,hit?'#ffdf95aa':'#9eedff69',hit?'#efac45bd':'hsla('+(225-62*h)+',75%,55%,.68)'))
+ const dot=p(x,y,z(x,y))
+ g.lineWidth=2;shape([p(x,y),dot],'white');g.fillStyle='white';g.beginPath();g.arc(...dot,5,0,7);g.fill()
+ g.font='bold 16px sans-serif';g.textAlign='center'
+ for(const [label,u,v] of [['X',.5,-.1],['Y',-.1,.5],['0',-.08,-.08]]){
+ g.strokeStyle='#071524';g.lineWidth=4;g.strokeText(label,...p(u,v));g.fillText(label,...p(u,v))}
+ g.textAlign='left';g.fillText(cdf?'F · 0 to 1':late?'f · 0 to 4':'f · 0 to 1',12,23)
+ put('tx',x);put('ty',y);put('read','Density = '+f(x,y).toFixed(4)+'   ·   P(X ≤ '+x+', Y ≤ '+y+') = '+F(x,y).toFixed(5)+'   ·   Dot shows '+(cdf?'probability':'density'))
+ for(const [key,on] of [['flat',!late],['rise',late],['pdf',!cdf],['cdf',cdf]])el(key).setAttribute('aria-pressed',on)
+ }
+ for(const k of ['x','y','turn'])el(k).oninput=paint
+ for(const k of ['flat','rise','pdf','cdf'])el(k).onclick=()=>{if(k==='flat'||k==='rise')late=k==='rise';else cdf=k==='cdf';paint()}
+ let start
+ cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);start=[e.clientX,val('turn')]}
+ cv.onpointermove=e=>{if(start&&cv.hasPointerCapture(e.pointerId)){el('turn').value=((start[1]+e.clientX-start[0]+1980)%360)-180;paint()}}
+ if(!el('stage').requestFullscreen)el('full').hidden=true
+ el('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():el('stage').requestFullscreen()
+ document.addEventListener('fullscreenchange',()=>put('full',document.fullscreenElement?'Exit full screen':'Full screen'))
+ paint()
+})()
 </script>
 </section>
 <section id="prob-tab-content-prob-weekly" class="prob-tab-content hidden space-y-6">
@@ -3801,7 +3935,7 @@ group('check',['Area applies to a density. This curve already gives the probabil
                                         <div class="flex items-center gap-4"><span class="w-10 h-10 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-extrabold text-sm flex items-center justify-center shrink-0">10</span><div><h3 class="font-bold text-slate-100 text-sm">2D Random Variables</h3><div class="flex flex-wrap gap-1.5 mt-1"><span class="text-[10px] bg-rose-500/10 text-rose-400 px-2 py-0.5 rounded-full">Joint CDF</span><span class="text-[10px] bg-rose-500/10 text-rose-400 px-2 py-0.5 rounded-full">Conditional Dist.</span></div></div></div>
                                         <svg class="week-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                                     </button>
-                                    <div class="prob-week-body"><div class="px-5 pb-5 border-t border-slate-800/60"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4"><div><h4 class="text-xs font-bold text-rose-400 uppercase tracking-wider mb-3">Key Concepts</h4><ul class="space-y-2 text-xs text-slate-300"><li class="flex items-start gap-2"><span class="text-rose-400 mt-0.5">▸</span>Joint CDF: $F_{X,Y}(x,y)=P(X\leq x, Y\leq y)$</li><li class="flex items-start gap-2"><span class="text-rose-400 mt-0.5">▸</span>Joint PDF: $f_{X,Y}(x,y)=\frac{\partial^2 F_{X,Y}}{\partial x\,\partial y}$</li><li class="flex items-start gap-2"><span class="text-rose-400 mt-0.5">▸</span>Conditional PDF: $f_{X|Y}(x|y)=\frac{f_{X,Y}(x,y)}{f_Y(y)}$</li><li class="flex items-start gap-2"><span class="text-rose-400 mt-0.5">▸</span>$E[XY]=\int\!\int xy\cdot f_{X,Y}(x,y)\,dx\,dy$</li></ul></div><div><h4 class="text-xs font-bold text-rose-400 uppercase tracking-wider mb-3">Infographic</h4><img src="assets/images/prob_wk10_joint.jpg" alt="Joint Probability Distribution" class="rounded-xl border border-slate-700 cursor-pointer hover:border-rose-500 transition-all object-cover w-full h-48" onclick="openLightbox(this.src, 'Joint Probability Distribution')" onerror="this.style.display='none'"></div></div></div></div>
+                                    <div class="prob-week-body"><div class="px-5 pb-5 border-t border-slate-800/60"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4"><div><button class="text-amber-300 font-bold mb-4" onclick="switchProbTab('density')">Open Week 10 →</button><h4 class="text-xs font-bold text-rose-400 uppercase tracking-wider mb-3">Key Concepts</h4><ul class="space-y-2 text-xs text-slate-300"><li class="flex items-start gap-2"><span class="text-rose-400 mt-0.5">▸</span>Joint CDF: $F_{X,Y}(x,y)=P(X\leq x, Y\leq y)$</li><li class="flex items-start gap-2"><span class="text-rose-400 mt-0.5">▸</span>Joint PDF: $f_{X,Y}(x,y)=\frac{\partial^2 F_{X,Y}}{\partial x\,\partial y}$</li><li class="flex items-start gap-2"><span class="text-rose-400 mt-0.5">▸</span>Conditional PDF: $f_{X|Y}(x|y)=\frac{f_{X,Y}(x,y)}{f_Y(y)}$</li><li class="flex items-start gap-2"><span class="text-rose-400 mt-0.5">▸</span>$E[XY]=\int\!\int xy\cdot f_{X,Y}(x,y)\,dx\,dy$</li></ul></div><div><h4 class="text-xs font-bold text-rose-400 uppercase tracking-wider mb-3">Infographic</h4><img src="assets/images/prob_wk10_joint.jpg" alt="Joint Probability Distribution" class="rounded-xl border border-slate-700 cursor-pointer hover:border-rose-500 transition-all object-cover w-full h-48" onclick="openLightbox(this.src, 'Joint Probability Distribution')" onerror="this.style.display='none'"></div></div></div></div>
                                 </div>
                                 <!-- WK 11 -->
                                 <div class="bg-slate-900 border border-violet-800/40 rounded-2xl overflow-hidden">
@@ -6358,6 +6492,7 @@ Instructions: Offer a hint first for homework. Give a worked solution when reque
             if(location.hash==='#week7'){switchCourse('prob');switchProbTab('sampling')}
             if(location.hash==='#week8'){switchCourse('prob');switchProbTab('normal')}
             if(location.hash==='#week9'){switchCourse('prob');switchProbTab('joint')}
+            if(location.hash==='#week10'){switchCourse('prob');switchProbTab('density')}
             neutralizeGoogleTranslateHighlights();
         }
     </script>

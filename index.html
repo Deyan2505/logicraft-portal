@@ -1843,6 +1843,7 @@
 <button onclick="switchProbTab('normal')" id="prob-tab-btn-normal" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 8 · Normal Distribution</button>
 <button onclick="switchProbTab('joint')" id="prob-tab-btn-joint" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 9 · Joint Probability</button>
 <button onclick="switchProbTab('density')" id="prob-tab-btn-density" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 10 · Joint Densities</button>
+<button onclick="switchProbTab('expect')" id="prob-tab-btn-expect" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 11 · Total Expectation</button>
                         <div class="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-3 mt-6 mb-2">📅 Course Content</div>
                         <button onclick="switchProbTab('prob-weekly')" id="prob-tab-btn-prob-weekly" class="prob-tab-btn flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
@@ -3717,7 +3718,7 @@ group('check',['Area applies to a density. This curve already gives the probabil
 <p>Given one Blair win, divide the mass of (1,1) by the Y = 1 row total. P(X = 1 | Y = 1) = (1/9)/(2/9) = ½. The unconditional chance was ⅓.</p>
 <p>Given Y = 0, what is P(X = 2 | Y = 0)?</p><div class="try10"><button>¼</button><button>1/9</button></div><span class="reply" role="status"></span>
 <p>Before the quiz, explain when to sum cells, when to integrate a density and which marginal belongs in a conditional denominator.</p>
-<button onclick="switchProbTab('prob-quiz');startProbQuiz(10)">Take the Week 10 quiz →</button></article></div>
+<button onclick="switchProbTab('prob-quiz');startProbQuiz(10)">Take the Week 10 quiz →</button> <button onclick="switchProbTab('expect')">Continue to Week 11 →</button></article></div>
 <script>
 (()=>{
  const el=k=>document.getElementById(k+'10'), val=k=>+el(k).value, put=(k,t)=>el(k).textContent=t
@@ -3776,6 +3777,187 @@ group('check',['Area applies to a density. This curve already gives the probabil
  el('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():el('stage').requestFullscreen()
  document.addEventListener('fullscreenchange',()=>put('full',document.fullscreenElement?'Exit full screen':'Full screen'))
  paint()
+})()
+</script>
+</section>
+<section id="prob-tab-content-expect" class="prob-tab-content hidden">
+<style>
+#eleven{max-width:880px;margin:auto}
+#eleven h2{font-size:clamp(24px,4vw,34px);font-weight:750;line-height:1.2;margin:12px 0}
+#eleven summary{color:#7ce7db;cursor:pointer;margin-top:16px}
+#eleven .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr));gap:8px;margin:14px 0}
+#eleven .metrics div{background:#13263e;border-radius:12px;padding:12px;font-size:13px}
+#eleven .metrics b{display:block;font-size:22px;color:#83efe2}
+#eleven canvas{width:100%;display:block;touch-action:pan-y;cursor:grab}
+#board11{background:#061123;padding:12px;border-radius:15px;overflow:auto}
+#board11:fullscreen canvas{max-height:54vh;object-fit:contain}
+#eleven .marks{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0}
+#eleven .marks span{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#314560}
+#eleven .marks .win{background:#76e6cc;color:#052728}
+#eleven .marks .loss{background:#f6bf70;color:#322208}
+</style>
+<div id="eleven">
+<article class="deepLab"><small>WEEK 11 · TOTAL EXPECTATION</small>
+<h2>How many rolls will you need?</h2>
+<p>Draw one ticket, then keep its rule until you succeed. A needs a 1, B needs a 5 or 6, and C needs an even number. Roll a fair die independently each time. Return the ticket after the round.</p>
+<p>Try one round to see the rule in action. Then run 1,000 rounds. Will the average settle near 3 or 6?</p>
+<div id="board11">
+<small>01 · TICKET LAB</small>
+<div class="metrics"><div>Exact mean<b id="exact11"></b></div><div>Sample mean<b id="avg11"></b></div><div>Rounds<b id="count11"></b></div></div>
+<canvas width="1200" height="530" id="plot11" aria-label="Three columns show how much each ticket rule contributes to the expected number of rolls."></canvas>
+<label>A tickets · <b id="na11"></b> &nbsp; B · 8 &nbsp; C · 5<input id="tickets11" type="range" min="0" max="24" value="2"></label>
+<div><button id="one11">Play one</button><button id="many11">Run 1,000</button><button id="reset11">Reset</button><button id="full11">Full screen</button></div>
+<div class="result" id="round11" role="status"></div>
+<details><summary>Rotate the chart</summary><label>View angle<input id="angle11" type="range" min="-55" max="55" value="22"></label></details>
+</div>
+<p>Each column shows a rule’s average contribution in rolls. Add the heights to get the exact mean. Drag sideways to rotate. Changing the ticket mix clears the sample. Reset restores the original 15 tickets.</p>
+<h3>Why weight the three averages?</h3>
+<p>For a fixed rule with success probability p, the mean wait m satisfies m = 1 + (1−p)m. Every round uses a roll. A miss puts you back at the start. Thus m = 1/p, giving 6, 3 and 2 rolls respectively.</p>
+<p>Initially, only 2 of 15 tickets use the slowest rule. The weighted mean is (2 × 6 + 8 × 3 + 5 × 2)/15 = 46/15 ≈ 3.067. An ordinary average of the three means would assume equal ticket counts.</p>
+<div id="formula11" class="result"></div>
+<p><b>Try it.</b> Keep B and C fixed. What is the smallest total number of A tickets that raises the mean to at least 4?</p>
+<div class="ask11"><button>7</button><button>9</button><button>10</button></div><span class="reply" role="status"></span>
+<details><summary>Check the boundary</summary><p>(6a + 34)/(a + 13) ≥ 4 means 2a ≥ 18. Eight A tickets give 82/21 ≈ 3.905. Nine give 88/22 = 4. Starting from two, add seven.</p></details>
+</article>
+<article class="deepLab">
+<small>02 · THE LAW OF TOTAL EXPECTATION</small><h3>Average inside each group, then across groups</h3>
+<p>Let Y identify the ticket and X count the rolls. Given Y = y, use the probabilities within that group. For discrete X, m(y) = ∑ₓ x P(X = x | Y = y). Before drawing, m(Y) itself is random.</p>
+<div class="result">E[X] = E[m(Y)] = ∑ᵧ m(y) P(Y = y)</div>
+<p>Multiplying by each group’s share turns each conditional probability back into a joint probability. Summing over all groups counts each outcome once. If X and Y are independent and X has a finite mean, every group with positive probability has the same mean E[X].</p>
+<details><summary>What changes for a continuous pair?</summary><p>For fᵧ(y) > 0, integrate x f(x,y)/fᵧ(y) over x to find m(y). Then integrate m(y)fᵧ(y) over y. The marginal cancels. In Week 10’s uniform triangle, X given Y = y is uniform on [0,y]. Its mean is y/2. With fᵧ(y) = 2y, integrate y² from 0 to 1 to get ⅓.</p></details>
+<p><b>Two classrooms.</b> Choose a class with equal chances, then five papers uniformly without replacement. In one class 10 of 30 papers have a blue cover. In the other, 15 of 30 do. Each draw has the same marginal chance of blue, so the two means are 5/3 and 5/2.</p>
+<p>What is the expected number of blue covers?</p><div class="ask11"><button>25/12</button><button>25/6</button></div><span class="reply" role="status"></span>
+</article>
+<article class="deepLab">
+<small>03 · PAYOUT LAB</small><h3>What is the price of a zero?</h3>
+<p>A game randomly selects an easy or hard mode. The score is Poisson with mean 6 in easy mode and 2 in hard mode. A zero earns 15 credits. Any positive score earns 50. Predict what happens as hard mode becomes more common.</p>
+<label>Hard mode · <b id="hardVal11"></b><input type="range" id="hard11" min="0" max="100" value="75"></label>
+<svg viewBox="0 0 360 100" aria-label="Expected payout contributions by mode"><rect id="hbar11" y="15" x="10" height="35" fill="#ffc66f"/><rect id="ebar11" y="15" height="35" fill="#6eead3"/><text x="10" y="80" fill="#ffc66f" id="ht11"></text><text x="195" y="80" fill="#6eead3" id="et11"></text></svg>
+<div id="pay11" class="result" aria-live="polite"></div>
+<p>A zero costs 35 credits relative to the maximum. Its probability for rate λ is exp(−λ). With hard-mode share h, expected payout is 50 − 35[h exp(−2) + (1−h) exp(−6)]. At 75% this gives 46.42576 credits before rounding to cents.</p>
+<p>Can we average the rates first and use exp(−3) at 75%?</p><div class="ask11"><button>Yes</button><button>No</button></div><span class="reply" role="status"></span>
+</article>
+<article class="deepLab">
+<small>04 · COVARIANCE AND CORRELATION</small><h3>Can both players win more?</h3>
+<p>Return to Week 10’s two-round game. X and Y count Alex’s and Blair’s wins. Each dot below represents one ninth of the probability. Adjacent dots in a group share the same win counts. Select a row to condition on Blair’s wins.</p>
+<div id="rows11"><button>All</button><button>Y = 0</button><button>Y = 1</button><button>Y = 2</button></div>
+<svg id="dots11" viewBox="0 0 360 185" aria-label="Win counts for Alex across columns and Blair across rows"></svg>
+<div class="result" id="cond11" role="status"></div>
+<p>When Blair wins twice, Alex cannot win. Across all games E[X] = 5/9 and E[Y] = 8/9. Only the pair (1,1) contributes to E[XY], giving 1/9. Thus Cov(X,Y) = E[XY] − E[X]E[Y] = −31/81.</p>
+<details open><summary>From covariance to correlation</summary><p>E[X²] = 7/9 and E[Y²] = 14/9. Subtract the squared means to get variances 38/81 and 62/81. Divide covariance by the product of the standard deviations to get ρ = −31/√(38 × 62) ≈ −0.639. The sign reflects competition for two wins.</p><p>Correlation is defined for positive finite variances and lies between −1 and 1. A perfect straight line gives ±1. Zero only rules out linear association. For X equally likely to be −1, 0 or 1 and Y = X², symmetry gives zero covariance, yet X determines Y.</p></details>
+<details><summary>Why does covariance enter a sum?</summary><p>Expanding the squared deviation of X + Y gives two squares and a cross term. Var(X + Y) = Var(X) + Var(Y) + 2 Cov(X,Y). Here it is 38/81. Scaling X by a and Y by b multiplies covariance by ab. Adding constants leaves it unchanged.</p><p>In a five-card hand, let A count aces and K count kings. Knowing A = a leaves 5−a draws from 48 non-aces including four kings. E[K | A = a] = (5−a)/12. More aces leave fewer slots for kings.</p></details>
+<p>Does zero correlation guarantee independence?</p><div class="ask11"><button>Yes</button><button>No</button></div><span class="reply" role="status"></span>
+</article>
+<article class="deepLab">
+<small>05 · RANDOM SAMPLE SIZE</small><h3>How many coins make it through?</h3>
+<p>Flip n independent fair coins. Remove heads, then flip the survivors again. Gold marks a first-round head, teal a second-round head, and grey two tails.</p>
+<label>Starting coins · <b id="nVal11"></b><input id="n11" type="range" min="1" max="40" value="12"></label>
+<button id="flip11">Flip twice</button><button id="batch11">Run 1,000</button><button id="clear11">Clear sample</button>
+<div class="marks" id="marks11"></div><div class="result" id="coins11" role="status"></div>
+<p>Given S survivors, the second round averages S/2 heads. Since E[S] = n/2, the overall mean is n/4. Check another way. Each coin needs tails then heads, with probability ¼.</p>
+<details open><summary>How much do results vary?</summary><p>Total variance separates variation within groups from variation between their means. For second-round heads H, Var(H) = E[Var(H | S)] + Var(E[H | S]). The first term is E[S/4] = n/8. The second is Var(S/2) = n/16 because S is binomial with variance n/4. Together they give 3n/16.</p></details>
+<p>If the number N of independent fair die rolls is chosen independently of their results and averages four, what is the expected sum?</p><div class="ask11"><button>3.5</button><button>14</button><button>24</button></div><span class="reply" role="status"></span>
+<p>Explain which quantity you know first, what changes within each group and how to weight its mean.</p>
+<button onclick="switchProbTab('prob-quiz');startProbQuiz(11)">Take the Week 11 quiz →</button>
+</article></div>
+<script>
+(()=>{
+const el=k=>document.getElementById(k+'11'),v=k=>+el(k).value,put=(k,t)=>el(k).textContent=t
+const tips=[
+ ['Seven is how many you add. The question asks for the final count.','Correct. Nine A tickets bring the mean to exactly four.','Ten works, but try one fewer.'],
+ ['Correct. Each mean has weight ½.','You summed both means. Each class has half the weight.'],
+ ['Exponentiation is nonlinear. Compare exp(−3) ≈ 0.050 with the mixture probability ≈ 0.102.','Correct. Compute the probability of zero separately in each mode.'],
+ ['Try the example Y = X². The relationship is hidden by symmetry.','Correct. A curved relationship can have zero correlation.'],
+ ['That is one roll. First condition on N.','Correct. E[sum | N] = 3.5N, so the overall mean is 3.5 × 4.','Six is the maximum on a roll. Its mean is 3.5.']]
+document.querySelectorAll('#eleven .ask11').forEach((r,i)=>[...r.children].forEach((b,j)=>b.onclick=()=>r.nextElementSibling.textContent=tips[i][j]))
+const cv=el('plot'),g=cv.getContext('2d')
+let trials=0,total=0,drag
+function draw(){
+ const a=v('tickets'),n=a+13,t=v('angle')*Math.PI/180,c=Math.cos(t),s=Math.sin(t)
+ const p=(x,y,h=0)=>[300+146*x*c-94*y*s,188+28*x*s+34*y*c-h*30]
+ function face(vertices,color,edge='#a3d5ea55'){
+ g.beginPath();vertices.forEach(q=>g.lineTo(...q));g.closePath();g.fillStyle=color;g.fill();g.strokeStyle=edge;g.stroke()
+ }
+ g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,600,265)
+ for(let i=-6;i<6;i++)for(let j=-3;j<3;j++){
+ const x=i/4,y=j/4
+ face([p(x,y),p(x+.25,y),p(x+.25,y+.25),p(x,y+.25)],'#102239','#28405d')
+ }
+ const colors=['#ffc565','#66e7ce','#aa9afa'],values=[6*a/n,24/n,10/n]
+ for(const i of s>0?[0,1,2]:[2,1,0]){
+ const x=i-1,h=values[i],l=x-.29,r=x+.29,d=.29
+ const top=[p(l,-d,h),p(r,-d,h),p(r,d,h),p(l,d,h)]
+ g.globalAlpha=.72;face([p(l,d),p(r,d),top[2],top[3]],colors[i])
+ const side=s>0?r:l
+ g.globalAlpha=.48;face([p(side,d),p(side,-d),p(side,-d,h),p(side,d,h)],colors[i])
+ g.globalAlpha=1;face(top,colors[i])
+ }
+ g.textAlign='center';g.font='bold 17px system-ui'
+ values.forEach((h,i)=>{const [x,y]=p(i-1,0,h);g.fillStyle=colors[i];g.strokeStyle='#061123';g.lineWidth=4;const label='ABC'[i]+' · '+h.toFixed(3);g.strokeText(label,x,y-24);g.fillText(label,x,y-24);g.lineWidth=1})
+}
+function sample(times){
+ let rule,rolls
+ for(let i=0;i<times;i++){
+ const u=Math.random()*(v('tickets')+13)
+ rule=u<v('tickets')?0:u<v('tickets')+8?1:2
+ rolls=[]
+ let die
+ do{die=1+Math.floor(Math.random()*6);rolls.push(die)}while(!(rule===0?die===1:rule===1?die>=5:die%2===0))
+ total+=rolls.length;trials++
+ }
+ put('count',trials);put('avg',trials?(total/trials).toFixed(3):'—')
+ put('round',times?'Last ticket '+['A · need 1','B · need 5 or 6','C · need an even roll'][rule]+' | '+rolls.join(' → ')+' | '+rolls.length+' roll(s).':'Play a round to see every roll. The sample average can be above or below the exact value.')
+}
+function init(){
+ trials=total=0;const a=v('tickets'),n=a+13
+ put('na',a);put('exact',((6*a+34)/n).toFixed(3));put('formula','Current mix · ('+a+' × 6 + 8 × 3 + 5 × 2) / '+n+' = '+(6*a+34)+'/'+n+' rolls on average.')
+ sample(0);draw()
+}
+el('tickets').oninput=init;el('one').onclick=()=>sample(1);el('many').onclick=()=>sample(1000);el('reset').onclick=()=>{el('tickets').value=2;el('angle').value=22;init()}
+el('angle').oninput=draw
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=[e.clientX,v('angle')]}
+cv.onpointermove=e=>{if(drag&&cv.hasPointerCapture(e.pointerId)){el('angle').value=drag[1]+(e.clientX-drag[0])/2;draw()}}
+if(!document.fullscreenEnabled)el('full').hidden=true
+el('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():el('board').requestFullscreen()
+document.addEventListener('fullscreenchange',()=>put('full',document.fullscreenElement===el('board')?'Exit full screen':'Full screen'))
+init()
+function pay(){
+ const h=v('hard')/100,a=h*(50-35*Math.exp(-2)),b=(1-h)*(50-35*Math.exp(-6))
+ put('hardVal',v('hard')+'%');put('ht','Hard · '+a.toFixed(3));put('et','Easy · '+b.toFixed(3))
+ el('hbar').setAttribute('width',a*6.8);el('ebar').setAttribute('x',10+a*6.8);el('ebar').setAttribute('width',b*6.8)
+ put('pay','Expected payout = '+(a+b).toFixed(2)+' credits. Chance of zero = '+((50-a-b)*100/35).toFixed(3)+'%.')
+}
+el('hard').oninput=pay;pay()
+function row(y){
+ let svg='<g fill="#d5e8fa" font-size="15" text-anchor="middle">'
+ const counts=[[1,2,1],[1,1,0],[3,0,0]]
+ counts.forEach((r,j)=>{
+ svg+='<text x="40" y="'+(30+48*j)+'">Y = '+j+'</text><text x="'+(110+95*j)+'" y="172">X = '+j+'</text>'
+ r.forEach((n,i)=>{for(let k=0;k<n;k++)svg+='<circle cx="'+(110+95*i+20*(k-(n-1)/2))+'" cy="'+(25+48*j)+'" r="9" fill="'+(y<0||j===y?'#70e5ce':'#425775')+'"/>'})
+ })
+ el('dots').innerHTML=svg+'</g>'
+ put('cond',['All nine units of probability give E[X] = 5/9.','Four units remain. E[X | Y = 0] = (0 + 1 + 1 + 2)/4 = 1.','Two units remain. E[X | Y = 1] = (0 + 1)/2 = ½.','Three units remain. All have X = 0. E[X | Y = 2] = 0.'][y+1])
+ ;[...el('rows').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===y+1))
+}
+;[...el('rows').children].forEach((b,i)=>b.onclick=()=>row(i-1));row(-1)
+let rounds=0,sum=0
+function coins(m){
+ const n=v('n');put('nVal',n)
+ if(!m)rounds=sum=0
+ let marks='',hits,remain
+ for(let j=0;j<m;j++){
+ hits=remain=0;marks=''
+ for(let i=0;i<n;i++){
+ const tail=Math.random()<.5,hit=tail&&Math.random()<.5
+ remain+=+tail;hits+=+hit
+ if(j===m-1)marks+='<span class="'+(hit?'win':tail?'':'loss')+'">'+(hit?'TH':tail?'TT':'H')+'</span>'
+ }
+ sum+=hits;rounds++
+ }
+ el('marks').innerHTML=marks
+ put('coins','Exact mean = '+n/4+' · Variance = '+3*n/16+(rounds?' · Sample mean = '+(sum/rounds).toFixed(3)+' over '+rounds+' rounds. Last round · '+remain+' survivors, '+hits+' second-round heads.':' · No trials yet.'))
+}
+el('n').oninput=el('clear').onclick=()=>coins(0);el('flip').onclick=()=>coins(1);el('batch').onclick=()=>coins(1000);coins(0)
 })()
 </script>
 </section>
@@ -3943,7 +4125,7 @@ group('check',['Area applies to a density. This curve already gives the probabil
                                         <div class="flex items-center gap-4"><span class="w-10 h-10 rounded-xl bg-violet-500/20 border border-violet-500/40 text-violet-400 font-extrabold text-sm flex items-center justify-center shrink-0">11</span><div><h3 class="font-bold text-slate-100 text-sm">Total Expectation &amp; Conditional Expectation</h3><div class="flex flex-wrap gap-1.5 mt-1"><span class="text-[10px] bg-violet-500/10 text-violet-400 px-2 py-0.5 rounded-full">Law of Total Expectation</span><span class="text-[10px] bg-violet-500/10 text-violet-400 px-2 py-0.5 rounded-full">Covariance</span></div></div></div>
                                         <svg class="week-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                                     </button>
-                                    <div class="prob-week-body"><div class="px-5 pb-5 border-t border-slate-800/60"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4"><div><h4 class="text-xs font-bold text-violet-400 uppercase tracking-wider mb-3">Key Concepts</h4><ul class="space-y-2 text-xs text-slate-300"><li class="flex items-start gap-2"><span class="text-violet-400 mt-0.5">▸</span>Conditional Expectation: $E[X|Y=y]=\sum_x x\cdot p_{X|Y}(x|y)$</li><li class="flex items-start gap-2"><span class="text-violet-400 mt-0.5">▸</span>Law of Total Expectation: $E[X]=E[E[X|Y]]$</li><li class="flex items-start gap-2"><span class="text-violet-400 mt-0.5">▸</span>Law of Total Variance: $\text{Var}(X)=E[\text{Var}(X|Y)]+\text{Var}(E[X|Y])$</li><li class="flex items-start gap-2"><span class="text-violet-400 mt-0.5">▸</span>Covariance: $\text{Cov}(X,Y)=E[XY]-E[X]E[Y]$</li></ul></div><div><h4 class="text-xs font-bold text-violet-400 uppercase tracking-wider mb-3">Infographic</h4><img src="assets/images/prob_wk11_covariance.jpg" alt="Covariance and Correlation" class="rounded-xl border border-slate-700 cursor-pointer hover:border-violet-500 transition-all object-cover w-full h-48" onclick="openLightbox(this.src, 'Covariance and Correlation')" onerror="this.style.display='none'"></div></div></div></div>
+                                    <div class="prob-week-body"><div class="px-5 pb-5 border-t border-slate-800/60"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4"><div><button class="text-amber-300 font-bold mb-4" onclick="switchProbTab('expect')">Open Week 11 →</button><h4 class="text-xs font-bold text-violet-400 uppercase tracking-wider mb-3">Key Concepts</h4><ul class="space-y-2 text-xs text-slate-300"><li class="flex items-start gap-2"><span class="text-violet-400 mt-0.5">▸</span>Conditional Expectation: $E[X|Y=y]=\sum_x x\cdot p_{X|Y}(x|y)$</li><li class="flex items-start gap-2"><span class="text-violet-400 mt-0.5">▸</span>Law of Total Expectation: $E[X]=E[E[X|Y]]$</li><li class="flex items-start gap-2"><span class="text-violet-400 mt-0.5">▸</span>Law of Total Variance: $\text{Var}(X)=E[\text{Var}(X|Y)]+\text{Var}(E[X|Y])$</li><li class="flex items-start gap-2"><span class="text-violet-400 mt-0.5">▸</span>Covariance: $\text{Cov}(X,Y)=E[XY]-E[X]E[Y]$</li></ul></div><div><h4 class="text-xs font-bold text-violet-400 uppercase tracking-wider mb-3">Infographic</h4><img src="assets/images/prob_wk11_covariance.jpg" alt="Covariance and Correlation" class="rounded-xl border border-slate-700 cursor-pointer hover:border-violet-500 transition-all object-cover w-full h-48" onclick="openLightbox(this.src, 'Covariance and Correlation')" onerror="this.style.display='none'"></div></div></div></div>
                                 </div>
                                 <!-- WK 12 -->
                                 <div class="bg-slate-900 border border-violet-800/40 rounded-2xl overflow-hidden">
@@ -6493,6 +6675,7 @@ Instructions: Offer a hint first for homework. Give a worked solution when reque
             if(location.hash==='#week8'){switchCourse('prob');switchProbTab('normal')}
             if(location.hash==='#week9'){switchCourse('prob');switchProbTab('joint')}
             if(location.hash==='#week10'){switchCourse('prob');switchProbTab('density')}
+            if(location.hash==='#week11'){switchCourse('prob');switchProbTab('expect')}
             neutralizeGoogleTranslateHighlights();
         }
     </script>

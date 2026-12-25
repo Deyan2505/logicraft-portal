@@ -129,10 +129,37 @@
 <body class="bg-slate-950 text-slate-100 font-sans h-full flex flex-col overflow-hidden" id="app-body">
 
     <!-- Top Header -->
-    <header class="bg-slate-900 border-b border-slate-800 px-3 md:px-6 py-3 md:py-4 flex items-center justify-between shrink-0" style="position:relative;z-index:60;">
+<style>
+:root{--course-height:88px}
+#courseHead{height:var(--course-height);display:flex;align-items:center;gap:28px;padding:0 24px;background:#0f172a;border-bottom:1px solid #273650;position:relative;z-index:60;flex:none}
+#courseHead nav{display:flex;gap:12px;align-items:center}
+#courseHead nav>span{font-weight:700;font-size:11px;color:#b3c3da;letter-spacing:.12em;text-transform:uppercase;border-left:1px solid #36455f;padding:10px 10px 10px 25px}
+#courseHead nav button{--ink:#aaaaff;--wash:#25274b;display:flex;align-items:center;gap:12px;text-align:left;padding:8px 14px;width:222px;border:1px solid #3b4a63;background:#172237;color:#e0e8f5;border-radius:13px;font-size:16px;font-weight:700;line-height:1.25;transition:background .18s,border-color .18s}
+#courseHead #course-btn-prob{--ink:#ffc06a;--wash:#39291e}
+#courseHead nav button:hover,#courseHead nav button[aria-pressed=true]{border-color:var(--ink);background:var(--wash);color:white}
+#courseHead nav button:focus-visible{outline:2px solid white;outline-offset:3px}
+#courseHead nav svg{width:26px;height:26px;color:var(--ink);flex:none}
+#courseHead small{display:block;color:var(--ink);font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+#courseHead nav button:after{content:'→';margin-left:auto;color:#b5c5dc}
+#courseHead nav button[aria-pressed=true]:after{content:'✓';background:var(--ink);color:#101827;border-radius:50%;width:20px;line-height:20px;text-align:center;font-size:14px}
+#prob-course{top:var(--course-height)}
+@media(max-width:950px){#courseHead{gap:16px;padding:0 14px}#courseHead nav button{width:192px}#courseHead nav>span{padding:8px 0 8px 14px;letter-spacing:.03em}}
+@media(max-width:767px){
+:root{--course-height:116px}
+#courseHead{display:block;padding:7px 10px}
+#courseHead nav{gap:8px;margin-top:7px}
+#courseHead nav>span{position:absolute;right:14px;top:11px;border:0}
+#courseHead nav button{flex:1;width:auto;padding:8px;gap:7px;font-size:clamp(12px,3.55vw,16px)}
+#courseHead nav svg{width:19px;height:19px}
+#courseHead small{font-size:9px}
+#main-sidebar,#prob-sidebar{top:var(--course-height);height:calc(100% - var(--course-height))}
+}
+@media(max-width:359px){#courseHead nav svg{display:none}}
+</style>
+<header id="courseHead">
         <div class="flex items-center gap-2 md:gap-3">
             <!-- Hamburger — mobile only -->
-            <button onclick="toggleSidebar()" class="md:hidden p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-slate-200 transition-all shrink-0" aria-label="Toggle menu">
+            <button onclick="document.getElementById('prob-course').classList.contains('hidden') ? toggleSidebar() : toggleProbSidebar()" class="md:hidden p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-slate-200 transition-all shrink-0" aria-label="Toggle menu">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                 </svg>
@@ -146,16 +173,19 @@
                 <h1 class="text-base md:text-xl font-bold tracking-tight bg-gradient-to-r from-indigo-200 via-indigo-400 to-emerald-400 bg-clip-text text-transparent">
                     LogiCraft
                 </h1>
-                <p class="hidden sm:block text-xs text-slate-400 font-medium" data-i18n="subtitle">Digital Hardware & Logic Design Interactive Companion</p>
-            </div>
+                </div>
         </div>
-        <div class="flex items-center gap-1.5 md:gap-3">
-            <!-- Course Switcher -->
-            <div class="flex items-center bg-slate-800/80 border border-slate-700/60 rounded-xl p-0.5 md:p-1 gap-0.5 md:gap-1">
-                <button id="course-btn-dld" onclick="switchCourse('dld')" class="course-btn text-[10px] md:text-xs font-bold px-2 md:px-3 py-1 md:py-1.5 rounded-lg bg-brand-600 text-white transition-all">⚡ <span class="hidden sm:inline">Digital </span>Logic</button>
-                <button id="course-btn-prob" onclick="switchCourse('prob')" class="course-btn text-[10px] md:text-xs font-bold px-2 md:px-3 py-1 md:py-1.5 rounded-lg text-slate-400 hover:text-slate-200 transition-all">🎲 <span class="hidden sm:inline">Probability</span><span class="sm:hidden">Prob</span></button>
-            </div>
-        </div>
+        <nav aria-label="Choose a course">
+          <span>Choose a course</span>
+          <button id="course-btn-dld" aria-pressed="true" onclick="switchCourse('dld')">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 7h5m-5 10h5m11-5h4M7 4h4a8 8 0 0 1 0 16H7Z"/></svg>
+            <span><small>Course 01</small>Digital Logic</span>
+          </button>
+          <button id="course-btn-prob" aria-pressed="false" onclick="switchCourse('prob')">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="2" width="20" height="20" rx="5"/><path stroke-width="3" stroke-linecap="round" d="M7 7h0m10 0h0m-5 5h0m-5 5h0m10 0h0"/></svg>
+            <span><small>Course 02</small>Probability</span>
+          </button>
+        </nav>
     </header>
 
     <!-- Main Workspace -->
@@ -1802,27 +1832,6 @@
 
             <!-- PROBABILITY COURSE WORKSPACE -->
             <div id="prob-course" class="hidden fixed inset-0 z-40 bg-slate-950 flex flex-col">
-
-                <!-- Probability Sub-Header -->
-                <div class="bg-slate-900 border-b border-amber-900/40 px-3 md:px-6 py-3 flex items-center justify-between shrink-0" style="position:relative;z-index:60;">
-                    <div class="flex items-center gap-2 md:gap-3">
-                        <!-- Hamburger for Prob — mobile only -->
-                        <button onclick="toggleProbSidebar()" class="md:hidden p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-slate-200 transition-all shrink-0" aria-label="Toggle menu">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                            </svg>
-                        </button>
-                        <div class="bg-amber-600/80 p-2 rounded-xl text-white text-lg leading-none shrink-0">🎲</div>
-                        <div class="min-w-0">
-                            <h2 class="text-xs md:text-sm font-bold text-amber-300 truncate">Introduction to Probability</h2>
-                            <p class="hidden sm:block text-xs text-slate-400">13 Weeks</p>
-                        </div>
-                    </div>
-                    <button onclick="switchCourse('dld')" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 md:px-3 py-1.5 rounded-xl border border-slate-700 font-bold transition-all flex items-center gap-1 shrink-0">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-                        <span class="hidden sm:inline">Back to </span>DLD
-                    </button>
-                </div>
 
                 <div class="flex flex-1 overflow-hidden">
                     <!-- Mobile overlay for Prob -->
@@ -5888,13 +5897,18 @@ el('n').oninput=el('clear').onclick=()=>coins(0);el('flip').onclick=()=>coins(1)
             const dldBtn = document.getElementById('course-btn-dld');
             const probBtn = document.getElementById('course-btn-prob');
             const probCourse = document.getElementById('prob-course');
-            if (course === 'dld') {
-                dldBtn.className = 'course-btn text-xs font-bold px-3 py-1.5 rounded-lg bg-brand-600 text-white transition-all';
-                probBtn.className = 'course-btn text-xs font-bold px-3 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 transition-all';
+            closeMobileSidebars();
+            closeMobileProbSidebars();
+            const prob = course === 'prob';
+            dldBtn.setAttribute('aria-pressed', String(!prob));
+            probBtn.setAttribute('aria-pressed', String(prob));
+            document.getElementById('main-sidebar').inert = prob;
+            for (const child of probCourse.parentElement.children) {
+                if (child !== probCourse) child.inert = prob;
+            }
+            if (!prob) {
                 probCourse.classList.add('hidden');
             } else {
-                probBtn.className = 'course-btn text-xs font-bold px-3 py-1.5 rounded-lg bg-amber-600 text-white transition-all';
-                dldBtn.className = 'course-btn text-xs font-bold px-3 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 transition-all';
                 probCourse.classList.remove('hidden');
                 renderProbFlashcards();
                 updateProbApiKeyUI();

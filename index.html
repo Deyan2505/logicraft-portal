@@ -2883,6 +2883,18 @@ group('daily',['That is the expected number of wins. Consider the chance of zero
 #lab7 #draw7{background:#ffcc7b;color:#10203a}
 #lab7 .track7{display:flex;gap:8px;margin:14px 0}
 #lab7 .track7 b{flex:1;border:1px dashed #68819e;text-align:center;padding:9px;border-radius:12px;font-size:14px}
+#sampling7 .waitLab{padding:12px;border-radius:18px;background:#080f1a;border:1px solid #334664;margin:14px 0}
+#sampling7 .waitLab:is(:fullscreen,.wide){overflow:auto;margin:0;border:0;border-radius:0;padding:16px}
+#sampling7 .waitLab.wide{position:fixed;inset:0;z-index:99999}
+.waitLab .waitScene{position:relative;height:clamp(310px,42vw,450px);overflow:hidden}
+.waitLab:is(.wide,:fullscreen) .waitScene{height:max(320px,calc(100dvh - 325px))}
+.waitScene canvas{width:100%;height:100%;touch-action:none;cursor:grab}
+.waitLab .wHead,.waitLab .wPin,.waitLab .wZoom{position:absolute;top:6px;left:6px;border-radius:9px;background:#071322e6;border:1px solid #34536c;padding:5px 10px;color:#8df3df;font:bold 13px system-ui;pointer-events:none}
+.waitLab .wZoom{pointer-events:auto;top:auto;left:auto;right:4px;bottom:5px;padding:0}
+.waitLab .wPin{transform:translate(-50%,-100%);color:#ffe79e}
+.waitLab .wBar{display:flex;justify-content:space-between}
+#sampling7 .waitLab .wZoom button,#sampling7 .waitLab .wBar button{font-size:13px;padding:6px 10px}
+.waitLab .wHint{font-size:14px;color:#a7c3dc;margin:6px 0 12px}
 #sampling7 input{display:block;width:100%;accent-color:#79ebda;margin:14px 0}
 #sampling7 svg{display:block;width:100%;max-width:540px;margin:12px auto;background:#0c172c;border-radius:16px}
 #sampling7 svg text{font:13px system-ui;fill:#dce7ff}
@@ -2942,7 +2954,7 @@ group('daily',['That is the expected number of wins. Consider the chance of zero
 </article>
 <article><small>02 · HOMEWORK 7, QUESTION 2</small>
 <h3>Will the break last longer than 4½ minutes?</h3>
-<p>A TV break lasts between 4 and 6 minutes. Any two intervals of the same length inside this range are equally likely. Move the cutoff. The shaded area gives the chance of waiting longer.</p>
+<p>A TV break lasts between 4 and 6 minutes. Any two intervals of the same length inside this range are equally likely. In 3D, height gives the chance of exceeding the cutoff. Switch to 2D to see the original probability as shaded area before any extra waiting.</p>
 <svg viewBox="0 0 360 134" role="img" aria-label="Uniform density from four to six minutes, shaded to the right of the cutoff">
 <path d="M30 103V33H330V103Z" fill="#304667" stroke="#97a9c5"/>
 <rect id="area7" y="33" height="70" fill="#62dcca"/>
@@ -2967,7 +2979,7 @@ group('daily',['That is the expected number of wins. Consider the chance of zero
 <output id="exp7" aria-live="polite"></output>
 <p>Here the graph shows survival probability directly. Read its height. For an exponential wait with rate λ, P(T &gt; t) = exp(−λt) and the mean is 1/λ. At 0.75 calls per minute the average wait is 80 seconds.</p>
 <details><summary>Why does the curve stay the same after three minutes?</summary>Divide the chance of waiting beyond 3 + t by the chance of getting past 3. The common factor exp(−3λ) cancels, leaving exp(−λt). This memoryless property contrasts with the fixed upper limit of the TV break.</details>
-<p>Which measurement would you use for the chance of no calls over the next two minutes?</p>
+<p>Which measurement on the 2D survival curve gives the chance of no calls over the next two minutes?</p>
 <div class="buttons" id="check7"><button>Area under this curve</button><button>Height at 2</button></div><output aria-live="polite"></output>
 <button class="action" onclick="switchProbTab('prob-quiz');startProbQuiz(7)">Take the Week 7 quiz →</button>
 </article></div>
@@ -3057,6 +3069,117 @@ $('delay').oninput=()=>{
  $('exp').textContent=(past?'P(T > '+(3+t)+' | T > 3)':'P(T > '+t+')')+' = exp(−0.75 × '+t+') ≈ '+(100*Math.exp(-.75*t)).toFixed(2)+'%. '+(past?'Only the extra time matters.':'Start the clock on arrival.');
 };
 group('past',i=>{past=i;$('delay').oninput()});$('past').firstElementChild.click();
+function waitingLab(T,isCall){
+ const input=$(isCall?'delay':'cut'),out=$(isCall?'exp':'uniform'),svg=input.parentElement.querySelector('svg');
+ const block=document.createElement('div'),box=document.createElement('div');
+ block.className='waitLab';box.className='waitScene';
+ const renderer=new T.WebGLRenderer({antialias:true}),canvas=renderer.domElement;
+ renderer.setPixelRatio(Math.min(1.6,devicePixelRatio));
+ const scene=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.1,90);
+ scene.background=new T.Color(0x080f1a);scene.fog=new T.Fog(0x080f1a,11,26);
+ const vec=(...p)=>new T.Vector3(...p);
+ function add(g,m,x=0,y=0,z=0){
+ const o=new T.Mesh(g,m);o.position.set(x,y,z);scene.add(o);return o}
+ const flat=color=>new T.MeshBasicMaterial({color});
+ const grid=new T.GridHelper(60,75,0x354664,0x26354b);grid.position.y=-.4;scene.add(grid);
+ for(const [w,h,y,col] of [[7.9,.16,-.28,0x1d3046],[7.75,.045,-.17,0x69edd7],[7.65,.15,-.07,0x172539]])add(new T.BoxGeometry(w,h,w-2),flat(col),0,y);
+ const base=new T.GridHelper(6,12,0x43607c,0x324760);base.scale.z=.66;base.position.y=.02;scene.add(base);
+ function label(txt,x,z,w,turn=0){
+ const a=document.createElement('canvas');a.width=512;a.height=64;const c=a.getContext('2d');
+ c.fillStyle='#d2f8ff';c.font='bold 48px monospace';c.textAlign='center';c.fillText(txt,256,49);
+ const map=new T.CanvasTexture(a);map.colorSpace=T.SRGBColorSpace;
+ const o=add(new T.PlaneGeometry(w,w/8),new T.MeshBasicMaterial({map,transparent:true}),x,.04,z);o.rotation.x=-Math.PI/2;o.rotation.z=turn}
+ label(isCall?'EXTRA WAIT · MIN':'CUTOFF · MIN',0,2.59,3.6);
+ label('ELAPSED · MIN',3.58,0,3.2,Math.PI/2);
+ for(let i=0;i<=4;i++)label(String(isCall?i*2:4+i/2),i*1.5-3,2.21,2.28);
+ for(let i=0;i<=3;i++)label(String(isCall?i:4+i*.5),3.23,2-i*4/3,2.2);
+ const prob=(x,z)=>isCall?Math.exp(-6*x):Math.min(1,(2-2*x)/(2-1.5*z));
+ const point=(x,z)=>vec(6*x-3,.06+2.86*prob(x,z),2-4*z);
+ const geo=new T.PlaneGeometry(1,1,48,24),pos=geo.attributes.position,colors=[];
+ for(let i=0;i<pos.count;i++){
+ const x=i%49/48,z=Math.floor(i/49)/24,p=prob(x,z),v=point(x,z);
+ pos.setXYZ(i,v.x,v.y,v.z);
+ const color=new T.Color(0xff637c).lerp(new T.Color(0xffcf78),Math.min(1,2*p));
+ if(p>.5)color.lerp(new T.Color(0x40edd4),p*2-1);
+ colors.push(...color.toArray())}
+ geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+ add(geo,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,transparent:true,opacity:.8,depthWrite:false}));
+ const wire=new T.LineSegments(new T.WireframeGeometry(geo),new T.LineBasicMaterial({color:0x7274ab,transparent:true,opacity:.48}));wire.renderOrder=1;scene.add(wire);
+ const accent=new T.MeshBasicMaterial({color:0xfff2ab,transparent:true,depthTest:false});
+ const dot=add(new T.SphereGeometry(.12,24,16),accent),stem=add(new T.CylinderGeometry(.016,.016,1),accent);
+ const ring=add(new T.TorusGeometry(.13,.018,8,36),accent);ring.rotation.x=Math.PI/2;
+ const slice=add(new T.TubeGeometry(new T.LineCurve3(point(0,0),point(1,0)),2,.024,6),new T.MeshBasicMaterial({color:0xffffff,transparent:true,depthTest:false}));
+ for(const o of [dot,stem,ring,slice])o.renderOrder=3;
+ box.innerHTML='<div class="wHead">● &nbsp;'+(isCall?'Exponential wait':'Uniform break')+'</div><div class="wPin"></div><div class="wZoom"><button aria-label="Zoom out">−</button><button aria-label="Zoom in">+</button><button>Reset view</button></div>';
+ box.prepend(canvas);canvas.tabIndex=0;canvas.setAttribute('aria-label','Drag or use arrow keys to orbit the probability surface.');
+ const pin=box.querySelector('.wPin'),bar=document.createElement('div');bar.className='wBar';
+ bar.innerHTML='<button>2D graph</button><button>⛶ Full screen</button>';
+ const [toggle,full]=bar.children;
+ const hint=document.createElement('div');hint.className='wHint';
+ hint.textContent=isCall?'Drag to rotate. Switch the elapsed time below. The white curve moves back but keeps its height.':'Drag to rotate. Move the cutoff and elapsed time. The white line shows the chance of exceeding each cutoff after the selected wait.';
+ let elapsed=null,yaw=.52,tilt=.46,zoom=1,last=-1,prev=null;
+ function draw(){
+ const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;
+ const d=Math.max(12.4,16*h/w)/zoom;
+ cam.position.set(d*Math.sin(yaw)*Math.cos(tilt),1.3+d*Math.sin(tilt),d*Math.cos(yaw)*Math.cos(tilt));cam.lookAt(0,1.3,0);cam.updateMatrixWorld();
+ const x=isCall?+input.value/8:(+input.value-4)/2,z=isCall?past:(+elapsed.value-4)/1.5;
+ const v=point(x,z);
+ if(last!==z){
+ const pts=Array.from({length:97},(_,j)=>point(j/96,z));
+ if(!isCall)pts.splice(Math.floor(z*.75*96)+1,0,point(z*.75,z));
+ const path=new T.CurvePath();
+ for(let i=1;i<pts.length;i++)if(pts[i].distanceTo(pts[i-1])>1e-6)path.add(new T.LineCurve3(pts[i-1],pts[i]));
+ slice.geometry.dispose();slice.geometry=new T.TubeGeometry(path,150,.022,6);last=z;
+ }
+ dot.position.copy(v);stem.position.copy(v);stem.scale.y=v.y;stem.position.y/=2;ring.position.set(v.x,.05,v.z);
+ const loc=v.project(cam);
+ pin.style.left=Math.max(42,Math.min(w-42,w*(1+loc.x)/2))+'px';pin.style.top=Math.max(59,h*(1-loc.y)/2-14)+'px';
+ pin.textContent=(100*prob(x,z)).toFixed(isCall?2:1)+'%';
+ renderer.render(scene,cam);
+ }
+ function size(){
+ const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;
+ renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();draw()}
+ function update(){
+ if(!isCall){
+ const a=+elapsed.value,t=+input.value;
+ block.querySelector('.elapsedText').textContent=a.toFixed(1);
+ if(a>4)out.textContent='P(T > '+t+' | T > '+a+') = '+(6-Math.max(a,t)).toFixed(1)+' / '+(6-a).toFixed(1)+' ≈ '+(100*(6-Math.max(a,t))/(6-a)).toFixed(1)+'%';
+ else input.oninput();
+ }
+ draw()}
+ function orbit(dx,dy,k=1){yaw+=dx;tilt=Math.max(.1,Math.min(1.45,tilt+dy));zoom=Math.max(.65,Math.min(2.2,zoom*k));draw()}
+ canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);prev=e};
+ canvas.onpointermove=e=>{if(prev){orbit((prev.clientX-e.clientX)*.009,(e.clientY-prev.clientY)*.008);prev=e}};
+ canvas.onlostpointercapture=()=>prev=null;
+ canvas.onkeydown=e=>{const a={ArrowLeft:[-.14,0],ArrowRight:[.14,0],ArrowUp:[0,.12],ArrowDown:[0,-.12]}[e.key];if(a){e.preventDefault();orbit(...a)}};
+ const buttons=box.querySelectorAll('button');
+ buttons[0].onclick=()=>orbit(0,0,.86);buttons[1].onclick=()=>orbit(0,0,1.16);
+ buttons[2].onclick=()=>{yaw=.52;tilt=.46;zoom=1;draw()};
+ svg.before(block);block.append(bar,box,hint,svg,input.previousElementSibling,input);
+ if(isCall){block.append($('past'));$('past').addEventListener('click',draw)}
+ else{
+ const extra=document.createElement('div');
+ extra.innerHTML='<label for="elapsed7">Already elapsed · <b class="elapsedText"></b> minutes</label><input id="elapsed7" type="range" min="4" max="5.5" value="4" step=".1">';
+ block.append(extra);elapsed=$('elapsed');elapsed.oninput=update;
+ }
+ block.append(out);svg.style.display='none';input.addEventListener('input',update);
+ toggle.onclick=()=>{
+ const flatMode=box.style.display!=='none';
+ box.style.display=flatMode?'none':'';svg.style.display=flatMode?'block':'none';hint.hidden=flatMode;
+ toggle.textContent=flatMode?'3D surface':'2D graph';
+ if(elapsed){elapsed.parentElement.hidden=flatMode;if(flatMode)elapsed.value=4}
+ update();size()};
+ full.onclick=async()=>{
+ if(document.fullscreenElement===block)await document.exitFullscreen();
+ else if(block.classList.contains('wide'))block.classList.remove('wide');
+ else try{await block.requestFullscreen()}catch{block.classList.add('wide')}
+ sync()};
+ function sync(){full.textContent=document.fullscreenElement===block||block.classList.contains('wide')?'Exit full screen':'⛶ Full screen';size()}
+ document.addEventListener('fullscreenchange',sync);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&block.classList.contains('wide')){block.classList.remove('wide');sync()}});
+ new ResizeObserver(size).observe(box);size();update();
+}
 function scene7(T){
  const box=$('world'),renderer=new T.WebGLRenderer({antialias:true,alpha:false});
  const view=renderer.domElement,scene=new T.Scene(),camera=new T.PerspectiveCamera(36,1,.1,100);
@@ -3193,9 +3316,9 @@ const observer=new IntersectionObserver(entries=>{
  lib.src='https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js';
  lib.integrity='sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O';lib.crossOrigin='anonymous';
  const fallback=()=>{$('legend').textContent='Basic view · 3D unavailable. Drag to rotate.'};
- lib.onerror=fallback;lib.onload=()=>{try{model=scene7(window.THREE);paint()}catch(err){console.error(err);fallback()}};
+ lib.onerror=fallback;lib.onload=()=>{try{model=scene7(window.THREE);paint()}catch(err){console.error(err);fallback()}for(const kind of [false,true])try{waitingLab(window.THREE,kind)}catch(err){console.error(err)}};
  document.head.append(lib);
-});observer.observe(lab);
+});observer.observe(lab);observer.observe($('sampling'));
 group('check',['Area applies to a density. This curve already gives the probability of still waiting.','Correct. At two minutes the height is exp(−1.5), about 22.31%.']);
 })();
 </script>

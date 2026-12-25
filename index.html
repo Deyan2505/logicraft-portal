@@ -1840,6 +1840,7 @@
 <button onclick="switchProbTab('discrete')" id="prob-tab-btn-discrete" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 5 · Discrete Random Variables</button>
 <button onclick="switchProbTab('distributions')" id="prob-tab-btn-distributions" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 6 · Discrete Distributions</button>
 <button onclick="switchProbTab('sampling')" id="prob-tab-btn-sampling" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 7 · Sampling &amp; Waiting Times</button>
+<button onclick="switchProbTab('normal')" id="prob-tab-btn-normal" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 8 · Normal Distribution</button>
                         <div class="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-3 mt-6 mb-2">📅 Course Content</div>
                         <button onclick="switchProbTab('prob-weekly')" id="prob-tab-btn-prob-weekly" class="prob-tab-btn flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
@@ -2266,28 +2267,28 @@
                         <!-- MODULE: WEEKLY HUB -->
 <section id="prob-tab-content-events" class="prob-tab-content hidden">
 <style>
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7){max-width:930px;margin:auto;color:#d7e4f6;font:15px/1.68 system-ui;overflow-wrap:anywhere}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) article{padding:clamp(14px,3vw,28px);background:#101c30;border:1px solid #293d57;border-radius:18px;margin-bottom:18px}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) h2,:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) h3{font-weight:750;line-height:1.2;color:white;margin:8px 0 16px;font-size:22px}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) h2{font-size:clamp(24px,4vw,36px)}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) p{max-width:74ch;margin:12px 0}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) small{letter-spacing:.09em;color:#ffcb77;font-weight:700}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) strong,:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) summary{color:#74e6d5;font-weight:650}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) summary{cursor:pointer;padding:9px 0}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) .buttons{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) button{font-weight:600;color:white;border:1px solid #49617c;border-radius:10px;padding:9px 12px;background:#1b2c44}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) button:hover,:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) button:focus-visible{outline:2px solid #ffc369}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) button[aria-pressed=true],:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) .action{background:#7de7d5;color:#08212b}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) table{width:100%;max-width:460px;text-align:center;margin:15px 0;font-variant-numeric:tabular-nums}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) td,:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) th{padding:7px;border:1px solid #3c516a}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) th{background:#1a3148}:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) td.same{background:#f7c56d;color:#142033;font-weight:bold}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) output,:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) .note{display:block;background:#081426;border-radius:12px;padding:14px;margin:10px 0;color:#c6f8ef}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) output:empty{display:none}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) .diagram{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:center}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) svg{width:100%;max-width:470px}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) .track{background:#33435a;border-radius:5px;height:10px;overflow:hidden;margin:6px 0 14px}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) .track i{display:block;height:100%;background:#74e6d5}
-@media(max-width:760px){:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) .diagram{grid-template-columns:1fr}}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8){max-width:930px;margin:auto;color:#d7e4f6;font:15px/1.68 system-ui;overflow-wrap:anywhere}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) article{padding:clamp(14px,3vw,28px);background:#101c30;border:1px solid #293d57;border-radius:18px;margin-bottom:18px}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) h2,:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) h3{font-weight:750;line-height:1.2;color:white;margin:8px 0 16px;font-size:22px}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) h2{font-size:clamp(24px,4vw,36px)}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) p{max-width:74ch;margin:12px 0}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) small{letter-spacing:.09em;color:#ffcb77;font-weight:700}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) strong,:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) summary{color:#74e6d5;font-weight:650}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) summary{cursor:pointer;padding:9px 0}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) .buttons{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) button{font-weight:600;color:white;border:1px solid #49617c;border-radius:10px;padding:9px 12px;background:#1b2c44}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) button:hover,:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) button:focus-visible{outline:2px solid #ffc369}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) button[aria-pressed=true],:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) .action{background:#7de7d5;color:#08212b}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) table{width:100%;max-width:460px;text-align:center;margin:15px 0;font-variant-numeric:tabular-nums}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) td,:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) th{padding:7px;border:1px solid #3c516a}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) th{background:#1a3148}:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) td.same{background:#f7c56d;color:#142033;font-weight:bold}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) output,:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) .note{display:block;background:#081426;border-radius:12px;padding:14px;margin:10px 0;color:#c6f8ef}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) output:empty{display:none}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) .diagram{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:center}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) svg{width:100%;max-width:470px}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) .track{background:#33435a;border-radius:5px;height:10px;overflow:hidden;margin:6px 0 14px}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) .track i{display:block;height:100%;background:#74e6d5}
+@media(max-width:760px){:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) .diagram{grid-template-columns:1fr}}
 </style>
 <div id="eventlesson">
 <article>
@@ -2982,6 +2983,7 @@ group('daily',['That is the expected number of wins. Consider the chance of zero
 <p>Which measurement on the 2D survival curve gives the chance of no calls over the next two minutes?</p>
 <div class="buttons" id="check7"><button>Area under this curve</button><button>Height at 2</button></div><output aria-live="polite"></output>
 <button class="action" onclick="switchProbTab('prob-quiz');startProbQuiz(7)">Take the Week 7 quiz →</button>
+<button class="action" onclick="switchProbTab('normal')">Continue to Week 8 →</button>
 </article></div>
 <script>
 (()=>{
@@ -3320,6 +3322,146 @@ group('check',['Area applies to a density. This curve already gives the probabil
 })();
 </script>
 </section>
+<section id="prob-tab-content-normal" class="prob-tab-content hidden">
+<style>
+#normal8 canvas#bell8{width:100%;display:block;background:#081426;border-radius:15px;margin:14px 0}
+#normal8 .ranges8{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px}
+#normal8 .ranges8 label{font-weight:600}
+#normal8 input{display:block;width:100%;margin:12px 0;accent-color:#72ead7}
+#normal8 .read8{display:flex;flex-wrap:wrap;gap:10px;margin:15px 0}
+#normal8 .read8 div{flex:1;min-width:120px;background:#0b172b;padding:12px;border-radius:14px;font-size:14px}
+#normal8 .read8 b{display:block;font-size:23px;color:#7decd5}
+#normal8 .read8 div:last-child b{color:#ffcb77}
+#normal8 .study3 .summary3 b{max-width:100%}
+</style>
+<div id="normal8">
+<article>
+<small>WEEK 08 · NORMAL DISTRIBUTION</small>
+<h2>How much coffee goes into a jar?</h2>
+<p>Two machines average 610 grams per jar. One varies more than the other. Which one leaves more jars below 600 g? Predict the answer, then increase the standard deviation from 5 to 8 g.</p>
+<div id="ridge8"></div>
+<div class="ranges8">
+<label>Mean μ · <strong id="m8"></strong><input id="mu8" type="range" min="605" max="615" step=".1" value="610"></label>
+<label>Std. deviation σ · <strong id="s8"></strong><input id="sd8" type="range" min="3" max="9" step=".5" value="5"></label>
+<label>Cutoff · <strong id="c8"></strong><input id="cut8" type="range" min="590" max="630" step="1" value="600"></label>
+</div>
+<div class="read8" aria-live="polite"><div>Standard score<b id="z8"></b></div><div>Below cutoff<b id="left8"></b></div><div>Above cutoff<b id="right8"></b></div></div>
+<p id="explain8"></p>
+<div class="buttons"><button id="start8">Reset machine</button><button id="target8">Set μ to 609.4 g</button></div>
+</article>
+<article>
+<small>01 · SAMPLE THE MACHINE</small>
+<h3>Can random dots build a bell curve?</h3>
+<p>Run a batch. Each dot represents one simulated jar. Dots stack in two-gram bins. The white curve shows the model density. The turquoise area to the left of the cutoff gives the probability of an underweight jar.</p>
+<canvas id="bell8" width="1440" height="580" role="img" aria-label="Normal density with a shaded left tail and simulated jar weights"></canvas>
+<div class="buttons"><button id="batch8">Drop 100 jars</button><button id="big8">Drop 500 jars</button><button id="clear8">Clear sample</button></div>
+<output id="observed8" aria-live="polite"></output>
+<p>Change the cutoff to reclassify the same jars. Changing μ or σ starts a fresh sample. The next batch starts a new sample if it would exceed 2,000 jars. The chart rescales vertically as the sample grows. Values outside 580–640 g still count in the results.</p>
+<details><summary>Why is the peak lower when σ grows?</summary>
+<p>A density f(x) is nonnegative and has total area 1. Spreading that area over a wider range lowers the peak. For a normal variable X with mean μ and variance σ², write X ∼ N(μ, σ²).</p>
+<div class="note">z = (x − μ) / σ<br>f(x) = exp(−z²/2) / (σ√(2π))<br>F(x) = P(X ≤ x) = ∫₋∞ˣ f(t) dt</div>
+<p>The slope of the cumulative curve F is the density f. The probability between a and b is F(b) − F(a). A single exact weight has zero width, so P(X = 600) = 0 even if a scale rounds the reading to 600.</p></details>
+</article>
+<article>
+<small>02 · RECITATION 8, QUESTION 1</small>
+<h3>Work backwards from 3%</h3>
+<p>The machine has σ = 5 g. Only 3% of jars contain less than 600 g. Where must the mean be?</p>
+<div class="buttons" id="infer8"><button>Below 600 g</button><button>Exactly 600 g</button><button>Above 600 g</button></div><output aria-live="polite"></output>
+<details><summary>Find the setting step by step</summary>
+<p>1. The standard normal CDF Φ gives the area to the left of a z-score. Find the z-score with Φ(z) = 0.03. An inverse normal calculator gives z ≈ −1.881.</p>
+<p>2. The cutoff is 1.881 standard deviations below the mean. Solve (600 − μ)/5 = −1.881 to get μ ≈ 609.4 g.</p>
+<p>3. Use “Set μ to 609.4 g” above. Switch to the cumulative surface and read the height at 600 g. Rounding μ to one decimal place gives 3.01% instead of exactly 3%.</p></details>
+<details><summary>How many jars until the first one below 608 g?</summary>
+<p>Keep the same machine. Using the unrounded mean, z ≈ −0.281 and Φ(z) ≈ 0.3894. Assume independent fills. The number of jars up to and including the first one below 608 g is geometric, just as in Week 6. Its mean is 1/0.3894 ≈ 2.57 jars.</p></details>
+</article>
+<article>
+<small>03 · STANDARDIZATION</small>
+<h3>How far from the center?</h3>
+<p>Subtract the mean to center a measurement at zero. Divide by the standard deviation to measure distance in units of σ. For example, 70 on a test with mean 80 and standard deviation 5 gives z = (70 − 80)/5 = −2.</p>
+<div class="buttons" id="bands8"><button>±1σ</button><button>±2σ</button><button>±3σ</button></div>
+<output id="bandout8"></output>
+<p>These areas stay the same for every normal distribution. The interval in grams changes with the machine settings. Symmetry divides the remaining probability equally between the tails.</p>
+<h3>Try it · Homework 8, question 1, adapted</h3>
+<p>A population of weights follows N(50, 3) in kilograms, with variance 3 kg². What fraction weighs less than 51.5 kg?</p>
+<div class="buttons" id="weight8"><button>≈ 69.15%</button><button>≈ 80.68%</button><button>≈ 19.32%</button></div><output aria-live="polite"></output>
+<details><summary>Where does the heaviest 10% begin?</summary>
+<p>The upper tenth starts at the 90th percentile. Find z with Φ(z) = 0.90, giving z ≈ 1.282. Convert back to kilograms with x = μ + σz. The cutoff is 50 + √3 × 1.282 ≈ 52.22 kg.</p></details>
+<p>Before the quiz, explain why a single point has zero probability and why half the observations fall below μ.</p>
+<button class="action" onclick="switchProbTab('prob-quiz');startProbQuiz(8)">Take the Week 8 quiz →</button>
+</article></div>
+<script>
+(()=>{
+ const el=k=>document.getElementById(k+'8'),c=el('bell').getContext('2d');
+ const pdf=(x,m,s)=>Math.exp(-.5*((x-m)/s)**2)/(s*Math.sqrt(2*Math.PI));
+ function phi(z){
+  if(!z)return .5;
+  const x=Math.abs(z),t=1/(1+.2316419*x);
+  const tail=pdf(x,0,1)*t*(.319381530+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));
+  return z>0?1-tail:tail
+ }
+ const pct=p=>p<.00005?'<0.01%':p>.99995?'>99.99%':(100*p).toFixed(2)+'%';
+ let m,s,x,band=1,points=[],frame;
+ function chart(now=performance.now()){
+  const w=el('bell').clientWidth||700,h=Math.max(250,w*.405),a=24,b=w-24,base=h-38,step=(b-a)/30;
+  if(el('bell').width!==Math.round(w*2)||el('bell').height!==Math.round(h*2)){el('bell').width=Math.round(w*2);el('bell').height=Math.round(h*2)}
+  c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,w,h);
+  const X=v=>a+(v-580)*(b-a)/60,counts=Array(30).fill(0),n=points.length;
+  let moving=false,hits=0;
+  const items=points.map(o=>{
+   const bin=Math.floor((o.v-580)/2),u=Math.max(0,Math.min(1,(now-o.start)/480));
+   if(u<1)moving=true;if(o.v<x)hits++;
+   if(bin<0||bin>=30)return null;
+   return {bin,u,j:counts[bin]++,hit:o.v<x}
+  });
+  const rows=Math.max(1,...counts,2*n*pdf(m,m,s)),dy=(base-28)/rows;
+  const Y=v=>base-pdf(v,m,s)*(n?2*n*dy:(base-28)/pdf(m,m,s));
+  c.font='12px system-ui';c.textAlign='center';
+  for(let v=580;v<=640;v+=w<480?20:10){
+   c.fillStyle='#a4bbd7';c.fillText(v+'g',X(v),base+22);c.fillStyle='#263954';c.fillRect(X(v),18,1,base-18)}
+  c.beginPath();c.moveTo(a,base);
+  for(let i=0;i<=600;i++){const v=580+i/10;c.lineTo(X(v),Y(v))}
+  c.lineTo(b,base);c.strokeStyle='#e4f3ff';c.lineWidth=2;c.stroke();
+  c.save();c.clip();c.fillStyle='#51eac445';c.fillRect(a,0,X(x)-a,base);c.restore();
+  c.fillStyle='#ffce7a';c.fillRect(X(x),10,2,base-10);c.fillText(x+'g',X(x),11);
+  const cols=Math.max(1,Math.ceil(Math.sqrt(step/dy))),radius=Math.min(4,.45*step/cols,.44*dy*cols);
+  items.forEach(o=>{if(!o||!o.u)return;
+   const col=o.j%cols,top=base-(Math.floor(o.j/cols)+.5)*dy*cols;
+   c.fillStyle=o.hit?'#65f5cf':'#9daaff';c.beginPath();c.arc(a+step*(o.bin+(col+.5)/cols),Math.max(5,top)*o.u**2,radius,0,7);c.fill()});
+  const msg=moving?"Filling jars…":n?hits+' of '+n+' below '+x+' g · Observed '+(100*hits/n).toFixed(2)+'%'+' · Model '+pct(phi((x-m)/s)):'Ready · Model probability below '+x+' g is '+pct(phi((x-m)/s));
+  if(el('observed').textContent!==msg)el('observed').textContent=msg;
+  cancelAnimationFrame(frame);if(moving)frame=requestAnimationFrame(chart);
+ }
+ function run(n){
+  const instant=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!n||points.length+n>2000)points=[];
+  const now=performance.now();
+  for(let i=0;i<n;i++)points.push({v:m+s*Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random()),start:instant?now-500:now+1600*i/n});
+  chart()
+ }
+ function update(){
+  if(m!==+el('mu').value||s!==+el('sd').value)points=[];
+  m=+el('mu').value;s=+el('sd').value;x=+el('cut').value;
+  const z=(x-m)/s;
+  for(const [k,v] of Object.entries({m:m+' g',s:s+' g',c:x+' g',z:z.toFixed(2),left:pct(phi(z)),right:pct(phi(-z))}))el(k).textContent=v;
+  el('explain').textContent=x===m?'The cutoff splits the curve into two equal halves.':x+' g is '+Math.abs(z).toFixed(2)+' standard deviations '+(z<0?'below':'above')+' the mean. '+(z<0?'Increasing σ brings this cutoff closer to the center in standard units, increasing the left tail.':'Increasing σ moves this cutoff closer to the center in standard units, reducing the area to its left.');
+  el('bandout').textContent=(m-band*s).toFixed(1)+' to '+(m+band*s).toFixed(1)+' g · '+pct(2*phi(band)-1)+' inside · '+pct(phi(-band))+' in each tail.';
+  chart()
+ }
+ for(const k of ['mu','sd','cut'])el(k).oninput=update;
+ for(const k of ['start','target'])el(k).onclick=()=>{el('mu').value=k==='target'?609.4:610;el('cut').value=600;el('sd').value=5;points=[];update()};
+ el('batch').onclick=()=>run(100);el('big').onclick=()=>run(500);el('clear').onclick=()=>run(0);
+ function bind(k,answers){[...el(k).children].forEach((b,i)=>b.onclick=()=>{
+ [...el(k).children].forEach(btn=>btn.setAttribute('aria-pressed',String(btn===b)));
+ if(answers)el(k).nextElementSibling.textContent=answers[i];else{band=i+1;update()}
+ })}
+ bind('bands');el('bands').firstElementChild.click();
+ bind('infer',['A mean below 600 would put more than half the jars below 600.','Symmetry would put 50% below 600. We need just 3%.','Correct. The cutoff is far into the left tail, below the mean.']);
+ bind('weight',['This uses 3 as the standard deviation. Take the square root of the variance.','Correct. z = 1.5/√3 ≈ 0.866. The area to the left is about 80.68%.','That is the upper tail. The cutoff is above the mean, so more than half are below it.']);
+ new ResizeObserver(()=>chart()).observe(el('bell'));
+ window.normalLab8={pdf,phi,pct,get:()=>({m,s,x,band})};
+})();
+</script>
+</section>
 <section id="prob-tab-content-prob-weekly" class="prob-tab-content hidden space-y-6">
                             <div class="bg-gradient-to-r from-slate-900 to-slate-800 p-6 rounded-2xl border border-amber-800/40 relative overflow-hidden">
                                 <div class="absolute top-0 right-0 w-64 h-64 bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>
@@ -3460,7 +3602,7 @@ group('check',['Area applies to a density. This curve already gives the probabil
                                         <div class="flex items-center gap-4"><span class="w-10 h-10 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-extrabold text-sm flex items-center justify-center shrink-0">08</span><div><h3 class="font-bold text-slate-100 text-sm">Continuous Random Variables</h3><div class="flex flex-wrap gap-1.5 mt-1"><span class="text-[10px] bg-rose-500/10 text-rose-400 px-2 py-0.5 rounded-full">PDF</span><span class="text-[10px] bg-rose-500/10 text-rose-400 px-2 py-0.5 rounded-full">Normal Distribution</span><span class="text-[10px] bg-rose-500/10 text-rose-400 px-2 py-0.5 rounded-full">Z-Score</span></div></div></div>
                                         <svg class="week-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                                     </button>
-                                    <div class="prob-week-body"><div class="px-5 pb-5 border-t border-slate-800/60"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4"><div><h4 class="text-xs font-bold text-rose-400 uppercase tracking-wider mb-3">Key Concepts</h4><ul class="space-y-2 text-xs text-slate-300"><li class="flex items-start gap-2"><span class="text-rose-400 mt-0.5">▸</span>PDF: $f_X(x)\geq 0$, $\int_{-\infty}^{\infty}f_X(x)dx=1$, $P(a\leq X\leq b)=\int_a^b f_X(x)dx$</li><li class="flex items-start gap-2"><span class="text-rose-400 mt-0.5">▸</span>CDF: $F_X(x)=\int_{-\infty}^x f_X(t)dt$, $f_X(x)=F_X'(x)$</li><li class="flex items-start gap-2"><span class="text-rose-400 mt-0.5">▸</span><strong>Normal $\mathcal{N}(\mu,\sigma^2)$:</strong> $f(x)=\frac{1}{\sigma\sqrt{2\pi}}e^{-(x-\mu)^2/2\sigma^2}$</li><li class="flex items-start gap-2"><span class="text-rose-400 mt-0.5">▸</span>Standardize: $Z=\frac{X-\mu}{\sigma}\sim\mathcal{N}(0,1)$; 68-95-99.7 rule</li></ul></div><div><h4 class="text-xs font-bold text-rose-400 uppercase tracking-wider mb-3">Infographic</h4><img src="assets/images/prob_wk8_normal.jpg" alt="Normal Distribution" class="rounded-xl border border-slate-700 cursor-pointer hover:border-rose-500 transition-all object-cover w-full h-48" onclick="openLightbox(this.src, 'Normal Distribution Properties')" onerror="this.style.display='none'"></div></div></div></div>
+                                    <div class="prob-week-body"><div class="px-5 pb-5 border-t border-slate-800/60"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4"><div><button class="text-amber-300 font-bold mb-4" onclick="switchProbTab('normal')">Open Week 8 lesson →</button><h4 class="text-xs font-bold text-rose-400 uppercase tracking-wider mb-3">Key Concepts</h4><ul class="space-y-2 text-xs text-slate-300"><li class="flex items-start gap-2"><span class="text-rose-400 mt-0.5">▸</span>PDF: $f_X(x)\geq 0$, $\int_{-\infty}^{\infty}f_X(x)dx=1$, $P(a\leq X\leq b)=\int_a^b f_X(x)dx$</li><li class="flex items-start gap-2"><span class="text-rose-400 mt-0.5">▸</span>CDF: $F_X(x)=\int_{-\infty}^x f_X(t)dt$, $f_X(x)=F_X'(x)$</li><li class="flex items-start gap-2"><span class="text-rose-400 mt-0.5">▸</span><strong>Normal $\mathcal{N}(\mu,\sigma^2)$:</strong> $f(x)=\frac{1}{\sigma\sqrt{2\pi}}e^{-(x-\mu)^2/2\sigma^2}$</li><li class="flex items-start gap-2"><span class="text-rose-400 mt-0.5">▸</span>Standardize: $Z=\frac{X-\mu}{\sigma}\sim\mathcal{N}(0,1)$; 68-95-99.7 rule</li></ul></div><div><h4 class="text-xs font-bold text-rose-400 uppercase tracking-wider mb-3">Infographic</h4><img src="assets/images/prob_wk8_normal.jpg" alt="Normal Distribution" class="rounded-xl border border-slate-700 cursor-pointer hover:border-rose-500 transition-all object-cover w-full h-48" onclick="openLightbox(this.src, 'Normal Distribution Properties')" onerror="this.style.display='none'"></div></div></div></div>
                                 </div>
                                 <!-- WK 9 -->
                                 <div class="bg-slate-900 border border-rose-800/40 rounded-2xl overflow-hidden">
@@ -6031,6 +6173,7 @@ Instructions: Offer a hint first for homework. Give a worked solution when reque
             if(location.hash==='#week5'){switchCourse('prob');switchProbTab('discrete')}
             if(location.hash==='#week6'){switchCourse('prob');switchProbTab('distributions')}
             if(location.hash==='#week7'){switchCourse('prob');switchProbTab('sampling')}
+            if(location.hash==='#week8'){switchCourse('prob');switchProbTab('normal')}
             neutralizeGoogleTranslateHighlights();
         }
     </script>
@@ -6546,12 +6689,48 @@ function install(){
  const z=[.25,.5,1][key('time6')],f=(j,t)=>{let p=Math.exp(-6*t);for(let i=1;i<=j;i++)p*=6*t/i;return p};
  a.surface(f,10,'MESSAGES','2 HOURS',k,z);
  a.result(pct(f(k,z)),'Exactly '+k+' messages in '+2*z+' hours. The model allows counts above 10. The 2D chart groups counts from 8 upward.')}});
+ const gauss=window.normalLab8;
+ init(id('ridge8'),'08 · Bell curves','Across · weight in grams. Depth · σ from 3 to 9 g. White line · current σ. Gold dot · cutoff.',a=>{
+ let cumulative=false;
+ a.choices(['Density','Cumulative probability'],()=>Number(cumulative),i=>cumulative=!!i);
+ for(const [name,k,min,max,step] of [['Mean','mu8',605,615,.1],['Spread σ','sd8',3,9,.5],['Cutoff','cut8',590,630,1]])a.slider(name,min,max,step,()=>+id(k).value,v=>move(k,v),' g');
+ return ()=>{
+ const {m,s,x}=gauss.get();
+ const fn=(w,d)=>cumulative?gauss.phi((w-m)/d):gauss.pdf(w,m,d)*7.5;
+ const pt=(w,d)=>[(w-610)/9,.06+2.8*fn(w,d),1.9-(d-3)*3.8/6];
+ const geo=new T.PlaneGeometry(1,1,60,24),pos=geo.attributes.position,colors=[];
+ for(let i=0;i<pos.count;i++){
+ const w=580+i%61,d=3+Math.floor(i/61)/4,t=fn(w,d);
+ pos.setXYZ(i,...pt(w,d));
+ const c=new T.Color(0x6555ac).lerp(new T.Color(0x55efdc),Math.min(1,t*2.1));
+ if(t>.48)c.lerp(new T.Color(0xffbc67),(t-.48)/.52);
+ colors.push(...c.toArray())}
+ geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+ a.mesh(geo,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,transparent:true,opacity:.86,depthWrite:false}),0,0,0);
+ const wire=a.mesh(geo,new T.MeshBasicMaterial({color:0x9bb8ec,wireframe:true,transparent:true,opacity:.25}),0,0,0);wire.renderOrder=1;
+ const curve=a.line(arr(121).map(i=>pt(580+i/2,s)),0xffffff,.024);
+ curve.material.transparent=true;curve.material.depthTest=false;curve.renderOrder=4;
+ for(let i=580;i<=640;i+=10)a.text(i,(i-610)/9,.15,2.18,.25);
+ a.text('WEIGHT · g',0,.12,2.62,.27);a.text('σ = 9',-3.26,.38,-2.25,.29);a.text('σ = 3',-3.26,.41,1.74,.26);
+ const p=gauss.pct(gauss.phi((x-m)/s));
+ a.mark(...pt(x,s),cumulative?p:gauss.pdf(x,m,s).toFixed(4)+'/g');
+ a.result(p+' below '+x+' g',cumulative?'The height at the marker is the probability to the left of the cutoff.':'Height is density. Switch to cumulative probability to read the area to the left as a height.');
+ }});
+ init(id('bandout8'),'The 68–95–99.7 rule','Each pair of matching colors spans one more standard deviation. Heights show probability mass in equal-width bins.',a=>{
+ linked(a,'bands8');return ()=>{
+ const {band,m,s}=gauss.get();
+ for(let i=0;i<32;i++){
+ const lo=i/4-4,hi=lo+.25,h=.04+26*(gauss.phi(hi)-gauss.phi(lo)),d=Math.floor(Math.abs(lo+.125));
+ a.box((i-15.5)*.218,h/2,0,.196,h,1.32,d<band?[mint,blue,gold][d]:dim)}
+ for(let i=-3;i<=3;i++){a.text(i+'σ',i*.872,.18,1.14,.25);a.text((m+i*s).toFixed(1),i*.872,.18,1.92,.22)}
+ a.result(gauss.pct(2*gauss.phi(band)-1),'Within '+band+' standard deviation'+(band===1?'':'s')+' of the mean. The lower scale shows grams. The distribution continues beyond the chart.');
+ }});
 }
 const watch=new IntersectionObserver(entries=>{
  if(!entries.some(e=>e.isIntersecting))return;
  watch.disconnect();window.loadModels().then(install).catch(e=>console.warn('3D unavailable',e));
 });
-roots.forEach(r=>watch.observe(r));
+roots.forEach(r=>watch.observe(r));watch.observe(id('normal8'));
 })();
 </script>
 </body>

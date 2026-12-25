@@ -1,7 +1,7 @@
 /**
  * dld-concepts.js
  * Educational explanation data for each DLD module in the LogiCraft portal.
- * Sourced from TAU DLD Spring 2025 summarizing documents (Weeks 1–12).
+ * Sourced from Digital Logic Design course summaries (Weeks 1–12).
  *
  * Structure per entry:
  *   title    — display name
@@ -74,7 +74,7 @@ const DLD_CONCEPTS = {
   flashcards: {
     title: "Smart Revision Flashcards",
     toolLabel: "How to use this tool",
-    what: `The flashcard deck contains <strong>72 cards</strong> covering all 12 weeks of the TAU DLD Spring 2025 course — from binary arithmetic and gates to FSMs, memory systems, and Intel 8086 CPU architecture. Each card has a concept on the front and a precise, exam-relevant definition on the back.`,
+    what: `The flashcard deck contains <strong>72 cards</strong> covering all 12 weeks of the Digital Logic Design course — from binary arithmetic and gates to FSMs, memory systems, and Intel 8086 CPU architecture. Each card has a concept on the front and a precise, exam-relevant definition on the back.`,
     why: `<strong>Active recall</strong> — forcing yourself to retrieve an answer before seeing it — is the most effective memorization technique, proven to outperform re-reading and highlighting by a large margin. Even getting a card wrong is valuable: errors trigger the brain's error-correction mechanism, making that concept stick more firmly than ones you got right.`,
     howto: [
       `<strong>Filter by week</strong> before each lecture or recitation to focus only on the relevant material. "All Weeks" mode is best for full exam preparation.`,
@@ -88,7 +88,7 @@ const DLD_CONCEPTS = {
   quiz: {
     title: "Recitation Quiz Arena",
     toolLabel: "How to use this tool",
-    what: `The Quiz Arena contains multiple-choice questions drawn from <strong>TAU DLD Spring 2025 recitation sessions</strong>, covering all 12 course weeks. Questions test conceptual understanding, circuit analysis, and the kind of multi-step reasoning that appears in actual exams.`,
+    what: `The Quiz Arena contains multiple-choice questions drawn from <strong>Digital Logic Design recitation sessions</strong>, covering all 12 course weeks. Questions test conceptual understanding, circuit analysis, and the kind of multi-step reasoning that appears in actual exams.`,
     why: `<strong>Testing yourself</strong> (not reading) is the highest-value study activity. Wrong answers with explanations are especially powerful: the explanation you read right after a mistake is the one you'll remember longest. Spaced practice — a little each week rather than cramming — builds durable long-term knowledge.`,
     howto: [
       `<strong>Filter by week</strong> to match your current recitation topic. "All Weeks" shuffles everything for full exam simulation.`,
@@ -103,7 +103,7 @@ const DLD_CONCEPTS = {
     title: "AI Tutor & Lab Copilot",
     toolLabel: "How to use this tool",
     what: `The AI Tutor uses <strong>Chrome Built-in AI (Gemini Nano)</strong> when available in your browser, or a smart keyword-search engine over all 72 flashcards and quiz explanations built into this page — with no API key required. You can ask anything from concept definitions to step-by-step circuit derivations.`,
-    why: `It gives instant, course-grounded answers at any time of day. Instead of general web searches, responses are anchored to the same definitions, terminology, and examples used in the TAU course. The AI can walk through overflow detection, K-map minimization, FSM design, flip-flop analysis, and more in real time.`,
+    why: `It gives instant, course-grounded answers at any time of day. Instead of general web searches, responses are anchored to the same definitions, terminology, and examples used in the course. The AI can walk through overflow detection, K-map minimization, FSM design, flip-flop analysis, and more in real time.`,
     howto: [
       `Type any question in natural language: <em>"Why does carry-in ≠ carry-out mean overflow?"</em>, <em>"Explain the D flip-flop characteristic table"</em>, or <em>"Walk me through K-map minimization for F = Σm(1,3,5,7)"</em>.`,
       `Use the <strong>Preset Prompts</strong> on the right panel to instantly trigger explanations of the most exam-relevant topics — one click sends a structured question.`,

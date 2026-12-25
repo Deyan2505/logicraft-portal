@@ -2410,6 +2410,7 @@
 <p><strong>Try a different setting.</strong> Two independent fair dice are rolled. Which is more likely, a sum of 7 or a sum of 12? Explain why using the number of ordered pairs.</p>
 <details><summary>Compare your argument</summary>For each first die there is one way to complete 7. That gives six pairs out of 36. Only (6,6) makes 12. As in the donation problem, different totals can combine different numbers of equally likely outcomes.</details>
 <p>Before moving on, explain when counting outcomes works, why overlap is subtracted once and when counting the opposite event is easier.</p>
+<div class="deepLab" id="deep2"></div>
 <button class="action" onclick="switchProbTab('prob-quiz');startProbQuiz(2)">Take the Week 2 quiz →</button>
 <button class="action" onclick="switchProbTab('conditional')">Continue to Week 3 →</button>
 </article>
@@ -2544,6 +2545,7 @@
 <p>An urn contains one ball, equally likely to be white or black. Add one white ball. Draw uniformly and see white. What is the chance the remaining ball is white?</p>
 <details><summary>Reveal the two paths</summary>If the original was white, drawing white is certain. This path weighs 1/2 × 1. If it was black, the path weighs 1/2 × 1/2. Only the first path leaves a white ball. Its share of both white-draw paths is (1/2)/(1/2 + 1/4) = 2/3.</details></details>
 <p>Before the quiz, say which event fixes the denominator, why the branches of a fork sum to one and why equal marginal probabilities need not imply independence.</p>
+<div class="deepLab" id="deep3"></div>
 <button class="action" onclick="switchProbTab('prob-quiz');startProbQuiz(3)">Take the Week 3 quiz →</button>
 <button class="action" onclick="switchProbTab('independence')">Continue to Week 4 →</button>
 </article>
@@ -2617,6 +2619,7 @@ group('parts3','partsout3',['4% is the rate of defects given A. What do you know
 <div class="buttons" id="lawn4"><button>7/10</button><button>1/3</button><button>7/19</button></div><output id="lawnout4" aria-live="polite"></output>
 <details><summary>Compare your reasoning</summary>Expect 9 + 7 + 3 = 19 successes. Seven come from the lawn. Bayes’ rule gives (0.7/3) ÷ ((0.9 + 0.7 + 0.3)/3) = 7/19. This differs from 1/3, so solving and choosing the lawn are dependent.</details>
 <p>Before the quiz, explain why a backup can be useless even when each component works 90% of the time.</p>
+<div class="deepLab" id="deep4"></div>
 <button class="action" onclick="switchProbTab('prob-quiz');startProbQuiz(4)">Take the Week 4 quiz →</button>
 <button class="action" onclick="switchProbTab('discrete')">Continue to Week 5 →</button>
 </article>
@@ -2706,6 +2709,7 @@ group('parts3','partsout3',['4% is the rate of defects given A. What do you know
 <p>The numerators add to 56. The expected number of draws is (35 + 30 + 15 + 4)/56 = 1.5.</p></details>
 <p>Before the quiz, explain why P(T = 1.5) is zero even though 1.5 is the mean, and find P(T ≤ 2).</p>
 <details><summary>Check your explanation</summary>Each run takes a whole number of draws. The mean averages many runs. The first two paths give P(T ≤ 2) = 50/56 = 25/28.</details>
+<div class="deepLab" id="deep5"></div>
 <button class="action" onclick="switchProbTab('prob-quiz');startProbQuiz(5)">Take the Week 5 quiz →</button>
 <button class="action" onclick="switchProbTab('distributions')">Continue to Week 6 →</button>
 </article>
@@ -2827,6 +2831,7 @@ group('parts3','partsout3',['4% is the rate of defects given A. What do you know
 <details><summary>Connect the two models</summary>For X wins and first win time T, P(X ≥ 1) = P(T ≤ 1460) = 1 − 0.9995¹⁴⁶⁰ ≈ 0.51818. The expected count 1460 × 0.0005 = 0.73 includes repeated wins.</details>
 <details><summary>When should I choose a different model?</summary>A fair die has a discrete uniform distribution because each face has probability 1/6. For a fixed number of draws without replacement from a finite urn, count blue balls with the hypergeometric distribution. The changing fraction of blue balls breaks the independent fixed-p assumption.</details>
 <p>Before the quiz, explain what is fixed in each experiment. Is it the number of trials, the first success you are waiting for, or the time window?</p>
+<div class="deepLab" id="deep6"></div>
 <button class="action" onclick="switchProbTab('prob-quiz');startProbQuiz(6)">Take the Week 6 quiz →</button>
 <button class="action" onclick="switchProbTab('sampling')">Continue to Week 7 →</button>
 </article></div>
@@ -3030,6 +3035,7 @@ group('daily',['That is the expected number of wins. Consider the chance of zero
 <details><summary>Why does the curve stay the same after three minutes?</summary>Divide the chance of waiting beyond 3 + t by the chance of getting past 3. The common factor exp(−3λ) cancels, leaving exp(−λt). This memoryless property contrasts with the fixed upper limit of the TV break.</details>
 <p>Which measurement on the 2D survival curve gives the chance of no calls over the next two minutes?</p>
 <div class="buttons" id="check7"><button>Area under this curve</button><button>Height at 2</button></div><output aria-live="polite"></output>
+<div class="deepLab" id="deep7"></div>
 <button class="action" onclick="switchProbTab('prob-quiz');startProbQuiz(7)">Take the Week 7 quiz →</button>
 <button class="action" onclick="switchProbTab('normal')">Continue to Week 8 →</button>
 </article></div>
@@ -3435,6 +3441,7 @@ group('check',['Area applies to a density. This curve already gives the probabil
 <details><summary>Where does the heaviest 10% begin?</summary>
 <p>The upper tenth starts at the 90th percentile. Find z with Φ(z) = 0.90, giving z ≈ 1.282. Convert back to kilograms with x = μ + σz. The cutoff is 50 + √3 × 1.282 ≈ 52.22 kg.</p></details>
 <p>Before the quiz, explain why a single point has zero probability and why half the observations fall below μ.</p>
+<div class="deepLab" id="deep8"></div>
 <button class="action" onclick="switchProbTab('prob-quiz');startProbQuiz(8)">Take the Week 8 quiz →</button>
 <button class="action" onclick="switchProbTab('joint')">Continue to Week 9 →</button>
 </article></div>
@@ -3594,6 +3601,7 @@ group('check',['Area applies to a density. This curve already gives the probabil
 <div class="buttons" id="snack9"><button>0.6</button><button>1.6</button><button>2.6</button></div><output aria-live="polite"></output>
 <details><summary>What if each black car earns four chips and each red car earns two crackers?</summary>Var(X) = 2×0.3×0.7 = 0.42 and Var(Y) = 2×0.2×0.8 = 0.32. Thus Var(4X) = 16×0.42 = 6.72 and Var(2Y) = 4×0.32 = 1.28.</details>
 <p>Before the quiz, explain the difference between a cell, a total and a conditional probability using the same pair of outcomes.</p>
+<div class="deepLab" id="deep9"></div>
 <button class="action" onclick="switchProbTab('prob-quiz');startProbQuiz(9)">Take the Week 9 quiz →</button>
 </article></div>
 <script>
@@ -6940,5 +6948,99 @@ const watch=new IntersectionObserver(entries=>{
 roots.forEach(r=>watch.observe(r));watch.observe(id('normal8'));watch.observe(id('joint9'));
 })();
 </script>
+<style>
+.deepLab{background:#091627;border:1px solid #324868;border-radius:20px;padding:clamp(14px,3vw,28px);margin:24px auto;max-width:880px;color:#e0ebfa;line-height:1.65}
+.deepLab h3{font-size:1.3rem;color:white;margin:5px 0 12px}
+.deepLab small{color:#ffcc77;font-weight:bold;letter-spacing:.1em}
+.deepLab svg{display:block;width:100%;max-width:520px;margin:14px auto;background:#101f36;border-radius:12px}
+.deepLab label{display:block;margin:12px 0;color:#85e9dd}
+.deepLab input[type=range]{display:block;width:100%;accent-color:#63e6ce;cursor:pointer}
+.deepLab .result{border-left:3px solid #64e4ce;padding:10px 14px;background:#112a38;color:#a5fff1;margin:16px 0}
+.deepLab button{background:#203655;color:white;border:1px solid #527195;padding:9px 16px;margin:5px;border-radius:10px}
+.deepLab button:hover,.deepLab button[aria-pressed=true]{background:#79ecda;color:#071427}
+.deepLab p{margin:12px 0}
+.deepLab .reply{color:#ffdc98;display:block}
+</style>
+<script>
+(()=>{
+const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)), mint='#66e3cf', gold='#ffc262'
+const line=(points,c=mint)=>'<polyline fill="none" stroke="'+c+'" stroke-width="2.5" points="'+points.join(' ')+'"/>'
+const txt=(x,y,s)=>'<text x="'+x+'" y="'+y+'" fill="#eaf3ff" stroke="#101f36" stroke-width="3" paint-order="stroke" font-size="16" text-anchor="middle">'+s+'</text>'
+const rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="2"/>'
+const choose=(n,k)=>seq(k,i=>(n-i)/(i+1)).reduce((a,b)=>a*b,1)
+const bin=(n,k,p)=>choose(n,k)*p**k*(1-p)**(n-k)
+function lab(w,title,intro,controls,render,proof,q,answers){
+ const box=document.getElementById('deep'+w)
+ box.innerHTML='<small>EXPLORE · WEEK 0'+w+'</small><h3>'+title+'</h3><p>'+intro+'</p>'+controls.map(([name,min,max,value,step=1])=>'<label>'+name+' · <b></b><input type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'"></label>').join('')+'<svg aria-hidden="true" viewBox="0 0 400 200"></svg><div class="result" aria-live="polite"></div><p>'+proof+'</p><strong>'+q+'</strong><div class="choices"></div><span class="reply" role="status"></span>'
+ const inputs=[...box.querySelectorAll('input')]
+ function draw(){
+  const [svg,answer]=render(...inputs.map(el=>{el.previousElementSibling.textContent=el.value;return +el.value}))
+  box.querySelector('svg').innerHTML=svg
+  box.querySelector('.result').innerHTML=answer
+ }
+ inputs.forEach(el=>el.oninput=draw);draw()
+ answers.forEach(([name,msg])=>{
+  const b=document.createElement('button');b.type='button';b.textContent=name
+  b.onclick=()=>{for(const a of b.parentNode.children)a.setAttribute('aria-pressed',a===b);box.querySelector('.reply').textContent=msg}
+  box.querySelector('.choices').append(b)
+ })
+}
+lab(2,'Can two rules select the same region?','A is the top circle. B and C are the lower circles. Slide from the union to the two separate intersections. Watch the center where all three overlap.',[['Step',1,3,1]],s=>{
+ const circles=[[200,74],[150,124],[250,124]]
+ const ring=(i,c)=>'<circle cx="'+circles[i][0]+'" cy="'+circles[i][1]+'" r="66" fill="'+c+'" stroke="#a7c3e7"/>'
+ const clip=(i,v)=>'<g clip-path="url(#dist'+i+')">'+v+'</g>'
+ return ['<defs>'+circles.map((_,i)=>'<clipPath id="dist'+i+'">'+ring(i,'white')+'</clipPath>').join('')+'</defs>'+(s===1?ring(1,mint)+ring(2,mint):s===2?clip(0,ring(1,mint)+ring(2,mint)):clip(1,ring(0,mint))+clip(2,ring(0,gold)))+circles.map((_,i)=>ring(i,'none')).join('')+txt(200,41,'A')+txt(120,151,'B')+txt(280,151,'C'),['B ∪ C includes everything in either lower circle.','A ∩ (B ∪ C) keeps only the part inside A.','(A ∩ B) ∪ (A ∩ C) covers exactly the same area as step 2. Gold includes the shared center once.'][s-1]]
+},'This is distributivity. Every selected point belongs to A and to at least one lower circle. Now call the selected region D. Since D ⊆ A, P(A) = P(D) + P(A ∖ D) ≥ P(D). The extra part cannot have negative probability.','If P(A) = 0.4, could P(D) be 0.5?',[['Yes','D fits inside A. That would give the rest of A a probability of −0.1.'],['No','Correct. P(D) can reach 0.4 only if the extra part has probability zero.']])
+lab(3,'Where does the missing probability go?','Roll a fair die. You learn that the result is at most m. Call this clue F. Move m and count the remaining even faces in teal and odd faces in gold.',[['Largest possible face m',1,6,4]],m=>{
+ const k=Math.floor(m/2)
+ return [seq(6,i=>rect(22+i*60,148-(i<m?112/m:0),52,i<m?112/m:0,i%2?mint:gold)+txt(48+i*60,173,i+1)+(i<m?txt(48+i*60,137-112/m,'1/'+m):'')).join(''),'Each surviving face gets (1/6) ÷ ('+m+'/6) = 1/'+m+'. Even and odd split the new total into '+k+'/'+m+' + '+(m-k)+'/'+m+' = 1.']
+},'For P(F) > 0, divide each surviving mass by P(F). The total becomes P(F)/P(F) = 1. Disjoint events still add because dividing their sum by the same number gives the sum of their shares.','With m = 3, what is the chance of an even face?',[['1/6','Only 2 qualifies, but the clue leaves three faces.'],['1/3','Correct. Only 2 survives among 1, 2 and 3.']])
+lab(4,'How many backups are enough?','Each independent component fails with probability 0.1. The system works if any component works. Bars show the probability of each possible number of failures. Gold marks a shutdown.',[['Components n',2,8,2]],n=>{
+ const d=360/(n+1)
+ return [seq(n+1,k=>{const h=145*bin(n,k,.1);return rect(20+d*k,160-h,d-5,h,k===n?gold:mint)+txt(18+d*(k+.5),182,k)}).join(''),'All fail with probability 0.1<sup>'+n+'</sup> = '+(.1**n).toFixed(n)+'. Reliability = '+(1-.1**n).toFixed(n)+'.']
+},'For exactly k failures, pick their positions in C(n,k) ways. Independence gives each pattern probability 0.1ᵏ × 0.9ⁿ⁻ᵏ. This is the binomial model in Week 6. A shared outage can break the multiplication step.','If one shared outage disables every component with chance 10% and nothing else fails, what is reliability?',[['90%','Correct. Adding backups cannot remove this common cause.'],['99%','That assumes two independent failures. Here both stop together.']])
+lab(5,'Does the boundary count?','X is the sum of two independent fair dice. Teal bars count sums below the cutoff. Gold marks the entire jump added by including the cutoff.',[['Cutoff k',2,12,7]],k=>{
+ const a=seq(11,i=>6-Math.abs(5-i)),b=a.slice(0,k-2).reduce((s,x)=>s+x,0)
+ return [a.map((v,i)=>rect(14+34*i,160-22*v,29,22*v,i+2===k?gold:i+2<k?mint:'#526684')+txt(28+34*i,183,i+2)+txt(28+34*i,153-22*v,v)).join(''),'P(X &lt; '+k+') = '+b+'/36. P(X ≤ '+k+') = '+(b+a[k-2])+'/36. The jump is '+a[k-2]+'/36.']
+},'For integer X, subtract F(k−1) from F(k) to isolate the mass at k. Compare a discrete uniform variable on integers m through n. Each of the n−m+1 values adds the same step, 1/(n−m+1). A fair die climbs by 1/6 each time.','For uniform integers 3 through 7, how large is each jump?',[['1/4','7 − 3 counts gaps. Include both endpoints.'],['1/5','Correct. The five values are 3, 4, 5, 6 and 7.']])
+lab(6,'When do rare events look Poisson?','Keep the expected count at 2. Increase the number of independent trials n so each success becomes rarer. Compare binomial bars in teal with Poisson bars in gold. A bar reaching the top of the staircase scale represents mass ⅓. The white staircase accumulates the teal masses on a scale from 0 to 1.',[['Trials n',8,200,8],['Count k',0,8,2]],(n,k)=>{
+ let total=0,pois=Math.exp(-2),steps=['20,166'],answer
+ const bars=seq(9,i=>{
+  if(i)pois*=2/i
+  const p=bin(n,i,2/n),x=20+40*i
+  total+=p;steps.push(x+','+(166-148*total),(x+40)+','+(166-148*total))
+  if(i===k)answer='At '+i+' successes, binomial mass = '+p.toFixed(5)+', Poisson mass = '+pois.toFixed(5)+'. Binomial P(X ≤ '+i+') = '+total.toFixed(5)+'.'
+  return rect(x+2,166-444*p,15,440*p,mint)+rect(x+18,166-444*pois,15,440*pois,gold)+txt(x+17,187,i)
+ }).join('')
+ return [bars+line(steps,'white'),answer]
+},'With p = λ/n, P(0) = (1−λ/n)ⁿ approaches e⁻λ. Dividing successive binomial masses gives P(k)/P(k−1) = [(n−k+1)/k] × λ/(n−λ), approaching λ/k for fixed k ≥ 1. Multiplying these ratios yields e⁻λ λᵏ/k!. Only counts 0 through 8 are shown. Equal masses would make a uniform staircase with equal jumps.<br><br><b>Split an hour.</b> In a constant-rate Poisson process, disjoint half-hour counts are independent. Given three arrivals in the hour, each arrival is equally likely to fall in either half. Exactly two in the first half has probability C(3,2)/2³ = 3/8. Once the total is fixed, the two counts must add to three.','Given three arrivals, if the first half has one, how many are in the second?',[['2','Correct. The fixed total leaves exactly two.'],['Unknown','The total is known. Subtract the first count.']])
+lab(7,'How much area is still ahead?','A triangular density rises from zero at 1 to its peak at 3, then falls to zero at 5. Its base is 4, so ½ × 4 × height = 1 forces a peak of ½. Move the cutoff. Teal accumulates to the left. Gold is the remaining tail.',[['Cutoff t',1,5,4,.05]],t=>{
+ const x=80*t-40,h=Math.min(t-1,5-t)/4,F=t<=3?(t-1)**2/8:1-(5-t)**2/8
+ return ['<polygon points="40,160 200,30 360,160" fill="'+gold+'"/><polygon fill="'+mint+'" points="40,160 '+(t>3?'200,30 ':'')+x+','+(160-260*h)+' '+x+',160"/>'+line([[x,160],[x,19]],'white')+txt(40,182,1)+txt(200,182,3)+txt(360,182,5)+txt(200,22,'½'),'Density = '+h.toFixed(3)+'. F(t) = '+F.toFixed(4)+'. P(X > t) = '+(1-F).toFixed(4)+'.']
+},'At 4 the remaining triangle has width 1 and height ¼. Its area is ½ × 1 × ¼ = ⅛. In general F(t) = ∫ from −∞ to t of f(x) dx. A tiny move Δt adds approximately f(t)Δt, so F′(t) = f(t) wherever f is continuous. For counts in two time intervals, revisit the split hour in Week 6.','At the peak, how much probability sits exactly at 3?',[['½','That is the density. A single point has zero width.'],['0','Correct. The area of a point is zero even at the peak.']])
+let walks=[]
+function sample(){
+ walks=seq(12,()=>{let y=0;return [0,...seq(100,()=>y+=Math.random()<.5?-1:1)]})
+}
+sample()
+lab(8,'Why do paths spread around zero?','Each step independently moves +1 or −1 with equal chances. Reveal twelve walks a step at a time. Gold guides mark one theoretical standard deviation above and below zero. Paths may cross them.',[['Steps n',1,100,36]],n=>{
+ const scale=80/Math.max(12,...walks.map(a=>Math.max(...a.slice(0,n+1).map(Math.abs))))
+ const path=(f,c)=>line(seq(n+1,i=>[20+3.6*i,98-scale*f(i)]),c)
+ return [line([[20,98],[380,98]],'#8795ae')+'<g opacity=".55">'+walks.map((a,j)=>path(i=>a[i],j%2?mint:'#a399ff')).join('')+'</g>'+path(Math.sqrt,gold)+path(i=>-Math.sqrt(i),gold)+txt(200,194,'Step '+n),'Mean position = 0. Variance = '+n+'. Standard deviation = √'+n+' ≈ '+Math.sqrt(n).toFixed(2)+'. Sample mean = '+(walks.reduce((s,a)=>s+a[n],0)/12).toFixed(2)+'.']
+},'Each step has mean 0 and squared value 1. Independent variances add, so spread grows like √n. The simulated average fluctuates around the theoretical mean.<br><br><b>Read a normal table.</b> For a left-tail table, row 1.3 and column 0.03 give Φ(1.33) ≈ 0.9082. Reflection gives Φ(−1.33) ≈ 0.0918. If X is normal, aX+b has mean aμ+b and variance a²σ² and is normal for a ≠ 0.<br><br><b>From sums to areas.</b> For a density, E[X] = ∫ x f(x) dx over its support when the mean exists. Uniform on [a,b] gives (b²−a²)/(2(b−a)) = (a+b)/2. For an exponential rate λ > 0, integrate xλ exp(−λx) from 0 to ∞. Integration by parts gives [−x exp(−λx)] from 0 to ∞ plus ∫ exp(−λx) dx over the same range, giving 0 + 1/λ.','If the number of steps quadruples, what happens to standard deviation?',[['Doubles','Correct. √(4n) = 2√n.'],['Quadruples','Variance quadruples. Standard deviation takes the square root.']])
+const again=document.createElement('button')
+again.textContent='Draw 12 new paths'
+again.onclick=()=>{sample();document.querySelector('#deep8 input').oninput()}
+document.querySelector('#deep8 svg').after(again)
+lab(9,'Same mean, different spread','Draw four times from N objects, half marked. Teal replaces each object. Gold keeps it out. Shrink the population to see how removing one marked object makes another marked draw less likely.',[['Population N',4,100,100,2]],N=>{
+ const bars=seq(5,k=>{
+ const a=bin(4,k,.5),b=choose(N/2,k)*choose(N/2,4-k)/choose(N,4)
+ return rect(30+72*k,164-148*a,25,148*a,mint)+rect(57+72*k,164-148*b,25,148*b,gold)+txt(56+72*k,187,k)
+ }).join('')
+ return [bars,'Both means = 4 × ½ = 2. Variance with replacement = 1. Without replacement = 1 × '+(N-4)+'/'+(N-1)+' ≈ '+((N-4)/(N-1)).toFixed(4)+'.']
+},'For a 0–1 indicator I, I² = I. Its variance is p−p² = p(1−p). Add four independent indicators to get 4p(1−p). Without replacement, negative dependence reduces the variance by the factor (N−4)/(N−1). At N = 4 you always get both marked objects.<br><br><b>Recover a marginal.</b> In the football table above, choose At most. Move the right edge to the largest Y. Every Y now qualifies, so F(x, max Y) = P(X ≤ x). Include every X instead to recover P(Y ≤ y).<br><br><b>Return the hats.</b> Shuffle n hats uniformly among their owners. Give each owner a 1 for a match and 0 otherwise. Each indicator has mean 1/n. The expected number of matches is n × 1/n = 1. Linearity works even when matches depend on one another.','With two hats, must exactly one owner get the right hat?',[['Yes','If one is correct, the other must be correct too.'],['No','Correct. Zero and two matches are equally likely. Their average is one.']])
+})()
+</script>
+
 </body>
 </html>

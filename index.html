@@ -1841,6 +1841,7 @@
 <button onclick="switchProbTab('events')" id="prob-tab-btn-events" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 2 · Events &amp; Probability</button>
 <button onclick="switchProbTab('conditional')" id="prob-tab-btn-conditional" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 3 · Conditional Probability</button>
 <button onclick="switchProbTab('independence')" id="prob-tab-btn-independence" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 4 · Independence</button>
+<button onclick="switchProbTab('discrete')" id="prob-tab-btn-discrete" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 5 · Discrete Random Variables</button>
                         <div class="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-3 mt-6 mb-2">📅 Course Content</div>
                         <button onclick="switchProbTab('prob-weekly')" id="prob-tab-btn-prob-weekly" class="prob-tab-btn flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
@@ -2267,28 +2268,28 @@
                         <!-- MODULE: WEEKLY HUB -->
 <section id="prob-tab-content-events" class="prob-tab-content hidden">
 <style>
-:is(#eventlesson,#bayeslesson,#indlesson){max-width:930px;margin:auto;color:#d7e4f6;font:15px/1.68 system-ui;overflow-wrap:anywhere}
-:is(#eventlesson,#bayeslesson,#indlesson) article{padding:clamp(14px,3vw,28px);background:#101c30;border:1px solid #293d57;border-radius:18px;margin-bottom:18px}
-:is(#eventlesson,#bayeslesson,#indlesson) h2,:is(#eventlesson,#bayeslesson,#indlesson) h3{font-weight:750;line-height:1.2;color:white;margin:8px 0 16px;font-size:22px}
-:is(#eventlesson,#bayeslesson,#indlesson) h2{font-size:clamp(24px,4vw,36px)}
-:is(#eventlesson,#bayeslesson,#indlesson) p{max-width:74ch;margin:12px 0}
-:is(#eventlesson,#bayeslesson,#indlesson) small{letter-spacing:.09em;color:#ffcb77;font-weight:700}
-:is(#eventlesson,#bayeslesson,#indlesson) strong,:is(#eventlesson,#bayeslesson,#indlesson) summary{color:#74e6d5;font-weight:650}
-:is(#eventlesson,#bayeslesson,#indlesson) summary{cursor:pointer;padding:9px 0}
-:is(#eventlesson,#bayeslesson,#indlesson) .buttons{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
-:is(#eventlesson,#bayeslesson,#indlesson) button{font-weight:600;color:white;border:1px solid #49617c;border-radius:10px;padding:9px 12px;background:#1b2c44}
-:is(#eventlesson,#bayeslesson,#indlesson) button:hover,:is(#eventlesson,#bayeslesson,#indlesson) button:focus-visible{outline:2px solid #ffc369}
-:is(#eventlesson,#bayeslesson,#indlesson) button[aria-pressed=true],:is(#eventlesson,#bayeslesson,#indlesson) .action{background:#7de7d5;color:#08212b}
-:is(#eventlesson,#bayeslesson,#indlesson) table{width:100%;max-width:460px;text-align:center;margin:15px 0;font-variant-numeric:tabular-nums}
-:is(#eventlesson,#bayeslesson,#indlesson) td,:is(#eventlesson,#bayeslesson,#indlesson) th{padding:7px;border:1px solid #3c516a}
-:is(#eventlesson,#bayeslesson,#indlesson) th{background:#1a3148}:is(#eventlesson,#bayeslesson,#indlesson) td.same{background:#f7c56d;color:#142033;font-weight:bold}
-:is(#eventlesson,#bayeslesson,#indlesson) output,:is(#eventlesson,#bayeslesson,#indlesson) .note{display:block;background:#081426;border-radius:12px;padding:14px;margin:10px 0;color:#c6f8ef}
-:is(#eventlesson,#bayeslesson,#indlesson) output:empty{display:none}
-:is(#eventlesson,#bayeslesson,#indlesson) .diagram{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:center}
-:is(#eventlesson,#bayeslesson,#indlesson) svg{width:100%;max-width:470px}
-:is(#eventlesson,#bayeslesson,#indlesson) .track{background:#33435a;border-radius:5px;height:10px;overflow:hidden;margin:6px 0 14px}
-:is(#eventlesson,#bayeslesson,#indlesson) .track i{display:block;height:100%;background:#74e6d5}
-@media(max-width:760px){:is(#eventlesson,#bayeslesson,#indlesson) .diagram{grid-template-columns:1fr}}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5){max-width:930px;margin:auto;color:#d7e4f6;font:15px/1.68 system-ui;overflow-wrap:anywhere}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5) article{padding:clamp(14px,3vw,28px);background:#101c30;border:1px solid #293d57;border-radius:18px;margin-bottom:18px}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5) h2,:is(#eventlesson,#bayeslesson,#indlesson,#rv5) h3{font-weight:750;line-height:1.2;color:white;margin:8px 0 16px;font-size:22px}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5) h2{font-size:clamp(24px,4vw,36px)}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5) p{max-width:74ch;margin:12px 0}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5) small{letter-spacing:.09em;color:#ffcb77;font-weight:700}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5) strong,:is(#eventlesson,#bayeslesson,#indlesson,#rv5) summary{color:#74e6d5;font-weight:650}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5) summary{cursor:pointer;padding:9px 0}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5) .buttons{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5) button{font-weight:600;color:white;border:1px solid #49617c;border-radius:10px;padding:9px 12px;background:#1b2c44}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5) button:hover,:is(#eventlesson,#bayeslesson,#indlesson,#rv5) button:focus-visible{outline:2px solid #ffc369}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5) button[aria-pressed=true],:is(#eventlesson,#bayeslesson,#indlesson,#rv5) .action{background:#7de7d5;color:#08212b}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5) table{width:100%;max-width:460px;text-align:center;margin:15px 0;font-variant-numeric:tabular-nums}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5) td,:is(#eventlesson,#bayeslesson,#indlesson,#rv5) th{padding:7px;border:1px solid #3c516a}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5) th{background:#1a3148}:is(#eventlesson,#bayeslesson,#indlesson,#rv5) td.same{background:#f7c56d;color:#142033;font-weight:bold}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5) output,:is(#eventlesson,#bayeslesson,#indlesson,#rv5) .note{display:block;background:#081426;border-radius:12px;padding:14px;margin:10px 0;color:#c6f8ef}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5) output:empty{display:none}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5) .diagram{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:center}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5) svg{width:100%;max-width:470px}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5) .track{background:#33435a;border-radius:5px;height:10px;overflow:hidden;margin:6px 0 14px}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5) .track i{display:block;height:100%;background:#74e6d5}
+@media(max-width:760px){:is(#eventlesson,#bayeslesson,#indlesson,#rv5) .diagram{grid-template-columns:1fr}}
 </style>
 <div id="eventlesson">
 <article>
@@ -2570,6 +2571,7 @@ group('parts3','partsout3',['4% is the rate of defects given A. What do you know
 <details><summary>Compare your reasoning</summary>Expect 9 + 7 + 3 = 19 successes. Seven come from the lawn. Bayes’ rule gives (0.7/3) ÷ ((0.9 + 0.7 + 0.3)/3) = 7/19. This differs from 1/3, so solving and choosing the lawn are dependent.</details>
 <p>Before the quiz, explain why a backup can be useless even when each component works 90% of the time.</p>
 <button class="action" onclick="switchProbTab('prob-quiz');startProbQuiz(4)">Take the Week 4 quiz →</button>
+<button class="action" onclick="switchProbTab('discrete')">Continue to Week 5 →</button>
 </article>
 </div>
 <script>
@@ -2592,6 +2594,103 @@ group('parts3','partsout3',['4% is the rate of defects given A. What do you know
  bind('triple4',['Correct. Odd plus odd is even. No cell satisfies all three clues.','That product would require mutual independence. Try adding two odd numbers.','This counts two odd dice. Can their sum also be odd?'],'tripleout4');
  bind('backup4',['That counts both working. One working component is enough.','That is the reliability of one component. The backup can still rescue a failure.','Correct. Both fail with probability 0.1 × 0.1 = 0.01, so the system works with probability 0.99.'],'backupout4');
  bind('lawn4',['That is the chance of success given the lawn. Reverse the condition.','That is the chance before learning the result. Compare the three success rates.','Correct. The lawn accounts for 7 of 19 expected successes.'],'lawnout4');
+})();
+</script>
+</section>
+<section id="prob-tab-content-discrete" class="prob-tab-content hidden">
+<style>
+#rv5 .bars5{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;margin:18px 0}
+#rv5 .bars5 div{display:flex;flex-direction:column;justify-content:end;text-align:center;font-size:13px;color:#dbeafe}
+#rv5 .bars5 i{background:#596c91;border-radius:4px 4px 0 0;margin:4px 0}
+#rv5 .bars5 .on5 i{background:#61e4cb}
+#rv5 .bars5 .on5{font-weight:bold;color:#61e4cb}
+#rv5 input{width:100%;accent-color:#61e4cb}
+</style>
+<div id="rv5" class="space-y-5">
+<article>
+<small>WEEK 05 · DISCRETE RANDOM VARIABLES</small>
+<h2>Why is a sum of 7 more likely than 12?</h2>
+<p>Roll a fair die twice independently. The ordered outcomes (1, 6) and (6, 1) are different, but both give the same sum. A <strong>random variable</strong> assigns a number to each outcome. Here X adds the two rolls.</p>
+<p>X is discrete because its possible values form a finite or countably infinite set. Here there are 36 equally likely outcomes and only 11 possible sums. Count how many outcomes give each sum before assigning probabilities.</p>
+</article>
+<article>
+<small>01 · RECITATION 5, QUESTION 1</small>
+<h3>Exactly or at most?</h3>
+<p>The probability mass function (PMF) gives p(x) = P(X = x). The cumulative distribution function (CDF) adds all masses up to and including x, so F(x) = P(X ≤ x).</p>
+<p>Each bar counts ordered outcomes for one sum. The selected bars contribute to the answer. Switch modes at 7, then move the slider to 7.5.</p>
+<div class="buttons" id="mode5"><button>Exactly · PMF</button><button>At most · CDF</button></div>
+<div class="bars5" id="bars5" aria-label="Outcome counts above each sum"></div>
+<label for="cut5">Threshold x = <strong id="num5">7</strong></label>
+<input id="cut5" type="range" min="1" max="13" step="0.5" value="7">
+<output id="sum5" aria-live="polite"></output>
+<p>At 7, six pairs run from (1, 6) to (6, 1). Only (6, 6) gives 12. All masses are nonnegative and sum to 36/36 = 1 because each pair belongs to exactly one bar.</p>
+<details><summary>Why does the CDF have steps?</summary>
+<p>F(7) = 21/36. It stays there until 8 because no sum lies strictly between 7 and 8. The CDF is right-continuous and never decreases. Below 2 it is zero and from 12 onward it is one.</p>
+<p>F(7−) means the probability strictly below 7, here 15/36. The jump F(7) − F(7−) = 6/36 recovers the mass at 7. More generally, P(a &lt; X ≤ b) = F(b) − F(a).</p></details>
+<p>How likely is 6 &lt; X ≤ 8?</p>
+<div class="buttons" id="interval5"><button>5/36</button><button>11/36</button><button>16/36</button></div><output aria-live="polite"></output>
+</article>
+<article>
+<small>02 · MEAN AND VARIANCE</small>
+<h3>Where is the center? How far do values spread?</h3>
+<p>The mean μ = E[X] = Σ x p(x) is the long-run average over independent repetitions. Each die averages (1 + 2 + 3 + 4 + 5 + 6)/6 = 3.5. Adding the two means gives 7. A single die can never show its own mean.</p>
+<p>Variance averages squared distances from the mean. Squaring keeps opposite deviations from cancelling. Thus <strong>Var(X) = E[(X − μ)²] ≥ 0</strong>.</p>
+<details><summary>Work out the variance from the bars</summary>
+<p>On either side of 7, distances 1 through 5 occur 5, 4, 3, 2 and 1 times respectively. The center contributes zero. Both sides together give 2 × (5×1² + 4×2² + 3×3² + 2×4² + 1×5²)/36 = 35/6.</p>
+<p>For any function g with a finite expectation, use E[g(X)] = Σ g(x)p(x) (LOTUS). Squaring each sum before weighting gives E[X²] = 329/6. Expanding the squared distance gives the shortcut Var(X) = E[X²] − (E[X])² = 329/6 − 49 = 35/6.</p></details>
+<p>Turn the sum into a game score Y. Predict which scoring rule changes the spread, then compare.</p>
+<div class="buttons" id="score5"><button>X</button><button>X + 4</button><button>2X + 4</button></div><output aria-live="polite"></output>
+<p>For Y = aX + b, the mean becomes aμ + b. Subtract it from Y and the shift cancels, leaving a(X − μ). Squaring gives Var(Y) = a² Var(X).</p>
+</article>
+<article>
+<small>03 · RECITATION 5, QUESTION 2</small>
+<h3>How long until the first blue ball?</h3>
+<p>An urn holds three red and five blue balls. Draw uniformly without replacement until the first blue appears. Let T count all draws, including the blue one. At most three red balls can come first, so T ranges from 1 to 4.</p>
+<p>What is P(T = 2)?</p>
+<details><summary>Hint</summary>Write the colors in order. After a red draw, how many balls remain and how many are blue?</details>
+<div class="buttons" id="urn5"><button>5/7</button><button>15/64</button><button>15/56</button></div><output aria-live="polite"></output>
+<details><summary>Build and check the full PMF</summary>
+<p>R means red and B means blue. Multiply along each path, updating the counts after every draw.</p>
+<table><thead><tr><th>t</th><th>Path</th><th>P(T = t)</th></tr></thead><tbody>
+<tr><td>1</td><td>B</td><td>5/8 = 35/56</td></tr>
+<tr><td>2</td><td>RB</td><td>(3/8)(5/7) = 15/56</td></tr>
+<tr><td>3</td><td>RRB</td><td>(3/8)(2/7)(5/6) = 5/56</td></tr>
+<tr><td>4</td><td>RRRB</td><td>(3/8)(2/7)(1/6) × 1 = 1/56</td></tr></tbody></table>
+<p>The numerators add to 56. The expected number of draws is (35 + 30 + 15 + 4)/56 = 1.5.</p></details>
+<p>Before the quiz, explain why P(T = 1.5) is zero even though 1.5 is the mean, and find P(T ≤ 2).</p>
+<details><summary>Check your explanation</summary>Each run takes a whole number of draws. The mean averages many runs. The first two paths give P(T ≤ 2) = 50/56 = 25/28.</details>
+<button class="action" onclick="switchProbTab('prob-quiz');startProbQuiz(5)">Take the Week 5 quiz →</button>
+</article>
+</div>
+<script>
+(()=>{
+ const get=id=>document.getElementById(id);
+ function bind(id,fn,init=false){
+ const buttons=get(id).querySelectorAll('button');
+ buttons.forEach((b,i)=>b.onclick=()=>{
+ buttons.forEach(c=>c.setAttribute('aria-pressed',String(c===b)));
+ if(typeof fn==='function')fn(i);
+ else get(id).nextElementSibling.textContent=fn[i];
+ });
+ if(init)buttons[0].click();
+ }
+ let cumulative=false;
+ function render(){
+ const x=Number(get('cut5').value);
+ get('num5').textContent=x;
+ let total=0;
+ get('bars5').innerHTML=Array.from({length:11},(_,i)=>{
+ const sum=i+2,n=6-Math.abs(sum-7),active=cumulative?sum<=x:sum===x;
+ if(active)total+=n;
+ return '<div class="'+(active?'on5':'')+'">'+n+'<i style="height:'+n*16+'px"></i>'+sum+'</div>';
+ }).join('');
+ get('sum5').textContent='P(X '+(cumulative?'≤ ':'= ')+x+') = '+total+'/36 ≈ '+(100*total/36).toFixed(1)+'%. '+(cumulative?'Count every outcome up to the threshold.':total?'Count just the selected sum.':'No ordered pair gives this sum.');
+ }
+ get('cut5').oninput=render;
+ bind('mode5',i=>{cumulative=!!i;render()},true);
+ bind('interval5',['That counts only 8. The interval also includes 7.','Correct. Counts for 7 and 8 give 6 + 5 = 11. Equivalently, F(8) − F(6) = (26 − 15)/36.','That includes 6. The strict lower bound excludes its five outcomes.']);
+ bind('score5',['Mean 7 · Variance 35/6. A roll totaling 9 sits 2 above the mean.','Mean 11 · Variance 35/6. The score 13 is still 2 above the new mean.','Mean 18 · Variance 70/3. The score 22 is 4 above the mean. Doubling every distance quadruples the variance.'],true);
+ bind('urn5',['That assumes the first ball was red. Include the probability of that first draw.','This keeps eight balls in the urn. After the first red, only seven remain.','Correct. Red then blue has probability (3/8) × (5/7) = 15/56.']);
 })();
 </script>
 </section>
@@ -2711,7 +2810,7 @@ group('parts3','partsout3',['4% is the rate of defects given A. What do you know
                                         <div class="flex items-center gap-4"><span class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-400 font-extrabold text-sm flex items-center justify-center shrink-0">05</span><div><h3 class="font-bold text-slate-100 text-sm">Discrete Random Variables</h3><div class="flex flex-wrap gap-1.5 mt-1"><span class="text-[10px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-full">PMF</span><span class="text-[10px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-full">CDF</span><span class="text-[10px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-full">E[X], Var[X]</span></div></div></div>
                                         <svg class="week-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                                     </button>
-                                    <div class="prob-week-body"><div class="px-5 pb-5 border-t border-slate-800/60"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4"><div><h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-3">Key Concepts</h4><ul class="space-y-2 text-xs text-slate-300"><li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">▸</span>PMF: $p_X(x)=P(X=x)$, $\sum_x p_X(x)=1$</li><li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">▸</span>CDF: $F_X(x)=P(X\leq x)=\sum_{t\leq x}p_X(t)$</li><li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">▸</span>$E[X]=\sum_x x\cdot p_X(x)$, $\text{Var}(X)=E[X^2]-(E[X])^2$</li><li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">▸</span>LOTUS: $E[g(X)]=\sum_x g(x)\cdot p_X(x)$</li></ul></div><div><h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-3">Infographic</h4><img src="assets/images/prob_wk5_discrete_rv.jpg" alt="Discrete RV" class="rounded-xl border border-slate-700 cursor-pointer hover:border-amber-500 transition-all object-cover w-full h-48" onclick="openLightbox(this.src, 'Discrete Random Variables')" onerror="this.style.display='none'"></div></div></div></div>
+                                    <div class="prob-week-body"><div class="px-5 pb-5 border-t border-slate-800/60"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4"><div><button class="text-amber-300 font-bold mb-4" onclick="switchProbTab('discrete')">Open Week 5 lesson →</button><h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-3">Key Concepts</h4><ul class="space-y-2 text-xs text-slate-300"><li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">▸</span>PMF: $p_X(x)=P(X=x)$, $\sum_x p_X(x)=1$</li><li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">▸</span>CDF: $F_X(x)=P(X\leq x)=\sum_{t\leq x}p_X(t)$</li><li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">▸</span>$E[X]=\sum_x x\cdot p_X(x)$, $\text{Var}(X)=E[X^2]-(E[X])^2$</li><li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">▸</span>LOTUS: $E[g(X)]=\sum_x g(x)\cdot p_X(x)$</li></ul></div><div><h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-3">Infographic</h4><img src="assets/images/prob_wk5_discrete_rv.jpg" alt="Discrete RV" class="rounded-xl border border-slate-700 cursor-pointer hover:border-amber-500 transition-all object-cover w-full h-48" onclick="openLightbox(this.src, 'Discrete Random Variables')" onerror="this.style.display='none'"></div></div></div></div>
                                 </div>
                                 <!-- WK 6 -->
                                 <div class="bg-slate-900 border border-amber-800/40 rounded-2xl overflow-hidden">
@@ -5302,6 +5401,7 @@ Instructions: Offer a hint first for homework. Give a worked solution when reque
             if(location.hash==='#week2'){switchCourse('prob');switchProbTab('events')}
             if(location.hash==='#week3'){switchCourse('prob');switchProbTab('conditional')}
             if(location.hash==='#week4'){switchCourse('prob');switchProbTab('independence')}
+            if(location.hash==='#week5'){switchCourse('prob');switchProbTab('discrete')}
             neutralizeGoogleTranslateHighlights();
         }
     </script>

@@ -2890,19 +2890,40 @@ group('daily',['That is the expected number of wins. Consider the chance of zero
 #sampling7 .meter7 i{display:block;height:100%;background:#73ead3;transition:width .4s}
 @media(prefers-reduced-motion:reduce){#sampling7 .meter7 i{transition:none}}
 </style>
+<style>
+#lab7{background:#080f1c}
+#lab7 #world7{position:relative;width:100%;height:clamp(365px,54vw,510px);display:grid;place-items:center;overflow:hidden}
+#lab7 #world7 canvas:not(#jar7){position:absolute;inset:0;max-width:none;width:100%;height:100%;touch-action:none}
+#lab7 .hud7,#lab7 #full7,#lab7 #tools7{position:absolute;z-index:2;top:12px;border-radius:12px;border:1px solid #33465c;background:#08111fdf;padding:9px 12px}
+#lab7 .hud7{left:12px;font-size:14px;pointer-events:none}
+#lab7 #full7{right:12px}
+#lab7 #tools7{top:auto;bottom:10px;right:10px;padding:2px}
+#lab7 #tools7 button{border:none;background:transparent;font-size:13px;padding:7px;min-height:35px}
+#lab7 #stock7{font-size:12px;color:#9fc6e6}
+#lab7 #pin7{position:absolute;transform:translate(-50%,-100%);background:#071420e6;color:#8dffe3;padding:3px 9px;border:1px solid #4bbbaa;border-radius:7px;font:bold 14px monospace;pointer-events:none}
+#lab7 #legend7{font-size:13px;color:#abbed8;padding:6px 16px;text-align:center}
+#lab7 .row7{padding:10px 16px;display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;background:#111e33}
+#lab7 .controlsV,#lab7 .track7{margin:0;flex-wrap:wrap}
+#lab7 .track7 b{white-space:nowrap}
+#lab7:fullscreen,#lab7.wide7{background:#080f1c;max-width:none;overflow:auto;border:0;border-radius:0;margin:0}
+#lab7.wide7{position:fixed;inset:0;z-index:99999}
+#lab7:is(:fullscreen,.wide7) #world7{height:max(340px,calc(100dvh - 180px))}
+@container(max-width:520px){#lab7 .hud7{font-size:12px;padding:6px;left:5px}#lab7 #full7{font-size:12px;padding:6px;right:5px}#lab7 #tools7 button{font-size:11px}}
+</style>
 <div class="vlab" id="lab7">
-<div class="layoutV">
-<div class="copyV">
-<div class="tagV">WEEK 07 / SAMPLING</div>
-<h2>Does the first draw change the next?</h2>
-<p>Three red balls, two blue. Every ball is equally likely. Draw once, predict the chance of red, then switch the rule before drawing again.</p>
-<div class="controlsV" id="rule7"><button>Keep out</button><button>Put back</button></div>
+<div id="world7">
+<div class="hud7"><b style="color:#68edd1">●</b> &nbsp; 3D Sampling · Week 7<div id="stock7"></div></div>
+<button id="full7">⛶ Full screen</button>
+<canvas id="jar7" width="840" height="680" role="img" aria-label="Sampling urn"></canvas>
+<div id="pin7" hidden></div>
+<div id="tools7" hidden><button id="surface7">Probability surface</button><button id="out7" aria-label="Zoom out">−</button><button id="in7" aria-label="Zoom in">+</button><button id="turn7">Reset view</button></div>
+</div>
+<div id="legend7">Drag to rotate the urn.</div>
+<div class="row7"><div class="controlsV" id="rule7"><button>Keep out</button><button>Put back</button></div>
 <div class="track7"><b id="first7">1 · ?</b><b id="second7">2 · ?</b></div>
 <div class="controlsV"><button id="draw7">Draw one</button><button id="reset7">Start over</button></div>
 <div class="controlsV"><button id="red7">Try a red first</button></div>
 </div>
-<div class="stageV"><canvas id="jar7" width="840" height="680" role="img" aria-label="Rotating glass urn with numbered red and blue balls"></canvas>
-<div class="labelV" id="stock7"></div><button id="turn7">↻ Rotate urn</button></div></div>
 <div class="answerV" aria-live="polite"><b id="fraction7" class="numberV"></b><span id="why7"></span></div>
 </div>
 <div id="sampling7" class="space-y-5">
@@ -2969,7 +2990,9 @@ function position(id){
  const a=angle+id*2*Math.PI/5,z=76*Math.sin(a),s=680/(680-z);
  return {x:210+76*Math.cos(a)*s,y:226+z*.34,r:38*s,z};
 }
+let model=null;
 function paint(fly=0,t=0){
+ if(model)return model(fly,t);
  c.clearRect(0,0,420,340);
  c.fillStyle='#0005';c.beginPath();c.ellipse(210,291,139,36,0,0,7);c.fill();
  const g=c.createLinearGradient(84,0,336,0);
@@ -2985,7 +3008,7 @@ function paint(fly=0,t=0){
 }
 function render(){
  const stock=pool(),red=stock.filter(i=>i<=3).length;
- $('stock').textContent=red+' red · '+(stock.length-red)+' blue · Drag to rotate';
+ $('stock').textContent=red+' red · '+(stock.length-red)+' blue';
  ['first','second'].forEach((k,i)=>{const n=draws[i];$(k).textContent=(i+1)+' · '+(n?(n<=3?'Red ':'Blue ')+n:'?');$(k).style.color=n?n<=3?'#ffa095':'#8adbff':'white'});
  [...$('rule').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(replace))));
  $('draw').disabled=busy||draws.length===2;
@@ -3034,6 +3057,145 @@ $('delay').oninput=()=>{
  $('exp').textContent=(past?'P(T > '+(3+t)+' | T > 3)':'P(T > '+t+')')+' = exp(−0.75 × '+t+') ≈ '+(100*Math.exp(-.75*t)).toFixed(2)+'%. '+(past?'Only the extra time matters.':'Start the clock on arrival.');
 };
 group('past',i=>{past=i;$('delay').oninput()});$('past').firstElementChild.click();
+function scene7(T){
+ const box=$('world'),renderer=new T.WebGLRenderer({antialias:true,alpha:false});
+ const view=renderer.domElement,scene=new T.Scene(),camera=new T.PerspectiveCamera(36,1,.1,100);
+ view.tabIndex=0;view.setAttribute('aria-label','3D model. Arrow keys orbit, plus and minus zoom.');
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+ scene.background=new T.Color(0x070d18);scene.fog=new T.FogExp2(0x070d18,.047);
+ const group=()=>new T.Group(),jar=group(),plot=group();
+ scene.add(jar,plot);plot.visible=false;
+ const v=(x,y,z)=>new T.Vector3(x,y,z);
+ function mesh(parent,g,m,x=0,y=0,z=0){
+ const o=new T.Mesh(g,m);o.position.set(x,y,z);parent.add(o);return o}
+ const mat=(color,opts={})=>new T.MeshStandardMaterial({color,roughness:.36,metalness:.22,...opts});
+ const flat=color=>new T.MeshBasicMaterial({color});
+ const slab=(w,h,d,y,m)=>mesh(scene,new T.BoxGeometry(w,h,d),m,0,y);
+ const ring=(parent,r,t,y,m,x=0,z=0)=>{const o=mesh(parent,new T.TorusGeometry(r,t,10,96),m,x,y,z);o.rotation.x=Math.PI/2;return o};
+ const mint=flat(0x69eed4),steel=mat(0x667892),ink=mat(0x142139);
+ scene.add(new T.HemisphereLight(0xcceaff,0x536388,1.7));
+ for(const [x,y,z,color,p] of [[-4,8,4,0xfff3dd,2.3],[3,4,-5,0x83daff,3],[4,2,5,0xffc4d5,.65]]){
+ const l=new T.DirectionalLight(color,p);l.position.set(x,y,z);scene.add(l)}
+ slab(85,.1,85,-.48,mat(0x182232));
+ const grid=new T.GridHelper(80,100,0x5b7486,0x35475d);grid.position.y=-.42;scene.add(grid);
+ slab(7.7,.17,5.7,-.32,ink);slab(7.55,.045,5.55,-.21,mint);slab(7.45,.18,5.45,-.1,steel);slab(7.26,.04,5.26,0,ink);
+ for(const x of [-3.46,3.46])for(const z of [-2.46,2.46])mesh(scene,new T.CylinderGeometry(.075,.09,.07,8),steel,x,.045,z);
+ function label(parent,txt,x,y,z,w,color='#ccf8ff',rot=0){
+ const a=document.createElement('canvas');a.width=768;a.height=96;
+ const ctx=a.getContext('2d');ctx.fillStyle=color;ctx.font='bold 54px monospace';ctx.textAlign='center';ctx.fillText(txt,384,67);
+ const tex=new T.CanvasTexture(a);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;
+ const o=mesh(parent,new T.PlaneGeometry(w,w/8),new T.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}),x,y,z);
+ o.rotation.x=-Math.PI/2;o.rotation.z=rot;return o}
+ label(jar,'S A M P L I N G   /   07',0,.034,2.32,3.4);
+ const shell=new T.CylinderGeometry(1.82,1.82,2.78,64,1,true);
+ mesh(jar,shell,mat(0x87dffe,{side:T.DoubleSide,transparent:true,opacity:.105,depthWrite:false,roughness:.12}),0,1.55);
+ const wires=new T.LineSegments(new T.WireframeGeometry(new T.CylinderGeometry(1.825,1.825,2.77,30,5,true)),new T.LineBasicMaterial({color:0x83cafc,transparent:true,opacity:.115,depthWrite:false}));
+ wires.position.y=1.55;jar.add(wires);
+ for(const h of [.13,.23,2.92,3])ring(jar,1.82,.032,h,steel);
+ ring(jar,1.82,.014,2.97,mint);ring(jar,1.93,.012,.035,mint);
+ mesh(jar,new T.CylinderGeometry(1.84,1.86,.12,80),mat(0x324863),0,.1);
+ for(const z of [-.85,.85]){ring(jar,.63,.022,.07,mint,2.79,z);mesh(jar,new T.CylinderGeometry(.64,.68,.05,48),steel,2.79,.04,z)}
+ label(jar,'DRAW 01     DRAW 02',3.53,.05,0,2.95,'#73f4d6',-Math.PI/2);
+ const shadowTex=document.createElement('canvas');shadowTex.width=shadowTex.height=128;
+ const ctx=shadowTex.getContext('2d'),shade=ctx.createRadialGradient(64,64,0,64,64,64);
+ shade.addColorStop(0,'#000e');shade.addColorStop(1,'#0000');ctx.fillStyle=shade;ctx.fillRect(0,0,128,128);
+ const shadowMat=new T.MeshBasicMaterial({map:new T.CanvasTexture(shadowTex),transparent:true,depthWrite:false});
+ const balls=all.map(id=>{
+ const a=id*2*Math.PI/5+.32,home=v(1.09*Math.cos(a),.75,1.09*Math.sin(a));
+ const ball=mesh(jar,new T.SphereGeometry(.59,48,32),mat(id<=3?0xea2747:0x1a78f3,{roughness:.23,metalness:.08}));
+ const shadow=mesh(jar,new T.PlaneGeometry(1.64,1.64),shadowMat);shadow.rotation.x=-Math.PI/2;
+ const num=document.createElement('canvas');num.width=num.height=128;const g=num.getContext('2d');
+ g.fillStyle='#fffc';g.beginPath();g.arc(64,64,61,0,7);g.fill();g.fillStyle='#09203b';g.font='bold 83px system-ui';g.textAlign='center';g.fillText(id,64,94);
+ const sticker=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(num),depthWrite:false}));sticker.scale.set(.44,.44,1);jar.add(sticker);
+ return {ball,home,shadow,sticker,id};
+ });
+ const xyz=(r,b)=>v(r-3, .09+3.15*r/(r+b||1),b*.74-1.85);
+ const surface=new T.PlaneGeometry(6,3.7,36,30),pos=surface.attributes.position,colors=[];
+ for(let j=0;j<pos.count;j++){
+ const r=pos.getX(j)+3,b=Math.max(0,2.5+pos.getY(j)/.74),p=xyz(r,b);
+ pos.setXYZ(j,p.x,p.y,p.z);
+ const t=r/(r+b||1),col=new T.Color(0xff6888).lerp(new T.Color(0xffd187),Math.min(1,t*2));
+ if(t>.5)col.lerp(new T.Color(0x49f1cb),(t-.5)*2.5);
+ colors.push(col.r,col.g,col.b)}
+ surface.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+ mesh(plot,surface,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,transparent:true,opacity:.74,depthWrite:false}));
+ surface.setIndex(Array.from(surface.index.array).reduce((acc,i,j,a)=>{if(j%3===0&&!a.slice(j,j+3).includes(1110))acc.push(...a.slice(j,j+3));return acc},[]));const web=new T.LineSegments(new T.WireframeGeometry(surface),new T.LineBasicMaterial({color:0x6e6bad,transparent:true,opacity:.5}));plot.add(web);web.renderOrder=2;
+ for(let r=0;r<=6;r++)for(let b=0;b<=5;b++){
+ const pt=xyz(r,b);if(r+b)mesh(plot,new T.SphereGeometry(.043,10,8),flat(0xeaffff),pt.x,pt.y+.01,pt.z);
+ if(b===0)label(plot,String(r),pt.x,.04,2.07,2.15);
+ if(r===0)label(plot,String(b),-3.22,.04,pt.z,2.15)}
+ label(plot,'RED BALLS  →',0,.04,2.39,3.2,'#ff9b9e');label(plot,'←  BLUE BALLS',-3.47,.04,0,2.5,'#91d3ff',Math.PI/2);
+ const baseGrid=new T.GridHelper(6,12,0x48707b,0x324c64);baseGrid.scale.z=.62;baseGrid.position.y=.035;plot.add(baseGrid);const marker=mesh(plot,new T.SphereGeometry(.13,32,20),flat(0xffffff)),line=mesh(plot,new T.CylinderGeometry(.022,.022,1),mint),halo=ring(plot,.17,.025,.05,mint);
+ for(const o of [marker,line,halo]){o.material=o.material.clone();o.material.transparent=true;o.material.depthTest=false;o.renderOrder=5}marker.renderOrder=6;const call=$('pin');let yaw=.31,pitch=.48,zoom=.84,fly=0,phase=0;
+ function drawView(){
+ const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;
+ const d=Math.max(9.5,13.65/(w/h))/zoom;
+ camera.position.set(d*Math.sin(yaw)*Math.cos(pitch),1.26+d*Math.sin(pitch),d*Math.cos(yaw)*Math.cos(pitch));
+ camera.lookAt(0,1.26,0);camera.updateMatrixWorld();
+ const stock=pool(),red=stock.filter(i=>i<=3).length,blue=stock.length-red;
+ if(plot.visible){
+ const point=xyz(red,blue);marker.position.copy(point);halo.position.set(point.x,.05,point.z);line.scale.y=point.y;line.position.copy(point);line.position.y/=2;
+ const pin=point.clone().project(camera);call.style.left=Math.max(47,Math.min(w-47,(pin.x+1)*w/2))+'px';call.style.top=Math.max(68,(1-pin.y)*h/2-18)+'px';call.textContent=(100*red/stock.length).toFixed(1)+'%';
+ }else for(const {ball,home,shadow,sticker,id} of balls){
+ const index=draws.indexOf(id),out=!replace&&index>=0;
+ const dest=v(2.79,.66,draws.length===0?-.85:.85);
+ ball.position.copy(home);
+ if(out)ball.position.set(2.79,.66,index===0?-.85:.85);
+ if(fly===id){
+ const t=replace?Math.sin(Math.PI*phase):phase;
+ const high=v(home.x,3.74,home.z),right=v(dest.x,3.74,dest.z);
+ if(t<.4)ball.position.lerp(high,t/.4);
+ else if(t<.72)ball.position.copy(high).lerp(right,(t-.4)/.32);
+ else ball.position.copy(right).lerp(dest,((t-.72)/.28)**2);
+ }
+ shadow.position.set(ball.position.x,out?.07:.165,ball.position.z);
+ shadow.visible=ball.position.y<1.4;
+ sticker.position.copy(ball.position).addScaledVector(camera.position.clone().sub(ball.position).normalize(),.595);
+ }
+ renderer.render(scene,camera);
+ }
+ function resize(){const w=box.clientWidth,h=box.clientHeight;if(w&&h){camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);drawView()}}
+ const orbit=(dx,dy,dz=1)=>{yaw+=dx;pitch=Math.max(.13,Math.min(1.48,pitch+dy));zoom=Math.max(.65,Math.min(2.1,zoom*dz));drawView()};
+ let prev=null;
+ view.onpointerdown=e=>{view.setPointerCapture(e.pointerId);prev=e};
+ view.onpointermove=e=>{if(prev){orbit((prev.clientX-e.clientX)*.009,(e.clientY-prev.clientY)*.008);prev=e}};
+ view.onlostpointercapture=()=>prev=null;
+ view.onwheel=e=>{if(document.fullscreenElement||e.ctrlKey){e.preventDefault();orbit(0,0,Math.exp(-e.deltaY*.001))}};
+ view.onkeydown=e=>{const step={ArrowLeft:[-.17,0],ArrowRight:[.17,0],ArrowUp:[0,.12],ArrowDown:[0,-.12],'+':[0,0,1.13],'-':[0,0,.88]}[e.key];if(step){e.preventDefault();orbit(...step)}};
+ $('in').onclick=()=>orbit(0,0,1.15);$('out').onclick=()=>orbit(0,0,1/1.15);
+ $('turn').onclick=()=>{yaw=plot.visible?-.46:.31;pitch=plot.visible?.56:.48;zoom=.84;drawView()};
+ $('surface').onclick=()=>{
+ plot.visible=!plot.visible;jar.visible=!plot.visible;call.hidden=!plot.visible;
+ $('surface').textContent=plot.visible?'Show urn':'Probability surface';
+ $('legend').textContent=plot.visible?'Height = red ÷ total · White dots show whole-ball counts. The mesh connects them.':'Drag to orbit · Try a red first, then switch the rule. What changes? ';
+ $('turn').click();
+ };
+ box.prepend(view);canvas.hidden=true;$('tools').hidden=false;
+ $('turn').textContent='Reset view';$('legend').textContent='Drag to orbit · Try a red first, then switch the rule. What changes? ';
+ new ResizeObserver(resize).observe(box);resize();
+ return (id,t)=>{fly=id;phase=t;drawView()};
+}
+
+const lab=$('lab');
+function fullText(){$('full').textContent=document.fullscreenElement===lab||lab.classList.contains('wide7')?'Exit full screen':'⛶ Full screen'}
+$('full').onclick=async()=>{
+ if(document.fullscreenElement===lab)await document.exitFullscreen();
+ else if(lab.classList.contains('wide7'))lab.classList.remove('wide7');
+ else try{await lab.requestFullscreen()}catch{lab.classList.add('wide7')}
+ fullText()
+};
+document.addEventListener('fullscreenchange',fullText);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){lab.classList.remove('wide7');fullText()}});
+const observer=new IntersectionObserver(entries=>{
+ if(!entries.some(e=>e.isIntersecting))return;
+ observer.disconnect();
+ const lib=document.createElement('script');
+ lib.src='https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js';
+ lib.integrity='sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O';lib.crossOrigin='anonymous';
+ const fallback=()=>{$('legend').textContent='Basic view · 3D unavailable. Drag to rotate.'};
+ lib.onerror=fallback;lib.onload=()=>{try{model=scene7(window.THREE);paint()}catch(err){console.error(err);fallback()}};
+ document.head.append(lib);
+});observer.observe(lab);
 group('check',['Area applies to a density. This curve already gives the probability of still waiting.','Correct. At two minutes the height is exp(−1.5), about 22.31%.']);
 })();
 </script>

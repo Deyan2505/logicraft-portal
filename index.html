@@ -1939,6 +1939,53 @@
 <h4>5 · Apply it in a new setting</h4>
 <p>A café sells four tea varieties. You buy two packets and may choose the same variety twice. How many different purchases can you make? Predict the answer before checking.</p>
 <div class="line" id="tea"><button>6</button><button>16</button><button>10</button><button>8</button></div><output id="teamsg"></output>
+<div id="coinLab">
+<style>
+#coinLab{background:#091429;padding:clamp(12px,3vw,24px);border:1px solid #334761;border-radius:18px;margin:24px 0}
+#coinLab button[aria-pressed=true]{background:#70ecd6;color:#091429}
+#coinRows{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin:18px 0}
+#coinRows div{text-align:center;border:1px solid #37bba1;background:#103337;padding:16px 0 10px;border-radius:12px;color:#8df5dd;font-size:13px;transition:.32s}
+#coinRows i{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;font:bold 16px system-ui;background:radial-gradient(circle at 30% 20%,#fff2b7,#efa331);color:#513003;border:2px solid #ffda7e;box-shadow:0 3px #9e6324,0 6px 10px #0006;margin:0 3px 12px;transition:transform .4s}
+#coinRows i.tail{background:linear-gradient(135deg,#fff,#89a3c3);border-color:#dbeafe;color:#183555;box-shadow:0 3px #617b9a}
+#coinRows .out{background:#141f32;color:#b9c8dd;border-color:#354967}
+#coinRows .out i{transform:perspective(150px) rotateX(44deg);filter:saturate(.15)}
+@media(prefers-reduced-motion:reduce){#coinRows i,#coinRows div{transition:none}}
+</style>
+<h4>6 · What does “at least” leave out?</h4>
+<p>Flip a fair coin twice independently. Read the coins from left to right. H means heads and T means tails. Each sequence has probability ¼. Predict what happens to HT when you raise the target.</p>
+<div class="line" id="coinTarget"><button>At least 1 head</button><button>At least 2 heads</button></div>
+<div id="coinRows"></div>
+<div aria-live="polite"><strong id="coinCount"></strong><p id="coinMath"></p></div>
+<p>Let X count heads. The opposite of X ≥ k is X &lt; k. Subtract the number of excluded outcomes from the total count. For probabilities, subtract their combined probability from 1.</p>
+<p><strong>Try three flips.</strong> What is the chance of at least two heads in three independent fair flips?</p>
+<div class="line" id="coinTry"><button>3/8</button><button>4/8</button><button>7/8</button></div>
+<output id="coinReply" aria-live="polite"></output>
+</div>
+<script>
+(()=>{
+ const lab=document.getElementById('coinLab'), get=id=>lab.querySelector('#'+id)
+ const rows=['TT','HT','TH','HH'].map(pair=>{
+  const card=document.createElement('div')
+  card.innerHTML=[...pair].map(face=>'<i class="'+(face==='T'?'tail':'')+'">'+face+'</i>').join('')+'<br><span></span>'
+  get('coinRows').append(card)
+  return {card,heads:pair.split('H').length-1}
+ })
+ const targets=[...get('coinTarget').children]
+ function show(k){
+  targets.forEach((b,i)=>b.setAttribute('aria-pressed',String(i+1===k)))
+  for(const {card,heads} of rows){
+   card.classList.toggle('out',heads<k)
+   card.querySelector('span').textContent=(heads<k?'Exclude':'Keep')+' · '+heads+(heads===1?' head':' heads')
+  }
+  get('coinCount').textContent=k===1?'4 − 1 = 3 outcomes remain':'4 − 1 − 2 = 1 outcome remains'
+  get('coinMath').textContent=k===1?'Only TT misses the target. P(X ≥ 1) = 1 − ¼ = ¾.':'Exclude TT and both one-head sequences, HT and TH. Only HH remains. P(X ≥ 2) = 1 − ¼ − ½ = ¼.'
+ }
+ targets.forEach((b,i)=>b.onclick=()=>show(i+1))
+ show(1)
+ const replies=['You counted exactly two heads. Does HHH also qualify?','Correct. Exclude TTT, HTT, THT and TTH. That leaves HHT, HTH, THH and HHH, so the chance is 4/8 = ½.','You excluded only TTT. Which sequences have just one head?']
+ ;[...get('coinTry').children].forEach((b,i)=>b.onclick=()=>get('coinReply').textContent=replies[i])
+})()
+</script>
 <p><strong>Before using the calculator</strong> ask whether exchanging two choices changes the outcome and whether the same item can appear twice. Try n = 5 and r = 3 below. Can you match 60, 10, 125 and 35 to their stories?</p>
 <button onclick="switchProbTab('prob-quiz');startProbQuiz(1)">Take the Week 1 quiz →</button> <button onclick="switchProbTab('events')">Continue to Week 2 →</button>
 </article>
@@ -2254,7 +2301,7 @@
                                         </div>
                                         <div class="bg-emerald-950/20 border border-emerald-900/40 rounded-xl p-4">
                                             <p class="text-xs font-bold text-emerald-300 mb-2">✅ Complement Counting</p>
-                                            <p class="text-xs text-slate-400">When "at least one" or "at least two" appears, count the complement (none) and subtract: P(at least one) = Total − P(none).</p>
+                                            <p class="text-xs text-slate-400">For at least one success, exclude zero successes. For at least two, exclude zero and exactly one. Subtract excluded counts from the total count or excluded probability from 1.</p>
                                         </div>
                                         <div class="bg-amber-950/20 border border-amber-900/40 rounded-xl p-4">
                                             <p class="text-xs font-bold text-amber-300 mb-2">📌 Quick Test</p>

@@ -3312,12 +3312,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){lab.classList.remov
 const observer=new IntersectionObserver(entries=>{
  if(!entries.some(e=>e.isIntersecting))return;
  observer.disconnect();
- const lib=document.createElement('script');
- lib.src='https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js';
- lib.integrity='sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O';lib.crossOrigin='anonymous';
  const fallback=()=>{$('legend').textContent='Basic view · 3D unavailable. Drag to rotate.'};
- lib.onerror=fallback;lib.onload=()=>{try{model=scene7(window.THREE);paint()}catch(err){console.error(err);fallback()}for(const kind of [false,true])try{waitingLab(window.THREE,kind)}catch(err){console.error(err)}};
- document.head.append(lib);
+ window.loadModels().then(()=>{try{model=scene7(window.THREE);paint()}catch(err){console.error(err);fallback()}for(const kind of [false,true])try{waitingLab(window.THREE,kind)}catch(err){console.error(err)}},fallback);
+
 });observer.observe(lab);observer.observe($('sampling'));
 group('check',['Area applies to a density. This curve already gives the probability of still waiting.','Correct. At two minutes the height is exp(−1.5), about 22.31%.']);
 })();
@@ -6158,6 +6155,403 @@ topics.forEach(([key,name,title,tip,options],w)=>{
  });
  buttons[0].click();
 });
+})();
+</script>
+<script>
+window.loadModels=()=>{
+ if(!window.modelsReady)window.modelsReady=new Promise((resolve,reject)=>{
+ const lib=document.createElement('script');
+ lib.src='https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js';
+ lib.integrity='sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O';lib.crossOrigin='anonymous';
+
+ lib.onload=()=>resolve(window.THREE);lib.onerror=reject;document.head.append(lib)
+ });
+ return window.modelsReady;
+};
+</script>
+<style>
+.study3{max-width:980px;margin:16px auto 22px;background:#09121f;border:1px solid #334764;border-radius:19px;overflow:hidden;color:#d9ebff;font:15px/1.45 system-ui;container-type:inline-size}
+.study3 .top3,.study3 .opts3,.study3 .summary3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 16px}
+.study3 .top3{justify-content:space-between}
+.study3 .top3 b{color:#89f5dd;letter-spacing:.02em}
+.study3 .view3{position:relative;height:clamp(300px,43vw,405px);background:#080f1a;overflow:hidden}
+.study3 canvas{width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+.study3 canvas:active{cursor:grabbing}
+.study3 .nav3{position:absolute;right:8px;bottom:6px;display:flex;gap:4px}
+.study3 .pin3{position:absolute;pointer-events:none;transform:translate(-50%,-100%);border:1px solid #6dcbbf;background:#081625ed;font:bold 14px monospace;padding:6px 9px;border-radius:8px;color:#fff2be}
+.study3 .opts3{background:#111f35}
+body .study3.study3 button{background:#14243b;color:#e2ecff;border:1px solid #415678;border-radius:10px;padding:8px 12px;font:600 14px system-ui;cursor:pointer;margin:0}
+body .study3.study3 button[aria-pressed=true]{background:#75ebd4;color:#092132}
+body .study3.study3 button:hover,body .study3.study3 button:focus-visible{outline:2px solid #ffc779}
+.study3 label{min-width:145px;flex:1;display:flex;flex-direction:column;gap:6px;font-weight:600}
+body .study3.study3 input{accent-color:#70e9d3;width:100%;margin:0;display:block}
+.study3 .summary3{align-items:baseline}
+.study3 .summary3 b{overflow-wrap:anywhere;max-width:100%;color:#ffce82;font-size:20px;min-width:88px}
+.study3 .summary3 span{flex:1;min-width:190px}
+.study3:is(:fullscreen,.wide3){margin:0;max-width:none;overflow:auto;border:0;border-radius:0}
+.study3.wide3{position:fixed;inset:0;z-index:99999}
+.study3:is(:fullscreen,.wide3) .view3{height:max(330px,calc(100dvh - 235px))}
+.study3 .note3{font-size:13px;color:#afc5df;padding:0 16px 8px}
+.vlab .study3{margin:0;border:none;border-radius:0}
+.vlab.active3 .layoutV{display:block}
+.vlab.active3 .copyV{padding:18px 24px 8px}
+.vlab.active3 .copyV h2{margin:6px 0;font-size:25px}
+.vlab.active3 .stageV,.vlab.active3 .copyV .controlsV,.vlab.active3 .answerV{display:none}
+.vlab:not(.active3) .open3{display:block;margin:10px auto}
+.vlab.active3 .open3,#lab6.active3 .copyV label,#lab6.active3 .copyV input,#lab6.active3 #rule6{display:none}
+.study3[hidden]{display:none!important}
+.vlab.active3 .copyV{padding-bottom:0}
+@container(max-width:480px){.study3 .top3,.study3 .opts3,.study3 .summary3{padding:10px}.study3 .top3 b{font-size:13px}body .study3.study3 button{padding:7px;font-size:13px}.study3 .view3{height:298px}}
+</style>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),id=s=>document.getElementById(s),arr=n=>Array.from({length:n},(_,i)=>i),pct=n=>(100*n).toFixed(2)+'%';
+const roots=['combinatorics','events','conditional','independence','discrete','distributions'].map(k=>id('prob-tab-content-'+k));
+const pressed=el=>Math.max(0,[...el.children].findIndex(x=>x.getAttribute('aria-pressed')==='true'));
+const key=(s)=>pressed(id(s));
+const select=(s,i)=>id(s).children[i].click();
+const move=(s,n)=>{id(s).value=n;id(s).dispatchEvent(new Event('input',{bubbles:true}))};
+const mint=0x59e6c5,gold=0xffbd62,blue=0x819ffc,dim=0x324966,pink=0xff819c;
+let renderer,T;
+const cache=new Map();
+function engine(){
+ if(!renderer){
+ T=window.THREE;
+ renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+ renderer.setPixelRatio(1);
+ }
+}
+function init(host,title,tip,build,main=false){
+ const panel=document.createElement('div');panel.className='study3';
+ panel.innerHTML='<div class="top3"><b>● &nbsp;'+title+'</b><div><button class="close3">2D</button> <button class="full3">⛶ Full screen</button></div></div><div class="view3"><canvas tabindex="0" aria-label="'+title+'. Drag or use arrow keys to rotate."></canvas><div class="pin3" hidden></div><div class="nav3"><button aria-label="Zoom out">−</button><button aria-label="Zoom in">+</button><button>Reset view</button></div></div><div class="note3">Drag to rotate · '+tip+'</div><div class="opts3"></div><div class="summary3" aria-live="polite"><b></b><span></span></div>';
+ const q=s=>panel.querySelector(s),view=q('.view3'),canvas=q('canvas'),ctx=canvas.getContext('2d'),pin=q('.pin3'),opts=q('.opts3');
+ if(!main)q('.close3').textContent='Hide 3D';const open=document.createElement('button');open.className='open3';open.textContent='Show 3D · '+title;
+ if(main){host.querySelector('.layoutV').after(panel,open);host.classList.add('active3')}
+ else{host.after(panel,open);open.hidden=true;open.style.display='none'}
+ function toggle(on){panel.hidden=!on;panel.style.display=on?'':'none';open.style.display=on?'none':'block';if(main)host.classList.toggle('active3',on);if(on)refresh()}
+ open.hidden=false;open.onclick=()=>toggle(true);
+ q('.close3').onclick=()=>{if(document.fullscreenElement===panel)document.exitFullscreen();panel.classList.remove('wide3');toggle(false)};
+ const full=q('.full3');
+ function sync(){full.textContent=panel.matches(':fullscreen,.wide3')?'Exit full screen':'⛶ Full screen'}
+ full.onclick=async()=>{if(document.fullscreenElement===panel)await document.exitFullscreen();else if(panel.classList.contains('wide3'))panel.classList.remove('wide3');else try{await panel.requestFullscreen()}catch{panel.classList.add('wide3')}sync()};
+ document.addEventListener('fullscreenchange',sync);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('wide3')){panel.classList.remove('wide3');sync()}});
+ let yaw=.38,pitch=.55,zoom=1,prev=null,scene,cam,anchor,frame=0,dirty=true,visible=false;
+ const state={},controls=[];
+ function choices(labels,get,set){
+ const bs=labels.map((label,i)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>{set(i);refresh()};opts.append(b);return b});
+ controls.push(()=>bs.forEach((b,i)=>b.setAttribute('aria-pressed',String(get()===i))));
+ }
+ function slider(name,min,max,step,get,set,unit=''){
+ const l=document.createElement('label'),txt=document.createElement('span'),el=document.createElement('input');
+ Object.assign(el,{type:'range',min,max,step});el.setAttribute('aria-label',name);
+ el.oninput=()=>{set(+el.value);refresh()};l.append(txt,el);opts.append(l);
+ controls.push(()=>{el.value=get();txt.textContent=name+' · '+get()+unit});
+ }
+ const v=(x,y,z)=>new T.Vector3(x,y,z);
+ function mesh(g,m,x,y,z){const o=new T.Mesh(g,m);o.position.set(x,y,z);scene.add(o);return o}
+ const plain=color=>new T.MeshBasicMaterial({color});
+ const satin=color=>new T.MeshStandardMaterial({color,roughness:.36,metalness:.16});
+ function box(x,y,z,w,h,d,color){return mesh(new T.BoxGeometry(w,h,d),satin(color),x,y,z)}
+ function ball(x,y,z,r,color){return mesh(new T.SphereGeometry(r,24,18),satin(color),x,y,z)}
+ function text(str,x,y,z,size=.28,color='#eef6ff'){
+ str=String(str);const key=color+str;
+ if(!cache.has(key)){
+ const a=document.createElement('canvas');a.height=96;a.width=Math.max(94,Math.ceil(str.length*47+30));
+ const g=a.getContext('2d');g.font='bold 70px monospace';g.fillStyle=color;g.textAlign='center';g.fillText(str,a.width/2,72);
+ const t=new T.CanvasTexture(a);t.colorSpace=T.SRGBColorSpace;cache.set(key,t)}
+ const map=cache.get(key),o=new T.Sprite(new T.SpriteMaterial({map,depthWrite:false,transparent:true}));
+ o.scale.set(size*map.image.width/96,size,1);o.position.set(x,y,z);scene.add(o);return o}
+ function line(points,color,width=.018){
+ const path=new T.CatmullRomCurve3(points.map(a=>v(...a)));
+ return mesh(new T.TubeGeometry(path,Math.max(8,points.length*2),width,6),plain(color),0,0,0)}
+ function mark(x,y,z,str){
+ const dot=ball(x,y,z,.105,gold);dot.material.dispose();dot.material=plain(0xffedab);
+ const stem=box(x,y/2,z,.026,Math.max(.04,y),.026,gold);
+ for(const o of [stem,dot]){o.renderOrder=6;o.material.depthTest=false;o.material.transparent=true}
+ anchor=v(x,y,z);pin.textContent=str;pin.hidden=false;
+ }
+ function result(a,b){if(q('.summary3 b').textContent!==String(a))q('.summary3 b').textContent=a;if(q('.summary3 span').textContent!==b)q('.summary3 span').textContent=b}
+ function bars(values,labels,colors,scale=2.4){
+ const step=6.55/values.length;
+ values.forEach((p,i)=>{const x=step*(i-(values.length-1)/2),h=.06+p*scale;
+ box(x,h/2,0,step*.76,h,1.28,colors[i]);text(labels[i],x,.17,1.28,.36);
+ if(p>0)text(Math.round(p*1000)/10+'%',x,h+.24,0,values.length>6?.235:.32)})}
+ function surface(fn,n,xTitle,zTitle,sel,depth,scale=2.5){
+ const geo=new T.PlaneGeometry(1,1,n,30),pos=geo.attributes.position,colors=[];
+ const pt=(j,f)=>[-3+6*j/n,.07+scale*fn(j,f),1.8-3.6*f];
+ for(let i=0;i<pos.count;i++){
+ const j=i%(n+1),f=Math.floor(i/(n+1))/30,a=pt(j,f);
+ pos.setXYZ(i,...a);
+ const t=Math.min(1,Math.sqrt(Math.max(0,fn(j,f)))*1.35),c=new T.Color(0xea698e).lerp(new T.Color(0xffca7a),Math.min(1,2*t));
+ if(t>.5)c.lerp(new T.Color(0x47e9cb),2*t-1);
+ colors.push(...c.toArray())}
+ geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+ mesh(geo,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,transparent:true,opacity:.78,depthWrite:false}),0,0,0);
+ const wire=new T.LineSegments(new T.WireframeGeometry(geo),new T.LineBasicMaterial({color:0x9aa6e4,transparent:true,opacity:.6}));wire.renderOrder=1;scene.add(wire);
+ const trace=line(arr(n+1).map(j=>pt(j,depth)),0xffffff,.025);trace.material.transparent=true;trace.material.depthTest=false;trace.renderOrder=4;
+ for(let i=0;i<=n;i++)text(i,-3+6*i/n,.15,2.08,.27);
+ text(xTitle,0,.13,2.55,.28);text(zTitle,-3.25,.29,-2.16,.26,'#9af9ea');
+ mark(...pt(sel,depth),pct(fn(sel,depth)));
+ }
+ const api={state,choices,slider,box,ball,text,line,mark,result,bars,surface,mesh,satin,plain};
+ const paint=build(api);
+ let lastPose=[],motion=null;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ function clean(){if(scene)scene.traverse(o=>{if(o.geometry&&!o.isSprite)o.geometry.dispose();if(o.material)o.material.dispose()});scene=null;motion=null}
+ function render(){
+ frame=0;const w=view.clientWidth,h=view.clientHeight;if(!visible||!w||!h)return;
+ if(dirty){
+ clean();scene=new T.Scene();scene.background=new T.Color(0x080f1b);scene.fog=new T.Fog(0x080f1b,12,29);
+ cam=new T.PerspectiveCamera(35,1,.1,90);
+ scene.add(new T.HemisphereLight(0xe4faff,0x7186af,1.65));
+ for(const [x,y,z,c] of [[-3,7,4,0xfff3e1],[5,4,-6,0x9bccff]]){const l=new T.DirectionalLight(c,2);l.position.set(x,y,z);scene.add(l)}
+ const grid=new T.GridHelper(60,80,0x425368,0x263951);grid.position.y=-.36;scene.add(grid);
+ box(0,-.26,0,8,.15,5.96,0x364b64);mesh(new T.BoxGeometry(7.9,.04,5.86),plain(mint),0,-.16,0);box(0,-.08,0,7.8,.16,5.76,0x1d2d44);
+ const base=new T.GridHelper(7.5,15,0x435775,0x354861);base.scale.z=.72;base.position.y=.01;scene.add(base);
+ anchor=null;pin.hidden=true;controls.forEach(f=>f());
+ const start=scene.children.length;
+ paint();dirty=false;
+ const items=scene.children.slice(start);
+ motion=null;
+ if(main&&host.id!=='lab6'&&!reduced.matches&&lastPose.length===items.length){
+ const steps=items.map((o,j)=>({o,from:lastPose[j],end:o.position.clone(),scale:o.scale.clone()}));
+ if(steps.some(s=>s.from.p.distanceTo(s.end)>.01||s.from.h!==s.o.geometry?.parameters?.height))motion={steps,time:performance.now()};
+ }
+ lastPose=items.map(o=>({p:o.position.clone(),h:o.geometry?.parameters?.height}));
+ }
+ if(motion){
+ const t=Math.min(1,(performance.now()-motion.time)/400),f=t*t*(3-2*t);
+ for(const {o,from,end,scale} of motion.steps){
+ o.position.lerpVectors(from.p,end,f);
+ if(from.h&&o.geometry?.parameters?.height)o.scale.y=scale.y*(f+(1-f)*from.h/o.geometry.parameters.height);
+ }
+ if(t<1)schedule();else motion=null
+ }
+ const ratio=Math.min(1.6,devicePixelRatio),W=Math.round(w*ratio),H=Math.round(h*ratio);
+ if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
+ if(renderer.domElement.width!==W||renderer.domElement.height!==H)renderer.setSize(W,H,false);
+ const d=Math.max(12.6,16.8*h/w)/zoom;
+ cam.aspect=w/h;cam.updateProjectionMatrix();cam.position.set(d*Math.sin(yaw)*Math.cos(pitch),1.04+d*Math.sin(pitch),d*Math.cos(yaw)*Math.cos(pitch));cam.lookAt(0,1.04,0);
+ renderer.render(scene,cam);ctx.drawImage(renderer.domElement,0,0);
+ if(anchor){const loc=anchor.clone().project(cam);pin.style.left=Math.max(42,Math.min(w-42,(1+loc.x)*w/2))+'px';pin.style.top=Math.max(36,(1-loc.y)*h/2-14)+'px'}
+ }
+ function schedule(){if(!frame&&visible)frame=requestAnimationFrame(render)}
+ function refresh(){dirty=true;schedule()}
+ function orbit(dx,dy,f=1){yaw+=dx;pitch=Math.max(.1,Math.min(1.48,pitch+dy));zoom=Math.max(.55,Math.min(2.15,zoom*f));schedule()}
+ let start;canvas.onpointerdown=e=>{start=e;canvas.setPointerCapture(e.pointerId);prev=e};
+ canvas.onpointermove=e=>{if(prev){orbit((prev.clientX-e.clientX)*.009,(e.clientY-prev.clientY)*.008);prev=e}};
+ canvas.onlostpointercapture=()=>prev=null;
+ canvas.onpointerup=e=>{
+ if(!scene||!start||Math.hypot(start.clientX-e.clientX,start.clientY-e.clientY)>5)return;
+ const r=canvas.getBoundingClientRect(),ray=new T.Raycaster();
+ ray.setFromCamera({x:2*(e.clientX-r.left)/r.width-1,y:1-2*(e.clientY-r.top)/r.height},cam);
+ const obj=ray.intersectObjects(scene.children.filter(o=>o.userData.pick),false)[0]?.object;
+ if(obj){obj.userData.pick();refresh()}
+ };
+ canvas.onkeydown=e=>{const a={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,.15],ArrowDown:[0,-.15],'+':[0,0,1.15],'-':[0,0,.87]}[e.key];if(a){e.preventDefault();orbit(...a)}};
+ const nav=q('.nav3').children;nav[0].onclick=()=>orbit(0,0,.87);nav[1].onclick=()=>orbit(0,0,1.15);nav[2].onclick=()=>{yaw=.38;pitch=.55;zoom=1;schedule()};
+ if(host.id==='lab6'&&main){
+ new MutationObserver(()=>{if(visible&&!dirty&&state.update){state.update();schedule()}}).observe(id('ball6'),{attributes:true});
+}
+ const section=panel.closest('.prob-tab-content');
+ for(const event of ['click','input','change','drop'])section.addEventListener(event,e=>{if(!panel.contains(e.target))refresh()});
+ new ResizeObserver(schedule).observe(view);
+ new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)refresh();else{clean();dirty=true}},{rootMargin:'200px'}).observe(view);
+}
+function install(){
+ engine();
+ const hero=roots.map(r=>r.querySelector('.vlab'));
+ function intro(i,title,tip,draw){
+ const h=hero[i],ctrl=h.querySelector('.controlsV');
+ init(h,title,tip,api=>{
+ api.choices([...ctrl.children].map(b=>b.textContent),()=>pressed(ctrl),j=>ctrl.children[j].click());
+ const extra=draw(api,h);
+ return ()=>{extra(pressed(ctrl));api.result(h.querySelector('.numberV').textContent,h.querySelector('.answerV span').textContent)};
+ },true)}
+ function linked(api,k){const el=id(k);api.choices([...el.children].map(b=>b.textContent),()=>key(k),j=>select(k,j))}
+ intro(0,'01 · Ordered pairs','Compare the two rows. Ignore order to merge each pair of reversals.',({box,text,line})=>i=>{
+ ['AB','AC','BC'].forEach((pair,j)=>{
+ const x=(j-1)*2.44;
+ line([[x,.15,-1],[x,.15,1]],gold).visible=!i;
+ for(const r of arr(2)){
+ const z=i?0:r?1.14:-1.14;
+ box(x,.12,z,2.16,.2,1.38,dim).visible=!(i&&r);
+ [...pair].forEach((_,k)=>{const ch=pair[r?1-k:k],X=x+(k-.5)*.94;
+ box(X,.75,z,.84,1.05,.82,[mint,gold,blue]['ABC'.indexOf(ch)]).visible=!(i&&r);text(ch,X,1.56,z,.59).visible=!(i&&r)});
+ }})});
+ init(id('countout'),'Roles and teams','Change the rule or swap the first two people.',a=>{
+ linked(a,'rules');a.choices(['Swap first two','Reset'],()=>-1,i=>id(i?'restore3':'swap2').click());
+ return ()=>{
+ const team=key('rules'),names=[...id('places').children].map(b=>b.lastChild.textContent);
+ if(team)names.sort();
+ names.forEach((name,i)=>{const x=(i-1)*2.25;
+ a.box(x,.15,0,1.95,.3,1.8,team?mint:[mint,gold,blue][i]);a.text(team?'Member':['Host','Writer','Editor'][i],x,.23,1.48,.32);
+ if(name!=='＋'){a.ball(x,1.01,0,.61,blue);a.text(name,x,2,0,.45)}});
+ a.result(team?'10 teams':'60 orders',team?'Names are sorted because the same members form the same team.':'Switching two people changes who does each job.')};
+ });
+ function venn(a,set){
+ for(const [x,c,txt] of [[-1.17,mint,'A · even'],[1.17,blue,'B · above 3']]){
+ const ring=a.mesh(new T.TorusGeometry(1.97,.04,10,80),a.plain(c),x,.09,0);ring.rotation.x=Math.PI/2;
+ a.text(txt,x*1.54,.35,-2.23,.32)}
+ [[-3.12,1.86],[-1.96,0],[3.12,1.86],[0,-.88],[1.96,0],[0,.88]].forEach(([x,z],j)=>{
+ const hit=set.includes(j+1);a.ball(x,hit?.76:.29,z,hit?.43:.27,hit?gold:dim);a.text(j+1,x,hit?1.46:.83,z,.39)})}
+ intro(1,'02 · Set membership','Gold balls belong to the selected event. Each ball is one die face.',a=>i=>venn(a,[[2,4,6],[4,5,6],[2,4,5,6],[4,6]][i]));
+ init($('#eventlesson table'),'Two gifts, one total','Each column is an ordered pair. Height shows the total gift.',a=>{
+ const vals=[0,5,10,15,20,30];let k=4;a.choices(vals,()=>k,i=>k=i);
+ return ()=>{let count=0;
+ [0,5,15].forEach((r,i)=>[0,5,15].forEach((c,j)=>{
+ const x=2*(j-1),z=1.55*(1-i),h=.08+(r+c)*.08,hit=r+c===vals[k];if(hit)count++;
+ a.box(x,h/2,z,1.52,h,1.14,hit?gold:blue);a.text(r+'+'+c,x,h+.32,z,.33)}));
+ a.result(count+' / 9','Ways to make '+vals[k]+' with independent, equally likely gifts. Gold marks the matching pairs.')};
+ });
+ init(id('setbuttons'),'Combining events','The same outcome can satisfy two conditions.',a=>{
+ linked(a,'setbuttons');return ()=>{const s=[[2,4,5,6],[4,6],[1,3,5],[2],[1,3]][key('setbuttons')];venn(a,s);a.result(s.length+' / 6','Selected faces · '+s.join(', '))}});
+ init(id('trialresults'),'Theory and observed frequency','Run more trials to compare the two heights.',a=>{
+ linked(a,'runtrials');return ()=>{
+ const vals=['prediction','trialresults'].map(k=>parseFloat(id(k).querySelector('i')?.style.width||0)/100);
+ a.bars(vals,['Theory','Observed'],[mint,gold]);a.result(id('trialresults').querySelector('i')?pct(vals[1]):'No trials','Gold shows the observed fraction. Change the experiment above to start over.')}});
+ intro(2,'03 · What survives the clue?','Gold is HH. Dim coins are ruled out.',a=>i=>{
+ ['HH','HT','TH','TT'].forEach((s,j)=>{
+ const ok=['1111','1110','1100','0110'][i][j]==='1',x=j%2?1.7:-1.7,z=j<2?-1.12:1.12;
+ a.box(x,.1,z,2.94,.17,1.74,ok?0x295578:0x1e2c44);
+ [...s].forEach((ch,k)=>{const X=x+(k-.5)*1.28;
+ const o=a.mesh(new T.CylinderGeometry(.56,.56,.15,48),a.satin(ok?j===0?gold:ch==='H'?mint:blue:dim),X,ok?.89:.29,z);
+ o.rotation.x=ok?.87:0;a.text(ch,X,ok?1.04:.54,z+(ok?.47:0),.46,ok?'#ffffff':'#93a6bf')})})});
+ init(id('urn3'),'Pólya’s probability tree','Follow the bright paths that end in white.',a=>{
+ linked(a,'urn3');return ()=>{
+ const i=key('urn3');a.ball(0,.36,2,.2,gold);
+ for(const j of [0,1]){
+ const x=j?1.7:-1.7,on=i===2||i===j;
+ a.line([[0,.36,2],[x,1.27,0]],on?mint:dim,.04);a.ball(x,1.27,0,.28,j?dim:0xffffff);a.text(j?'B · 10/14':'W · 4/14',x+(j?.53:-.53),1.76,.28,.3);
+ for(const k of [0,1]){const X=x+(k-.5)*1.68;
+ a.line([[x,1.27,0],[X,2.27,-1.7]],on&&!k?mint:dim,.045);
+ a.ball(X,2.27,-1.7,.23,k?dim:0xffffff);
+ a.text(['WW 9/19','WB 10/19','BW 4/19','BB 15/19'][2*j+k],X,2.79,-1.7,.255)}}
+ a.result(['9 / 19','4 / 19','2 / 7'][i],i===2?'Weight each bright route by its first draw, then add the products.':'Second white given the selected first color. Branch labels show conditional probabilities.')}});
+ init(id('table3'),'Bayes · 100 expected draws','Each sphere represents one expected draw. Gold marks red from A.',a=>{
+ linked(a,'box3');return ()=>{
+ const mode=key('box3');
+ arr(100).forEach(j=>{const hit=j<16,live=!mode||(mode===1?j<20:hit||j>=20&&j<28);
+ a.ball((j%10-4.5)*.52,hit?1.28:live?.73:.2,(Math.floor(j/10)-4.5)*.46,.19,hit?gold:live?mint:dim)});
+ a.result(['16 / 100','16 / 20','16 / 24'][mode],'The numerator stays at 16. The selected information changes which draws count in the denominator.')}});
+ function dice(a,mode,sum,chosen,cells){
+ arr(36).forEach(j=>{
+ const x=j%6+1,y=1+Math.floor(j/6),s=x+y;
+ const valid=sum||[true,y%2,s%2,y%2&&s%2][mode],hit=sum?[s===7,s===12,s<=7][mode]:valid&&x%2;
+ const h=sum?.16+s*.15:hit?1.45:valid?.68:.11,X=(x-3.5)*1.02,Z=(y-3.5)*.76;
+ a.box(X,h/2,Z,.89,h,.64,hit?mint:valid?0x536bb3:dim).userData.pick=()=>cells[j].click();
+ a.text(sum?s:y+','+x,X,h+.19,Z,.23);
+ if(j===chosen)a.mark(X,h+.15,Z,y+' + '+x+' = '+s)
+ });
+ a.text('SECOND DIE  →',0,.13,2.55,.26);a.text('FIRST DIE',-3.35,.34,0,.2)}
+ for(const i of [3,4])intro(i,i===3?'04 · Conditional outcomes':'05 · Sum landscape',i===3?'High teal blocks match. Low dark blocks are excluded.':'Height is the sum. Teal columns meet the target.',(a,h)=>{
+ const cells=[...h.querySelectorAll('.matrixV button')];
+ a.choices(['Roll both dice'],()=>-1,()=>h.querySelector('.rollBtnV').click());
+ return mode=>dice(a,mode,i===4,cells.findIndex(c=>c.classList.contains('pickV')),cells)});
+ init($('#grid4').closest('table'),'Parity groups','Each raised block represents nine possible rolls.',a=>{
+ linked(a,'dice4');return ()=>{
+ let total=0,odd=0;[...id('grid4').querySelectorAll('td')].forEach((el,j)=>{
+ const ok=el.textContent==='9',x=j%2?1.32:-1.32,z=j<2?-1:1,h=ok?1.42:.1;
+ if(ok){total+=9;if(!(j%2))odd+=9}
+ a.box(x,h/2,z,2.36,h,1.62,ok?j%2?blue:mint:dim);a.text(['Odd, odd','Odd, even','Even, odd','Even, even'][j],x,h+.32,z,.33)});
+ a.result(odd+' / '+total,'Odd second die among the remaining outcomes. The first word describes the first die.')}});
+ init(id('backup4').nextElementSibling,'Parallel reliability','Change the failure rate. Compare the same two components under two failure models.',a=>{
+ let p=10;a.slider('Failure rate',0,100,5,()=>p,i=>p=i,'%');return ()=>{
+ const f=p/100;a.bars([1-f*f,1-f],['Independent','Shared outage'],[mint,gold]);a.result(((f-f*f)*100).toFixed(1)+' pp','Reliability gain in percentage points. A shared outage disables both components.')}});
+ init(id('bars5'),'Probability mass and cumulative probability','Heights show each sum’s probability. Teal bars contribute to your selection.',a=>{
+ linked(a,'mode5');a.slider('Threshold',1,13,.5,()=>+id('cut5').value,n=>move('cut5',n));return ()=>{
+ const hits=[...id('bars5').children].map(b=>b.classList.contains('on5')),p=arr(11).map(i=>(6-Math.abs(5-i))/36);
+ a.bars(p,arr(11).map(i=>i+2),hits.map(h=>h?mint:dim),13);a.result(pct(p.reduce((s,x,i)=>s+(hits[i]?x:0),0)),key('mode5')?'Add the masses at or below the threshold.':'Only a sum exactly equal to the threshold qualifies.')}});
+ init(id('score5').nextElementSibling,'Distance from the mean','The center is gold. Height measures absolute distance from the mean.',a=>{
+ linked(a,'score5');return ()=>{
+ const i=key('score5'),factor=i===2?2:1,mean=7*factor+(i?4:0);
+ arr(11).forEach(j=>{const d=(j-5)*factor,h=.12+.22*Math.abs(d);
+ a.box(d*.32,h/2,0,.25,h,.92,j===5?gold:blue);a.text(mean+d,d*.32,h+.25,0,.22)});
+ a.result('μ = '+mean,'Variance = '+(i===2?'70/3':'35/6')+'. A shift preserves all distances. Doubling distances multiplies squared distances by four.')}});
+ init(id('comb-error').parentElement.parentElement,'Four counting rules','Compare the four calculator results. Heights use log₁₀(1 + count) so large counts fit.',a=>{
+ for(const [name,k] of [['Available n','comb-n'],['Chosen r','comb-r']])a.slider(name,0,25,1,()=>+id(k).value,i=>move(k,i));
+ let j=2;a.choices(['Order','Order + repeats','Group','Group + repeats'],()=>j,i=>j=i);
+ return ()=>{
+ const n=id('comb-n').valueAsNumber,r=id('comb-r').valueAsNumber;
+ if(![n,r].every(x=>Number.isInteger(x)&&x>=0&&x<=25)){a.result('Check inputs','Enter whole numbers from 0 to 25.');return}
+ const vals=[ordered(n,r),BigInt(n)**BigInt(r),chooseC(n,r),r?chooseC(n+r-1,r):1n],heights=vals.map(v=>Math.log10(1+Number(v)));
+ const names=['P(n,r)','nʳ','C(n,r)','C(n+r−1,r)'];
+ heights.forEach((v,i)=>{const x=(i-1.5)*1.78,h=.04+2.25*v/Math.max(.1,...heights);
+ a.box(x,h/2,0,1.3,h,1.5,i===j?gold:blue);a.text(names[i],x,.18,1.3,.27);
+ a.text(vals[i]<1000000n?vals[i]:Number(vals[i]).toExponential(1),x,h+.27,0,.29)});
+ a.result(vals[j].toLocaleString('en-US'),['Distinct roles, no reuse.','Each position has n choices.','Ignore order and do not repeat.','Keep the counts of each type, ignoring order.'][j])}
+ });
+ init(id('predictout3'),'From prior to posterior','Across · chance of A in tenths. Depth · red fraction in A. Box B stays at 10% red.',a=>{
+ let prior=2,rate=80;a.slider('Choose A',0,10,1,()=>prior,n=>prior=n,' / 10');
+ a.slider('Red in A',10,100,5,()=>rate,n=>rate=n,'%');
+ return ()=>{
+ const f=(j,z)=>{const r=j*(.1+.9*z);return r/(r+(10-j)*.1)};
+ const d=(rate-10)/90;
+ a.surface(f,10,'PRIOR · TENTHS','100% RED',prior,d);
+ a.result(pct(f(prior,d)),rate===10?'Both boxes have the same red fraction. Seeing red leaves the prior unchanged.':'Chance of A after seeing red. Set Choose A to 1 / 10 and compare it with 50%.')}
+ });
+ init(id('urn5').nextElementSibling,'First blue · stopping paths','Each row stops on its first blue ball. Select the draw on which you stop.',a=>{
+ let k=1;a.choices(['First','Second','Third','Fourth'],()=>k,i=>k=i);
+ return ()=>{
+ for(let j=0;j<4;j++){
+ const z=(j-1.5)*1.21;
+ for(let i=0;i<=j;i++)a.ball(-2.24+i*1.18,j===k?.85:.45,z,.41,j===k?(i===j?0x4598ff:0xff5968):dim);
+ a.text([35,15,5,1][j]+'/56',2.46,.58,z,.38,j===k?'#ffe094':'#adc2d7')}
+ a.result(pct([35,15,5,1][k]/56),['5/8','(3/8) × (5/7)','(3/8) × (2/7) × (5/6)','(3/8) × (2/7) × (1/6) × 1'][k]+' · '+k+' red before the first blue.')}
+ });
+ const choose=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r*= (n-i+1)/i;return r};
+ init(id('lab6'),'06 · Follow one test','Left is wrong. Right is correct. Each row is one answer. Gold marks the latest path.',a=>{
+ linked(a,'scenario6');
+ a.slider('Chance per unknown answer',0,100,5,()=>+id('chance6').value,p=>move('chance6',p),'%');
+ a.choices(['Drop one','Run 100','Reset'],()=>-1,j=>id(['drop6','many6','reset6'][j]).click());
+ const pos=(x,y)=>[(x-198)/54,2.82-(y-12)*.0102,(y-12)*.018-2.24];
+ return ()=>{
+ const lock=key('scenario6')*2;
+ const b=id('ball6'),current=()=>pos(+b.getAttribute('cx'),+b.getAttribute('cy'));
+ arr(10).forEach(r=>arr(r+1).forEach(k=>{const [x,y,z]=pos(198+36*k-18*r,12+21*r);
+ a.ball(x,y-.14,z,.066,k<Math.min(r,lock)?dim:mint);a.box(x,(y-.19)/2,z,.022,y-.19,.022,dim)}));
+ arr(11).forEach(i=>{const x=(i-5)*2/3;
+ a.box(x,.17,1.91,.59,.34,.54,i>=7?mint:blue);a.text(i,x,.21,2.46,.34)});
+ const sphere=a.ball(...current(),.16,gold);
+ const dots=arr(11).map(()=>a.ball(0,0,0,.058,gold));
+ a.state.update=()=>{
+ sphere.position.set(...current());
+ const points=(id('trail6').getAttribute('d')||'').match(/-?[\d.]+/g)||[];
+ dots.forEach((o,j)=>{o.visible=points.length>2*j+1;if(o.visible)o.position.set(...pos(+points[j*2],+points[j*2+1]))});
+ a.result(id('pass6').textContent,id('state6').textContent+' · '+id('result6').textContent)
+ };a.state.update();
+ };
+ },true);
+ init(id('lab6'),'06 · Binomial probability surface','Across · score 0–10. Depth · success chance 0–100%. Height · probability of that score.',a=>{
+ let score=7;linked(a,'scenario6');
+ a.slider('Chance',0,100,5,()=>+id('chance6').value,p=>move('chance6',p),'%');
+ a.slider('Score',0,10,1,()=>score,i=>score=i);
+ return ()=>{
+ const l=2*key('scenario6'),p=+id('chance6').value/100;
+ const f=(k,t)=>k<l?0:choose(10-l,k-l)*t**(k-l)*(1-t)**(10-k);
+ a.surface(f,10,'SCORE','p = 100%',score,p);
+ a.result(pct(f(score,p)),'Exactly '+score+' correct. The chance of seven or more is '+id('pass6').textContent+'. The white line connects discrete scores at your chosen success rate.')}});
+ init(id('kind6'),'Geometric waiting time','Across · week. Depth · weekly win probability from 1% to 50%. Height · probability.',a=>{
+ let rate=1;linked(a,'kind6');a.slider('Win chance',1,50,1,()=>rate,i=>rate=i,'%');
+ a.slider('Week',1,10,1,()=>+id('wait6').value,i=>move('wait6',i));
+ return ()=>{
+ const tail=key('kind6'),k=+id('wait6').value,z=(rate-1)/49;
+ const f=(j,t)=>{const p=.01+.49*t;return tail?(1-p)**j:j?p*(1-p)**(j-1):0};
+ a.surface(f,10,'WEEK','p = 50%',k,z);
+ a.result(pct(f(k,z)),(tail?'Still waiting after ':'First win in ')+'week '+k+' at '+rate+'% per week. The original exercise uses 1%.')}});
+ init(id('chart6'),'Poisson arrival counts','Across · message count. Depth · time from 0 to 2 hours. Height · probability.',a=>{
+ let k=0;linked(a,'time6');a.slider('Messages',0,10,1,()=>k,i=>k=i);
+ return ()=>{
+ const z=[.25,.5,1][key('time6')],f=(j,t)=>{let p=Math.exp(-6*t);for(let i=1;i<=j;i++)p*=6*t/i;return p};
+ a.surface(f,10,'MESSAGES','2 HOURS',k,z);
+ a.result(pct(f(k,z)),'Exactly '+k+' messages in '+2*z+' hours. The model allows counts above 10. The 2D chart groups counts from 8 upward.')}});
+}
+const watch=new IntersectionObserver(entries=>{
+ if(!entries.some(e=>e.isIntersecting))return;
+ watch.disconnect();window.loadModels().then(install).catch(e=>console.warn('3D unavailable',e));
+});
+roots.forEach(r=>watch.observe(r));
 })();
 </script>
 </body>

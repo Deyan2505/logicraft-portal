@@ -155,10 +155,6 @@
                 <button id="course-btn-dld" onclick="switchCourse('dld')" class="course-btn text-[10px] md:text-xs font-bold px-2 md:px-3 py-1 md:py-1.5 rounded-lg bg-brand-600 text-white transition-all">⚡ <span class="hidden sm:inline">Digital </span>Logic</button>
                 <button id="course-btn-prob" onclick="switchCourse('prob')" class="course-btn text-[10px] md:text-xs font-bold px-2 md:px-3 py-1 md:py-1.5 rounded-lg text-slate-400 hover:text-slate-200 transition-all">🎲 <span class="hidden sm:inline">Probability</span><span class="sm:hidden">Prob</span></button>
             </div>
-            <span class="hidden md:flex text-xs bg-slate-800 text-slate-300 px-3 py-1.5 rounded-full border border-slate-700/60 items-center gap-1.5 font-semibold">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                TAU DLD Spring 2025
-            </span>
         </div>
     </header>
 
@@ -876,7 +872,7 @@
                 <!-- Header -->
                 <div class="bg-gradient-to-r from-slate-900 to-slate-800 p-6 rounded-2xl border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
-                        <h2 class="text-2xl font-bold mb-1">TAU Revision Flashcards</h2>
+                        <h2 class="text-2xl font-bold mb-1">Revision Flashcards</h2>
                         <p class="text-sm text-slate-300">Tap a card to flip it and reveal the definition. Filter by week to focus your revision.</p>
                     </div>
                     <div class="flex gap-4 shrink-0">
@@ -1190,7 +1186,7 @@
                 <div class="bg-gradient-to-r from-slate-900 to-slate-800 p-6 rounded-2xl border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
                         <h2 class="text-2xl font-bold mb-1">Recitations Practice Arena</h2>
-                        <p class="text-sm text-slate-400">Test your mastery of TAU Spring 2025 materials. Filter by week to practice specific topics.</p>
+                        <p class="text-sm text-slate-400">Review digital logic and hardware design. Filter by week to practice specific topics.</p>
                     </div>
                     <div class="bg-slate-950 px-4 py-2 rounded-xl border border-slate-800 text-right shrink-0">
                         <span class="text-[10px] text-slate-400 block font-bold uppercase tracking-wider">Score</span>
@@ -1312,7 +1308,7 @@
                         <div class="bg-indigo-950/25 border border-indigo-900/40 p-4 rounded-xl text-xs space-y-1">
                             <span class="font-bold text-indigo-300 block">LLM Verification</span>
                             <p class="text-[11px] text-slate-400 leading-relaxed">
-                                Powered by the stable Gemini Flash API model. System prompts are customized to match TAU's Hardware Design syllabus formatting.
+                                Powered by the stable Gemini Flash API model. The tutor uses the course terminology.
                             </p>
                         </div>
                     </div>
@@ -1326,7 +1322,7 @@
                 <div class="bg-gradient-to-r from-slate-900 to-slate-800 p-6 rounded-2xl border border-slate-800 relative overflow-hidden">
                     <div class="absolute top-0 right-0 w-72 h-72 bg-brand-500/5 rounded-full blur-3xl pointer-events-none"></div>
                     <h2 class="text-2xl font-bold mb-2">📅 Weekly Course Hub</h2>
-                    <p class="text-sm text-slate-300 max-w-3xl leading-relaxed">Complete 12-week curriculum for <strong>Introduction to Digital Logic &amp; Hardware Design</strong> — TAU Spring 2025. Click any week to expand infographics, key concepts, and topics covered.</p>
+                    <p class="text-sm text-slate-300 max-w-3xl leading-relaxed">Complete 12-week curriculum for <strong>Introduction to Digital Logic &amp; Hardware Design</strong>. Click any week to expand infographics, key concepts, and topics covered.</p>
                     <div class="flex flex-wrap gap-2 mt-4">
                         <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/20">Wk 1–2: Number Systems</span>
                         <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/20">Wk 3–5: Boolean Logic</span>
@@ -1819,7 +1815,7 @@
                         <div class="bg-amber-600/80 p-2 rounded-xl text-white text-lg leading-none shrink-0">🎲</div>
                         <div class="min-w-0">
                             <h2 class="text-xs md:text-sm font-bold text-amber-300 truncate">Introduction to Probability</h2>
-                            <p class="hidden sm:block text-xs text-slate-400">TAU Digital Sciences · Spring 2025 · 13 Weeks</p>
+                            <p class="hidden sm:block text-xs text-slate-400">13 Weeks</p>
                         </div>
                     </div>
                     <button onclick="switchCourse('dld')" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 md:px-3 py-1.5 rounded-xl border border-slate-700 font-bold transition-all flex items-center gap-1 shrink-0">
@@ -3167,7 +3163,7 @@ group('parts3','partsout3',['4% is the rate of defects given A. What do you know
             
             const isOverflow = (valA > 0 && valB > 0 && parseInt(decSum) < 0) || (valA < 0 && valB < 0 && parseInt(decSum) >= 0);
             
-            const systemPrompt = "You are a professional Hardware Design TA at Tel Aviv University. Explain concepts mathematically using LaTeX formatting.";
+            const systemPrompt = "You are a professional Hardware Design tutor. Explain concepts mathematically using LaTeX formatting.";
             const prompt = `Explain the following 4-bit 2's complement addition:
             Value A: ${valA} (Binary: ${binA})
             Value B: ${valB} (Binary: ${binB})
@@ -3200,7 +3196,7 @@ group('parts3','partsout3',['4% is the rate of defects given A. What do you know
             const dcTermsStr = activeDCs.length > 0 ? activeDCs.join(', ') : "None";
             const currentFormula = document.getElementById('minimized-formula').textContent;
 
-            const systemPrompt = "You are a TAU Digital Systems professor explaining Karnaugh Maps. Use LaTeX notation for variables (e.g. $A'BC + AB'$) and explain hazards.";
+            const systemPrompt = "You are a Digital Systems tutor explaining Karnaugh Maps. Use LaTeX notation for variables (e.g. $A'BC + AB'$) and explain hazards.";
             const prompt = `Given a 3-variable Karnaugh Map (Variables A, B, C) where A represents the row and BC represents the Gray-coded columns (00, 01, 11, 10):
             Minterms (value 1) are set at cells: ${minTermsStr}
             Don't Care terms (value X) are set at cells: ${dcTermsStr}
@@ -4661,7 +4657,7 @@ group('parts3','partsout3',['4% is the rate of defects given A. What do you know
                     const cap = await window.ai.languageModel.capabilities();
                     if (cap.available !== 'no') {
                         aiSession = await window.ai.languageModel.create({
-                            systemPrompt: "You are a TAU Digital Logic Design teaching assistant. Answer concisely and accurately. Use mathematical notation when helpful."
+                            systemPrompt: "You are a Digital Logic Design teaching assistant. Answer concisely and accurately. Use mathematical notation when helpful."
                         });
                         aiEngineMode = 'nano';
                         setEngineStatus(
@@ -4791,12 +4787,12 @@ group('parts3','partsout3',['4% is the rate of defects given A. What do you know
                 const langInstr = getLangInstruction();
 
                 if (aiEngineMode === 'nano' && aiSession) {
-                    const sys = "You are a TAU Digital Logic & Hardware Design teaching assistant. Be concise, accurate, use mathematical notation. Topics: binary, signed arithmetic, Boolean algebra, K-Maps, hazards, MUX, encoders, flip-flops, FSMs, SRAM/DRAM, 8086 CPU." + langInstr;
+                    const sys = "You are a Digital Logic & Hardware Design teaching assistant. Be concise, accurate, use mathematical notation. Topics: binary, signed arithmetic, Boolean algebra, K-Maps, hazards, MUX, encoders, flip-flops, FSMs, SRAM/DRAM, 8086 CPU." + langInstr;
                     responseText = await aiSession.prompt(sys + '\n\nQuestion: ' + prompt);
 
                 } else if (aiEngineMode === 'gemini') {
                     const apiKey = localStorage.getItem('gemini_api_key') || '';
-                    const sys = "You are a TAU Digital Logic & Hardware Design teaching assistant. For homework, give a hint first and a worked solution on request. Never claim access to unseen course files. Distinguish a level-sensitive latch from an edge-triggered flip-flop. Be concise, use math notation ($...$)." + langInstr;
+                    const sys = "You are a Digital Logic & Hardware Design teaching assistant. For homework, give a hint first and a worked solution on request. Never claim access to unseen course files. Distinguish a level-sensitive latch from an edge-triggered flip-flop. Be concise, use math notation ($...$)." + langInstr;
                     responseText = await callGemini(prompt, sys);
 
                 } else {
@@ -5168,7 +5164,7 @@ group('parts3','partsout3',['4% is the rate of defects given A. What do you know
         }
 
         // ── PROBABILITY AI TUTOR ──────────────────────────────────────────────────
-        const probAISysPrompt = `You are an expert probability and statistics tutor for TAU (Tel Aviv University) Digital Sciences students studying Introduction to Probability (Spring 2025). Respond only in English.
+        const probAISysPrompt = `You are an expert probability and statistics tutor for students studying Introduction to Probability. Respond only in English.
 
 Topics: Combinatorics (Wk1), Basic Probability & Set Theory (Wk2), Conditional Probability & Bayes (Wk3-4), Discrete RV & PMF/CDF (Wk5), Discrete Distributions (Wk6), Hypergeometric/Exponential/Uniform (Wk7), Continuous RV & Normal (Wk8), Expectation/Variance/2D RV (Wk9), Joint Distributions (Wk10), Total Expectation (Wk11), Bivariate Normal (Wk12), CLT & LLN (Wk13).
 

@@ -1839,6 +1839,7 @@
 <button onclick="switchProbTab('independence')" id="prob-tab-btn-independence" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 4 · Independence</button>
 <button onclick="switchProbTab('discrete')" id="prob-tab-btn-discrete" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 5 · Discrete Random Variables</button>
 <button onclick="switchProbTab('distributions')" id="prob-tab-btn-distributions" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 6 · Discrete Distributions</button>
+<button onclick="switchProbTab('sampling')" id="prob-tab-btn-sampling" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 7 · Sampling &amp; Waiting Times</button>
                         <div class="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-3 mt-6 mb-2">📅 Course Content</div>
                         <button onclick="switchProbTab('prob-weekly')" id="prob-tab-btn-prob-weekly" class="prob-tab-btn flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
@@ -2265,28 +2266,28 @@
                         <!-- MODULE: WEEKLY HUB -->
 <section id="prob-tab-content-events" class="prob-tab-content hidden">
 <style>
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6){max-width:930px;margin:auto;color:#d7e4f6;font:15px/1.68 system-ui;overflow-wrap:anywhere}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) article{padding:clamp(14px,3vw,28px);background:#101c30;border:1px solid #293d57;border-radius:18px;margin-bottom:18px}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) h2,:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) h3{font-weight:750;line-height:1.2;color:white;margin:8px 0 16px;font-size:22px}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) h2{font-size:clamp(24px,4vw,36px)}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) p{max-width:74ch;margin:12px 0}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) small{letter-spacing:.09em;color:#ffcb77;font-weight:700}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) strong,:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) summary{color:#74e6d5;font-weight:650}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) summary{cursor:pointer;padding:9px 0}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) .buttons{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) button{font-weight:600;color:white;border:1px solid #49617c;border-radius:10px;padding:9px 12px;background:#1b2c44}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) button:hover,:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) button:focus-visible{outline:2px solid #ffc369}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) button[aria-pressed=true],:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) .action{background:#7de7d5;color:#08212b}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) table{width:100%;max-width:460px;text-align:center;margin:15px 0;font-variant-numeric:tabular-nums}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) td,:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) th{padding:7px;border:1px solid #3c516a}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) th{background:#1a3148}:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) td.same{background:#f7c56d;color:#142033;font-weight:bold}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) output,:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) .note{display:block;background:#081426;border-radius:12px;padding:14px;margin:10px 0;color:#c6f8ef}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) output:empty{display:none}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) .diagram{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:center}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) svg{width:100%;max-width:470px}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) .track{background:#33435a;border-radius:5px;height:10px;overflow:hidden;margin:6px 0 14px}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) .track i{display:block;height:100%;background:#74e6d5}
-@media(max-width:760px){:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6) .diagram{grid-template-columns:1fr}}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7){max-width:930px;margin:auto;color:#d7e4f6;font:15px/1.68 system-ui;overflow-wrap:anywhere}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) article{padding:clamp(14px,3vw,28px);background:#101c30;border:1px solid #293d57;border-radius:18px;margin-bottom:18px}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) h2,:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) h3{font-weight:750;line-height:1.2;color:white;margin:8px 0 16px;font-size:22px}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) h2{font-size:clamp(24px,4vw,36px)}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) p{max-width:74ch;margin:12px 0}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) small{letter-spacing:.09em;color:#ffcb77;font-weight:700}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) strong,:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) summary{color:#74e6d5;font-weight:650}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) summary{cursor:pointer;padding:9px 0}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) .buttons{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) button{font-weight:600;color:white;border:1px solid #49617c;border-radius:10px;padding:9px 12px;background:#1b2c44}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) button:hover,:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) button:focus-visible{outline:2px solid #ffc369}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) button[aria-pressed=true],:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) .action{background:#7de7d5;color:#08212b}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) table{width:100%;max-width:460px;text-align:center;margin:15px 0;font-variant-numeric:tabular-nums}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) td,:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) th{padding:7px;border:1px solid #3c516a}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) th{background:#1a3148}:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) td.same{background:#f7c56d;color:#142033;font-weight:bold}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) output,:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) .note{display:block;background:#081426;border-radius:12px;padding:14px;margin:10px 0;color:#c6f8ef}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) output:empty{display:none}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) .diagram{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:center}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) svg{width:100%;max-width:470px}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) .track{background:#33435a;border-radius:5px;height:10px;overflow:hidden;margin:6px 0 14px}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) .track i{display:block;height:100%;background:#74e6d5}
+@media(max-width:760px){:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7) .diagram{grid-template-columns:1fr}}
 </style>
 <div id="eventlesson">
 <article>
@@ -2778,6 +2779,7 @@ group('parts3','partsout3',['4% is the rate of defects given A. What do you know
 <details><summary>When should I choose a different model?</summary>A fair die has a discrete uniform distribution because each face has probability 1/6. For a fixed number of draws without replacement from a finite urn, count blue balls with the hypergeometric distribution. The changing fraction of blue balls breaks the independent fixed-p assumption.</details>
 <p>Before the quiz, explain what is fixed in each experiment. Is it the number of trials, the first success you are waiting for, or the time window?</p>
 <button class="action" onclick="switchProbTab('prob-quiz');startProbQuiz(6)">Take the Week 6 quiz →</button>
+<button class="action" onclick="switchProbTab('sampling')">Continue to Week 7 →</button>
 </article></div>
 <script>
 (()=>{
@@ -2869,6 +2871,170 @@ group('time',i=>{
  $('arrive').textContent='Mean = variance = 3 × '+h+' = '+l+'. Chance of zero messages = '+pct(Math.exp(-l))+'.';
 });$('time').children[1].click();
 group('daily',['That is the expected number of wins. Consider the chance of zero wins.','That is the chance of losing every day. Take its complement.','Correct. One minus the probability of 1,460 losses gives about 51.82%.']);
+})();
+</script>
+</section>
+<section id="prob-tab-content-sampling" class="prob-tab-content hidden">
+<style>
+#lab7 canvas{width:100%;max-width:410px;touch-action:pan-y;cursor:grab}
+#lab7 .stageV{padding:6px 10px 14px}
+#lab7 .controlsV{margin-top:12px}
+#lab7 button:disabled{opacity:.42}
+#lab7 #draw7{background:#ffcc7b;color:#10203a}
+#lab7 .track7{display:flex;gap:8px;margin:14px 0}
+#lab7 .track7 b{flex:1;border:1px dashed #68819e;text-align:center;padding:9px;border-radius:12px;font-size:14px}
+#sampling7 input{display:block;width:100%;accent-color:#79ebda;margin:14px 0}
+#sampling7 svg{display:block;width:100%;max-width:540px;margin:12px auto;background:#0c172c;border-radius:16px}
+#sampling7 svg text{font:13px system-ui;fill:#dce7ff}
+#sampling7 .meter7{height:14px;background:#263752;border-radius:9px;margin:6px 0 14px;overflow:hidden}
+#sampling7 .meter7 i{display:block;height:100%;background:#73ead3;transition:width .4s}
+@media(prefers-reduced-motion:reduce){#sampling7 .meter7 i{transition:none}}
+</style>
+<div class="vlab" id="lab7">
+<div class="layoutV">
+<div class="copyV">
+<div class="tagV">WEEK 07 / SAMPLING</div>
+<h2>Does the first draw change the next?</h2>
+<p>Three red balls, two blue. Every ball is equally likely. Draw once, predict the chance of red, then switch the rule before drawing again.</p>
+<div class="controlsV" id="rule7"><button>Keep out</button><button>Put back</button></div>
+<div class="track7"><b id="first7">1 · ?</b><b id="second7">2 · ?</b></div>
+<div class="controlsV"><button id="draw7">Draw one</button><button id="reset7">Start over</button></div>
+<div class="controlsV"><button id="red7">Try a red first</button></div>
+</div>
+<div class="stageV"><canvas id="jar7" width="840" height="680" role="img" aria-label="Rotating glass urn with numbered red and blue balls"></canvas>
+<div class="labelV" id="stock7"></div><button id="turn7">↻ Rotate urn</button></div></div>
+<div class="answerV" aria-live="polite"><b id="fraction7" class="numberV"></b><span id="why7"></span></div>
+</div>
+<div id="sampling7" class="space-y-5">
+<article>
+<small>01 · TWO DRAWS</small><h3>What is the chance of two reds?</h3>
+<p>Try a red first to explore a known outcome. This demonstration fixes the first color. To calculate the chance of the whole path from the start, include the chance of drawing that first red.</p>
+<b>Keep out · 3/5 × 2/4 = 30%</b><div class="meter7"><i style="width:30%"></i></div>
+<b>Put back · 3/5 × 3/5 = 36%</b><div class="meter7"><i style="width:36%;background:#ffc574"></i></div>
+<p>Putting the ball back and choosing independently restores the binomial model from Week 6. Without replacement the first draw changes what remains.</p>
+<details><summary>Count unordered samples with the hypergeometric model</summary>
+<p>There are C(5,2) = 10 equally likely pairs of distinct balls. C(3,2) = 3 pairs are both red. For exactly one red, choose one of three reds and one of two blues, giving 6/10. The last pair is blue–blue.</p>
+<p>From N balls including K reds, take n uniformly without replacement. For X reds, choose k reds and n − k others, then divide by all possible samples.</p>
+<div class="note">P(X = k) = C(K,k) × C(N − K,n − k) / C(N,n)</div></details>
+<p>You kept a blue ball out. How likely is red on the next draw?</p>
+<div class="buttons" id="blue7"><button>2/4</button><button>3/5</button><button>3/4</button></div><output aria-live="polite"></output>
+</article>
+<article><small>02 · HOMEWORK 7, QUESTION 2</small>
+<h3>Will the break last longer than 4½ minutes?</h3>
+<p>A TV break lasts between 4 and 6 minutes. Any two intervals of the same length inside this range are equally likely. Move the cutoff. The shaded area gives the chance of waiting longer.</p>
+<svg viewBox="0 0 360 134" role="img" aria-label="Uniform density from four to six minutes, shaded to the right of the cutoff">
+<path d="M30 103V33H330V103Z" fill="#304667" stroke="#97a9c5"/>
+<rect id="area7" y="33" height="70" fill="#62dcca"/>
+<path id="mark7" stroke="#ffcb72" stroke-width="3"/>
+<text x="30" y="22">Density = ½ per minute</text><text x="26" y="122">4</text><text x="176" y="122">5</text><text x="326" y="122">6</text></svg>
+<label for="cut7">Cutoff · <b id="minutes7"></b> minutes</label><input type="range" id="cut7" min="4" max="6" step=".1" value="4.5">
+<output id="uniform7" aria-live="polite"></output>
+<p>For a continuous uniform time on [a,b], the density is 1/(b − a) inside the interval. Multiply height by width to get probability. One exact time has zero width, so P(T = 5) = 0. The mean is (a + b)/2 and variance is (b − a)²/12.</p>
+<details><summary>What if four minutes have already passed?</summary>Every break reaches four minutes. Knowing this removes no area. The chance of ending before 5.5 minutes is (5.5 − 4)/2 = 75%. After five minutes, only one minute of possible times remains, so the chance of ending before 5.5 becomes 50%.</details>
+</article>
+<article><small>03 · RECITATION 7, QUESTION 1A</small>
+<h3>How long until the phone rings?</h3>
+<p>Calls arrive as a Poisson process at 45 per hour, or 0.75 per minute. No calls in four minutes means the first call takes longer than four minutes. One event links a count to a waiting time.</p>
+<svg viewBox="0 0 360 168" role="img" aria-label="Exponential survival curve. The point height gives the chance of waiting longer.">
+<path d="M36 18V140H336" fill="none" stroke="#7386a8"/>
+<path id="curve7" stroke="#70e6d1" fill="none" stroke-width="3"/>
+<path id="guide7" stroke="#ffc575" stroke-dasharray="4 3" fill="none"/>
+<circle id="dot7" r="5" fill="#ffc575"/>
+<text x="5" y="23">100%</text><text x="9" y="140">0%</text><text x="33" y="158">0</text><text x="180" y="158">4</text><text x="297" y="158">8 min</text><text x="141" y="29">Chance of still waiting</text></svg>
+<label for="delay7">Extra wait · <b id="duration7"></b> minutes</label><input id="delay7" type="range" min="0" max="8" step=".5" value="4">
+<div class="buttons" id="past7"><button>Start now</button><button>Already waited 3 min</button></div>
+<output id="exp7" aria-live="polite"></output>
+<p>Here the graph shows survival probability directly. Read its height. For an exponential wait with rate λ, P(T &gt; t) = exp(−λt) and the mean is 1/λ. At 0.75 calls per minute the average wait is 80 seconds.</p>
+<details><summary>Why does the curve stay the same after three minutes?</summary>Divide the chance of waiting beyond 3 + t by the chance of getting past 3. The common factor exp(−3λ) cancels, leaving exp(−λt). This memoryless property contrasts with the fixed upper limit of the TV break.</details>
+<p>Which measurement would you use for the chance of no calls over the next two minutes?</p>
+<div class="buttons" id="check7"><button>Area under this curve</button><button>Height at 2</button></div><output aria-live="polite"></output>
+<button class="action" onclick="switchProbTab('prob-quiz');startProbQuiz(7)">Take the Week 7 quiz →</button>
+</article></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id+'7'),canvas=$('jar'),c=canvas.getContext('2d'),all=[1,2,3,4,5],reduced=matchMedia('(prefers-reduced-motion: reduce)');
+c.scale(2,2);
+let angle=.2,replace=false,draws=[],frame=0,busy=false,past=0;
+function ring(y){
+ c.beginPath();c.ellipse(210,y,126,34,0,0,Math.PI*2);c.strokeStyle='#b2eaff99';c.lineWidth=2;c.stroke();
+}
+function ball(id,x,y,r){
+ const g=c.createRadialGradient(x-r*.38,y-r*.45,1,x,y,r);
+ (id<=3?['#fff0d9','#ff8b78','#dd374e','#680f35']:['#edffff','#60d7ff','#2762ce','#122c77']).forEach((v,i)=>g.addColorStop([0,.24,.72,1][i],v));
+ c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill();
+ c.fillStyle='#fff';c.font='bold '+r*.67+'px system-ui';c.textAlign='center';c.fillText(id,x,y+r*.24);
+}
+const pool=()=>all.filter(id=>replace||!draws.includes(id));
+function position(id){
+ const a=angle+id*2*Math.PI/5,z=76*Math.sin(a),s=680/(680-z);
+ return {x:210+76*Math.cos(a)*s,y:226+z*.34,r:38*s,z};
+}
+function paint(fly=0,t=0){
+ c.clearRect(0,0,420,340);
+ c.fillStyle='#0005';c.beginPath();c.ellipse(210,291,139,36,0,0,7);c.fill();
+ const g=c.createLinearGradient(84,0,336,0);
+ ['#9be7fc52','#b2dfff12','#578bb82b','#bcf6ff42'].forEach((v,i)=>g.addColorStop(i/3,v));
+ c.fillStyle=g;c.beginPath();c.moveTo(84,100);c.bezierCurveTo(84,55,336,55,336,100);c.lineTo(336,267);c.bezierCurveTo(336,312,84,312,84,267);c.closePath();c.fill();c.strokeStyle='#86b3d4';c.stroke();ring(267);
+ pool().filter(id=>id!==fly).map(id=>({id,...position(id)})).sort((a,b)=>a.z-b.z).forEach(o=>ball(o.id,o.x,o.y,o.r));
+ ring(100);ring(107);c.fillStyle='#ffffff32';c.fillRect(97,116,7,152);c.fillRect(111,123,3,142);
+ if(fly){
+ const o=position(fly),u=replace?Math.sin(Math.PI*t):t;
+ const f=Math.min(1,u*1.55),out=Math.max(0,(u-.65)/.35);
+ ball(fly,o.x+(210-o.x)*f+169*out,o.y+(39-o.y)*f+104*out*out,o.r-8*u);
+ }
+}
+function render(){
+ const stock=pool(),red=stock.filter(i=>i<=3).length;
+ $('stock').textContent=red+' red · '+(stock.length-red)+' blue · Drag to rotate';
+ ['first','second'].forEach((k,i)=>{const n=draws[i];$(k).textContent=(i+1)+' · '+(n?(n<=3?'Red ':'Blue ')+n:'?');$(k).style.color=n?n<=3?'#ffa095':'#8adbff':'white'});
+ [...$('rule').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(replace))));
+ $('draw').disabled=busy||draws.length===2;
+ $('fraction').textContent=red+' / '+stock.length;
+ $('why').textContent='Chance of red on the next draw. '+(!draws.length?'Choose a rule and draw.':replace?'Every ball goes back. The mix stays the same.':draws.length+' kept out. Count the remaining reds and divide by all remaining balls.');
+ $('draw').textContent=draws.length===2?'Pair complete':draws.length?'Draw second':'Draw one';
+ paint();
+}
+function stop(){cancelAnimationFrame(frame);busy=false}
+function draw(forced){
+ if(busy||draws.length>=2)return;
+ const a=pool(),id=forced||a[Math.floor(Math.random()*a.length)],start=performance.now();
+ busy=true;$('draw').disabled=true;
+ function tick(now){
+ const t=reduced.matches?1:Math.min(1,Math.max(0,(now-start)/1150));
+ if(t<1){paint(id,t);frame=requestAnimationFrame(tick)}
+ else{draws.push(id);busy=false;render()}
+ }
+ frame=requestAnimationFrame(tick);
+}
+$('draw').onclick=()=>draw();
+$('red').onclick=()=>{stop();draws=[];render();draw(1)};
+$('reset').onclick=()=>{stop();draws=[];render()};
+[...$('rule').children].forEach((b,i)=>b.onclick=()=>{if(replace===!!i)return;stop();replace=!!i;draws=draws.slice(0,1);render()});
+let drag=null;
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=e.clientX};
+canvas.onpointermove=e=>{if(drag!==null&&!busy){angle+=(e.clientX-drag)/70;drag=e.clientX;paint()}};
+canvas.onlostpointercapture=()=>drag=null;
+$('turn').onclick=()=>{if(!busy){angle+=2*Math.PI/5;paint()}};
+render();
+function group(id,fn){[...$(id).children].forEach((b,i)=>b.onclick=()=>{
+ [...$(id).children].forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
+ if(Array.isArray(fn))$(id).nextElementSibling.textContent=fn[i];else fn(i);
+})}
+group('blue',['You removed blue. All three reds remain.','Five was the original total. One ball is outside.','Correct. Three reds remain among four balls.']);
+$('cut').oninput=()=>{
+ const t=+$('cut').value,x=30+(t-4)*150;
+ $('minutes').textContent=t.toFixed(1);$('area').setAttribute('x',x);$('area').setAttribute('width',330-x);$('mark').setAttribute('d','M'+x+' 32v73');
+ $('uniform').textContent='P(T > '+t+') = '+(6-t).toFixed(1)+' / 2 = '+Math.round((6-t)*50)+'%';
+};$('cut').oninput();
+const y=t=>140-122*Math.exp(-.75*t);
+$('curve').setAttribute('d',Array.from({length:161},(_,i)=>(i?'L':'M')+(36+300*i/160)+' '+y(i/20)).join(''));
+$('delay').oninput=()=>{
+ const t=+$('delay').value,x=36+37.5*t;
+ $('duration').textContent=t;$('dot').setAttribute('cx',x);$('dot').setAttribute('cy',y(t));$('guide').setAttribute('d','M36 '+y(t)+'H'+x+'V140');
+ $('exp').textContent=(past?'P(T > '+(3+t)+' | T > 3)':'P(T > '+t+')')+' = exp(−0.75 × '+t+') ≈ '+(100*Math.exp(-.75*t)).toFixed(2)+'%. '+(past?'Only the extra time matters.':'Start the clock on arrival.');
+};
+group('past',i=>{past=i;$('delay').oninput()});$('past').firstElementChild.click();
+group('check',['Area applies to a density. This curve already gives the probability of still waiting.','Correct. At two minutes the height is exp(−1.5), about 22.31%.']);
 })();
 </script>
 </section>
@@ -3004,7 +3170,7 @@ group('daily',['That is the expected number of wins. Consider the chance of zero
                                         <div class="flex items-center gap-4"><span class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-400 font-extrabold text-sm flex items-center justify-center shrink-0">07</span><div><h3 class="font-bold text-slate-100 text-sm">Discrete &amp; Continuous Distributions</h3><div class="flex flex-wrap gap-1.5 mt-1"><span class="text-[10px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-full">Hypergeometric</span><span class="text-[10px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-full">Uniform</span><span class="text-[10px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-full">Exponential</span></div></div></div>
                                         <svg class="week-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                                     </button>
-                                    <div class="prob-week-body"><div class="px-5 pb-5 border-t border-slate-800/60"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4"><div><h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-3">Key Concepts</h4><ul class="space-y-2 text-xs text-slate-300"><li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">▸</span><strong>Hypergeometric(N,K,n):</strong> $P(X=k)=\frac{\binom{K}{k}\binom{N-K}{n-k}}{\binom{N}{n}}$ (without replacement)</li><li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">▸</span><strong>Uniform(a,b):</strong> $f(x)=\frac{1}{b-a}$, $E[X]=\frac{a+b}{2}$, $\text{Var}=\frac{(b-a)^2}{12}$</li><li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">▸</span><strong>Exponential(λ):</strong> $f(x)=\lambda e^{-\lambda x}$, memoryless, $E[X]=1/\lambda$</li></ul></div><div><h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-3">Infographic</h4><img src="assets/images/prob_wk7_distributions.jpg" alt="Mixed Distributions" class="rounded-xl border border-slate-700 cursor-pointer hover:border-amber-500 transition-all object-cover w-full h-48" onclick="openLightbox(this.src, 'Hypergeometric &amp; Continuous Distributions')" onerror="this.style.display='none'"></div></div></div></div>
+                                    <div class="prob-week-body"><div class="px-5 pb-5 border-t border-slate-800/60"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4"><div><button class="text-amber-300 font-bold mb-4" onclick="switchProbTab('sampling')">Open Week 7 lesson →</button><h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-3">Key Concepts</h4><ul class="space-y-2 text-xs text-slate-300"><li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">▸</span><strong>Hypergeometric(N,K,n):</strong> $P(X=k)=\frac{\binom{K}{k}\binom{N-K}{n-k}}{\binom{N}{n}}$ (without replacement)</li><li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">▸</span><strong>Uniform(a,b):</strong> $f(x)=\frac{1}{b-a}$, $E[X]=\frac{a+b}{2}$, $\text{Var}=\frac{(b-a)^2}{12}$</li><li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">▸</span><strong>Exponential(λ):</strong> $f(x)=\lambda e^{-\lambda x}$, memoryless, $E[X]=1/\lambda$</li></ul></div><div><h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-3">Infographic</h4><img src="assets/images/prob_wk7_distributions.jpg" alt="Mixed Distributions" class="rounded-xl border border-slate-700 cursor-pointer hover:border-amber-500 transition-all object-cover w-full h-48" onclick="openLightbox(this.src, 'Hypergeometric &amp; Continuous Distributions')" onerror="this.style.display='none'"></div></div></div></div>
                                 </div>
                                 <!-- WK 8 -->
                                 <div class="bg-slate-900 border border-rose-800/40 rounded-2xl overflow-hidden">
@@ -5582,6 +5748,7 @@ Instructions: Offer a hint first for homework. Give a worked solution when reque
             if(location.hash==='#week4'){switchCourse('prob');switchProbTab('independence')}
             if(location.hash==='#week5'){switchCourse('prob');switchProbTab('discrete')}
             if(location.hash==='#week6'){switchCourse('prob');switchProbTab('distributions')}
+            if(location.hash==='#week7'){switchCourse('prob');switchProbTab('sampling')}
             neutralizeGoogleTranslateHighlights();
         }
     </script>

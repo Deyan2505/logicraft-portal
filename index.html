@@ -5394,6 +5394,7 @@ Instructions: Offer a hint first for homework. Give a worked solution when reque
             calcCombinatorics();
             // switchProbTab, toggleProbWeek, quiz, AI — defined globally below
             if(location.hash==='#combinatorics'){switchCourse('prob');switchProbTab('combinatorics');document.getElementById('countlab').scrollIntoView()}
+            if(location.hash==='#week1'){switchCourse('prob');switchProbTab('combinatorics')}
             if(location.hash==='#week2'){switchCourse('prob');switchProbTab('events')}
             if(location.hash==='#week3'){switchCourse('prob');switchProbTab('conditional')}
             if(location.hash==='#week4'){switchCourse('prob');switchProbTab('independence')}
@@ -5401,5 +5402,128 @@ Instructions: Offer a hint first for homework. Give a worked solution when reque
             neutralizeGoogleTranslateHighlights();
         }
     </script>
+<style>
+.vlab{--mint:#73f4d6;--gold:#ffca73;max-width:980px;margin:0 auto 24px;background:linear-gradient(120deg,#121f37,#131934);border:1px solid #354762;border-radius:24px;overflow:hidden;color:#ebf4ff;container-type:inline-size}
+.vlab .layoutV{display:grid;grid-template-columns:1fr 1.06fr;align-items:center}
+.vlab .copyV{padding:clamp(18px,3cqw,34px)}
+.vlab .tagV{font:bold 11px monospace;letter-spacing:.12em;color:var(--mint)}
+.vlab h2{font-size:clamp(24px,3.6cqw,36px);font-weight:800;letter-spacing:-.025em;line-height:1.13;margin:14px 0}
+.vlab p{font-size:15px;line-height:1.5;color:#c3d2eb}
+.vlab .controlsV{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 0}
+.vlab button{padding:9px 13px;border-radius:12px;font-size:14px;font-weight:650;border:1px solid #536384;background:#1b2945;color:white;min-height:42px}
+.vlab button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#08212b}
+.vlab button:focus-visible,.vlab button:hover{outline:2px solid var(--gold);outline-offset:2px}
+.vlab .stageV{background:radial-gradient(ellipse at 50% 48%,#24446a85,transparent 70%),radial-gradient(#41507277 1px,transparent 1px) 0 0/19px 19px,#0b152b;display:grid;align-content:center;justify-items:center;align-self:stretch;padding:18px 10px;min-height:248px}
+.vlab .answerV{display:flex;align-items:center;gap:20px;padding:17px 4%;border-top:1px solid #354762;background:#0c192d}
+.vlab .numberV{color:var(--gold);font-size:26px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.vlab .answerV span{font-size:15px;line-height:1.5}
+.vlab .boardV{position:relative;width:260px;height:200px}
+.vlab .pairV{position:absolute;display:flex;gap:5px;transition:transform .62s ease,opacity .45s}
+.vlab .pieceV{width:46px;height:49px;display:grid;place-items:center;font-size:22px;font-weight:900;color:#10213e;border-radius:10px;border:1px solid #ffffff99;box-shadow:inset 0 -5px #0002,0 6px 10px #0004}
+.vlab .coinV{border-radius:50%;height:46px;background:radial-gradient(circle at 35% 24%,#fff3bf,#ffbd49 72%);border:3px double #925b24}
+.vlab .tailsV{background:linear-gradient(135deg,#f2f5ff,#859cc4);border-color:#526584}
+.vlab svg{width:100%;max-width:365px}
+.vlab svg g{transition:opacity .35s,transform .5s;transform-box:fill-box;transform-origin:center}
+.vlab .rollV{display:flex;align-items:center;justify-content:center;gap:32px;height:90px;perspective:620px}
+.vlab .cubeV{width:50px;height:50px;position:relative;transform-style:preserve-3d;transition:transform .82s cubic-bezier(.18,.76,.28,1)}
+.vlab .faceV{position:absolute;inset:0;border-radius:6px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:5px;background:linear-gradient(145deg,#fff,#8cf5dd);box-shadow:inset 0 0 0 1px #0002,inset 0 -4px 6px #0002;backface-visibility:hidden}
+.vlab .cubeV+ .cubeV .faceV{background:linear-gradient(145deg,#fff2d6,#ffb449)}
+.vlab .faceV i{width:9px;height:9px;background:#112039;border-radius:50%;place-self:center}
+.vlab .matrixV{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;width:min(100%,284px);margin:10px 0}
+.vlab .matrixV button{padding:0;min-height:29px;border-radius:6px;border-color:transparent;color:#a9bad6;font:600 13px monospace;transition:background .32s,color .32s,transform .32s}
+.vlab .matrixV .hitV{background:#68e4cd;color:#082438}
+.vlab .matrixV .missV{opacity:.34}
+.vlab .matrixV .pickV{outline:2px solid var(--gold);outline-offset:1px;transform:scale(1.04)}
+.vlab .labelV{font:13px monospace;color:#dce7ff;text-align:center}
+.vlab .rollBtnV{color:var(--gold);margin-top:10px}
+@container(max-width:680px){.vlab .layoutV{grid-template-columns:1fr}.vlab .answerV{display:grid;gap:4px}.vlab .stageV{min-height:0}.vlab .controlsV{margin-top:10px}.vlab .copyV{padding:16px}.vlab h2{margin:8px 0}.vlab .boardV{max-width:100%}}
+@media(prefers-reduced-motion:reduce){.vlab *{transition:none!important}}
+</style>
+<script>
+(()=>{
+const topics=[
+['combinatorics','Counting','Does order matter?','Pick two different letters from A, B and C. Watch what happens to AB and BA when you stop counting order.',['Order matters','Ignore order']],
+['events','Events','Which rolls belong to both sets?','Roll one fair die. A contains even numbers. B contains numbers greater than 3. Choose a rule to see which faces count.',['A','B','A or B','A and B']],
+['conditional','Conditional probability','Can a clue change the odds?','Toss a fair coin twice independently. Look for two heads. Change the clue and watch which pairs remain possible.',['No clue','At least one H','First toss H','Exactly one H']],
+['independence','Independence','Can you predict the second die?','Two dice are fair and independent. Teal cells have an odd second die and match the clue. Dim cells are ruled out. Compare the fractions.',['No clue','First odd','Sum odd','Both clues']],
+['discrete','Random variables','Why does 7 beat 12?','Roll two independent fair dice. Each cell is one equally likely pair. Choose a target, then tap any cell to see its two dice.',['Sum = 7','Sum = 12','Sum ≤ 7']]
+];
+const list=n=>Array.from({length:n},(_,i)=>i);
+const by=id=>document.getElementById(id);
+topics.forEach(([key,name,title,tip,options],w)=>{
+ const root=document.createElement('div');root.className='vlab';
+ by('prob-tab-content-'+key).prepend(root);
+ root.innerHTML='<div class="layoutV"><div class="copyV"><div class="tagV">WEEK 0'+(w+1)+' &nbsp; / &nbsp; '+name.toUpperCase()+'</div><h2>'+title+'</h2><p>'+tip+'</p><div class="controlsV">'+options.map(x=>'<button>'+x+'</button>').join('')+'</div></div><div class="stageV"></div></div><div class="answerV" aria-live="polite"><b class="numberV"></b><span></span></div>';
+ const stage=root.querySelector('.stageV'),buttons=[...root.querySelectorAll('button')];
+ function say(value,why){root.querySelector('.numberV').textContent=value;root.querySelector('.answerV span').textContent=why}
+ let update;
+ if(w===0||w===2){
+ const coin=w===2, pairs=coin?['HH','HT','TH','TT']:['AB','BA','AC','CA','BC','CB'];
+ stage.innerHTML='<div class="boardV">'+pairs.map(p=>'<div class="pairV">'+[...p].map(c=>'<b class="pieceV '+(coin?'coinV '+(c==='T'?'tailsV':''):'')+'" style="'+(coin?'':'background:'+({A:'#70eed6',B:'#ffcb79',C:'#c0afff'})[c])+'">'+c+'</b>').join('')+'</div>').join('')+'</div>';
+ update=i=>{
+ const allowed=['1111','1110','1100','0110'][i];
+ stage.querySelectorAll('.pairV').forEach((el,j)=>{
+ const live=!coin||allowed[j]==='1',merge=!coin&&i===1;
+ const x=merge?80:15+132*(j%2),y=coin?29+94*Math.floor(j/2):8+67*Math.floor(j/2);
+ el.style.transform='translate('+x+'px,'+y+'px) rotateY('+(live?0:65)+'deg) scale('+(live?1:.76)+')';
+ el.style.opacity=merge&&j%2?0:live?1:.18;
+ el.setAttribute('aria-hidden',String(!live||!!(merge&&j%2)));
+ el.style.filter=coin&&j===0&&live?'drop-shadow(0 0 10px #ffe28466)':'none';
+ });
+ if(coin)say(['1 / 4','1 / 3','1 / 2','0 / 2'][i],['Only HH wins among four equally likely pairs.','TT disappears. HH is one of the three remaining pairs.','HH and HT remain. The second toss decides.','HT and TH remain. Both have exactly one head, so HH is impossible.'][i]);
+ else say(i?'3 groups':'6 orders',i?'Each pair of reversals merges into one group. Divide 6 by 2.':'Three choices for the first letter leave two for the second. Multiply 3 × 2.');
+ };
+ }else if(w===1){
+ stage.innerHTML='<svg viewBox="0 0 340 236" role="img" aria-label="Even rolls and rolls above three overlap at four and six"><circle cx="114" cy="112" r="91" fill="#39e0bf33" stroke="#6eead1" stroke-width="2"/><circle cx="226" cy="112" r="91" fill="#9983ff33" stroke="#b5a0ff" stroke-width="2"/><g fill="white" font-size="14" text-anchor="middle"><text x="96" y="50">A · even</text><text x="244" y="50">B · above 3</text></g>'+[[30,209],[87,113],[310,209],[170,86],[253,113],[170,139]].map(([x,y],j)=>'<g class="dotV"><circle cx="'+x+'" cy="'+y+'" r="20" fill="#ffca73"/><text x="'+x+'" y="'+(y+6)+'" font-size="18" font-weight="bold" text-anchor="middle" fill="#12213a">'+(j+1)+'</text></g>').join('')+'</svg>';
+ update=i=>{
+ const sets=['246','456','2456','46'];
+ stage.querySelectorAll('.dotV').forEach((g,j)=>{const hit=sets[i].includes(j+1);g.style.opacity=hit?1:.26;g.style.transform='scale('+(hit?1:.76)+')'});
+ say(sets[i].length+' / 6',['2, 4 and 6 are even.','4, 5 and 6 exceed 3.','Count 2, 4, 5 and 6 once each. Adding both circles would count 4 and 6 twice.','Only 4 and 6 pass both tests. They sit in the overlap.'][i]);
+ };
+ }else{
+ const faces=['rotateY(0deg)','rotateY(90deg)','rotateX(90deg)','rotateX(-90deg)','rotateY(-90deg)','rotateY(180deg)'];
+ const cube='<div class="cubeV">'+['5','19','159','1379','13579','134679'].map((dots,j)=>'<div class="faceV" style="transform:'+faces[j]+' translateZ(25px)">'+[...dots].map(d=>'<i style="grid-area:'+(1+Math.floor((d-1)/3))+'/'+(1+(d-1)%3)+'"></i>').join('')+'</div>').join('')+'</div>';
+ stage.innerHTML='<div class="rollV" aria-hidden="true">'+cube+cube+'</div><div class="labelV" aria-live="polite"></div><div class="matrixV"></div><div class="labelV">First die ↓ &nbsp; Second die →</div><button class="rollBtnV">↻ Roll both dice</button>';
+ const grid=stage.querySelector('.matrixV'),label=stage.querySelector('.labelV');
+ let turn=0;
+ const cells=list(36).map(j=>{
+ const a=1+Math.floor(j/6),b=1+j%6,el=document.createElement('button');
+ el.textContent=w===4?a+b:a+','+b;
+ el.onclick=()=>select(j);grid.append(el);return el;
+ });
+ function select(j){
+ const a=1+Math.floor(j/6),b=1+j%6;
+ cells.forEach((el,k)=>el.classList.toggle('pickV',k===j));
+ stage.querySelectorAll('.cubeV').forEach((el,k)=>{
+ const n=(k?b:a)-1;
+ el.style.transform='rotateX(-14deg) rotateY('+(turn*360-19)+'deg) rotateX('+[0,0,-90,90,0,0][n]+'deg) rotateY('+[0,-90,0,0,90,180][n]+'deg)';
+ });
+ turn++;
+ label.textContent=a+' + '+b+' = '+(a+b)+' · '+(cells[j].classList.contains('missV')?'Ruled out':cells[j].classList.contains('hitV')?'Match':'No match');
+ }
+ stage.querySelector('.rollBtnV').onclick=()=>select(Math.floor(Math.random()*36));
+ update=i=>{
+ let hits=0,total=0;
+ cells.forEach((el,j)=>{
+ const a=1+Math.floor(j/6),b=1+j%6,s=a+b;
+ const valid=w===4||[true,a%2,s%2,a%2&&s%2][i];
+ const hit=!!valid&&(w===4?[s===7,s===12,s<=7][i]:b%2===1);
+ total+=Number(valid);hits+=Number(hit);
+ el.classList.toggle('hitV',hit);el.classList.toggle('missV',!valid);
+ el.setAttribute('aria-label','Dice '+a+' and '+b+', sum '+s+', '+(!valid?'ruled out':hit?'match':'no match'));
+ });
+ select(w===4?[15,35,7][i]:[14,14,9,15][i]);
+ say(hits+' / '+total,w===4?['Each first die has one partner that makes 7. Follow the diagonal.','Only two sixes make 12. That makes 7 six times as likely as 12.','Keep the diagonal and every smaller sum. The six rows contribute 6 + 5 + 4 + 3 + 2 + 1.'][i]:['Three of six columns have odd second dice.','Half the rows disappear. Half of the remaining cells still qualify.','Opposite parities make an odd sum. Half of the remaining pairs have an odd second die.','An odd first die needs an even partner for an odd sum. No odd second die survives.'][i]);
+ };
+ }
+ buttons.forEach((btn,i)=>btn.onclick=()=>{
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));update(i);
+ if(w===2||w===3)by(w===2?'clues3':'dice4').querySelectorAll('button')[i].click();
+ if(w===4){by('cut5').value=i===1?12:7;by('mode5').querySelectorAll('button')[Number(i===2)].click()}
+ });
+ buttons[0].click();
+});
+})();
+</script>
 </body>
 </html>

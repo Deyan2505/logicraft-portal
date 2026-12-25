@@ -1841,6 +1841,7 @@
 <button onclick="switchProbTab('distributions')" id="prob-tab-btn-distributions" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 6 · Discrete Distributions</button>
 <button onclick="switchProbTab('sampling')" id="prob-tab-btn-sampling" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 7 · Sampling &amp; Waiting Times</button>
 <button onclick="switchProbTab('normal')" id="prob-tab-btn-normal" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 8 · Normal Distribution</button>
+<button onclick="switchProbTab('joint')" id="prob-tab-btn-joint" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 9 · Joint Probability</button>
                         <div class="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-3 mt-6 mb-2">📅 Course Content</div>
                         <button onclick="switchProbTab('prob-weekly')" id="prob-tab-btn-prob-weekly" class="prob-tab-btn flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
@@ -2267,28 +2268,28 @@
                         <!-- MODULE: WEEKLY HUB -->
 <section id="prob-tab-content-events" class="prob-tab-content hidden">
 <style>
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8){max-width:930px;margin:auto;color:#d7e4f6;font:15px/1.68 system-ui;overflow-wrap:anywhere}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) article{padding:clamp(14px,3vw,28px);background:#101c30;border:1px solid #293d57;border-radius:18px;margin-bottom:18px}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) h2,:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) h3{font-weight:750;line-height:1.2;color:white;margin:8px 0 16px;font-size:22px}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) h2{font-size:clamp(24px,4vw,36px)}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) p{max-width:74ch;margin:12px 0}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) small{letter-spacing:.09em;color:#ffcb77;font-weight:700}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) strong,:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) summary{color:#74e6d5;font-weight:650}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) summary{cursor:pointer;padding:9px 0}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) .buttons{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) button{font-weight:600;color:white;border:1px solid #49617c;border-radius:10px;padding:9px 12px;background:#1b2c44}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) button:hover,:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) button:focus-visible{outline:2px solid #ffc369}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) button[aria-pressed=true],:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) .action{background:#7de7d5;color:#08212b}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) table{width:100%;max-width:460px;text-align:center;margin:15px 0;font-variant-numeric:tabular-nums}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) td,:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) th{padding:7px;border:1px solid #3c516a}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) th{background:#1a3148}:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) td.same{background:#f7c56d;color:#142033;font-weight:bold}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) output,:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) .note{display:block;background:#081426;border-radius:12px;padding:14px;margin:10px 0;color:#c6f8ef}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) output:empty{display:none}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) .diagram{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:center}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) svg{width:100%;max-width:470px}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) .track{background:#33435a;border-radius:5px;height:10px;overflow:hidden;margin:6px 0 14px}
-:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) .track i{display:block;height:100%;background:#74e6d5}
-@media(max-width:760px){:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8) .diagram{grid-template-columns:1fr}}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8,#joint9){max-width:930px;margin:auto;color:#d7e4f6;font:15px/1.68 system-ui;overflow-wrap:anywhere}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8,#joint9) article{padding:clamp(14px,3vw,28px);background:#101c30;border:1px solid #293d57;border-radius:18px;margin-bottom:18px}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8,#joint9) h2,:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8,#joint9) h3{font-weight:750;line-height:1.2;color:white;margin:8px 0 16px;font-size:22px}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8,#joint9) h2{font-size:clamp(24px,4vw,36px)}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8,#joint9) p{max-width:74ch;margin:12px 0}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8,#joint9) small{letter-spacing:.09em;color:#ffcb77;font-weight:700}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8,#joint9) strong,:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8,#joint9) summary{color:#74e6d5;font-weight:650}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8,#joint9) summary{cursor:pointer;padding:9px 0}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8,#joint9) .buttons{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8,#joint9) button{font-weight:600;color:white;border:1px solid #49617c;border-radius:10px;padding:9px 12px;background:#1b2c44}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8,#joint9) button:hover,:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8,#joint9) button:focus-visible{outline:2px solid #ffc369}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8,#joint9) button[aria-pressed=true],:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8,#joint9) .action{background:#7de7d5;color:#08212b}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8,#joint9) table{width:100%;max-width:460px;text-align:center;margin:15px 0;font-variant-numeric:tabular-nums}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8,#joint9) td,:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8,#joint9) th{padding:7px;border:1px solid #3c516a}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8,#joint9) th{background:#1a3148}:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8,#joint9) td.same{background:#f7c56d;color:#142033;font-weight:bold}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8,#joint9) output,:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8,#joint9) .note{display:block;background:#081426;border-radius:12px;padding:14px;margin:10px 0;color:#c6f8ef}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8,#joint9) output:empty{display:none}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8,#joint9) .diagram{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:center}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8,#joint9) svg{width:100%;max-width:470px}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8,#joint9) .track{background:#33435a;border-radius:5px;height:10px;overflow:hidden;margin:6px 0 14px}
+:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8,#joint9) .track i{display:block;height:100%;background:#74e6d5}
+@media(max-width:760px){:is(#eventlesson,#bayeslesson,#indlesson,#rv5,#dist6,#sampling7,#normal8,#joint9) .diagram{grid-template-columns:1fr}}
 </style>
 <div id="eventlesson">
 <article>
@@ -3388,6 +3389,7 @@ group('check',['Area applies to a density. This curve already gives the probabil
 <p>The upper tenth starts at the 90th percentile. Find z with Φ(z) = 0.90, giving z ≈ 1.282. Convert back to kilograms with x = μ + σz. The cutoff is 50 + √3 × 1.282 ≈ 52.22 kg.</p></details>
 <p>Before the quiz, explain why a single point has zero probability and why half the observations fall below μ.</p>
 <button class="action" onclick="switchProbTab('prob-quiz');startProbQuiz(8)">Take the Week 8 quiz →</button>
+<button class="action" onclick="switchProbTab('joint')">Continue to Week 9 →</button>
 </article></div>
 <script>
 (()=>{
@@ -3459,6 +3461,132 @@ group('check',['Area applies to a density. This curve already gives the probabil
  bind('weight',['This uses 3 as the standard deviation. Take the square root of the variance.','Correct. z = 1.5/√3 ≈ 0.866. The area to the left is about 80.68%.','That is the upper tail. The cutoff is above the mean, so more than half are below it.']);
  new ResizeObserver(()=>chart()).observe(el('bell'));
  window.normalLab8={pdf,phi,pct,get:()=>({m,s,x,band})};
+})();
+</script>
+</section>
+<section id="prob-tab-content-joint" class="prob-tab-content hidden">
+<style>
+#joint9 .grid9{overflow:auto;margin:14px 0}
+#joint9 .grid9 table{max-width:610px;margin:auto;font-variant-numeric:tabular-nums}
+#joint9 .grid9 :is(th,td){padding:5px;text-align:center}
+#joint9 .grid9 button{width:100%;padding:8px 3px;border-radius:7px}
+#joint9 .grid9 .lit9{background:#17524f;color:#fff}
+#joint9 .grid9 .pick9{background:#ffce81;color:#101827}
+#joint9 .grid9 th{color:#9ae7ef}
+#joint9 .facts9{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:9px;margin:12px 0}
+#joint9 .facts9 div{background:#091526;padding:12px;border-radius:12px}
+#joint9 .facts9 b{display:block;color:#ffce81;font-size:21px}
+#joint9 .path9{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+#joint9 .path9 b{padding:10px 16px;border-radius:10px;background:#223c59}
+@media(max-width:520px){#joint9 .grid9 :is(th,td){padding:2px;font-size:12px}}
+</style>
+<div id="joint9">
+<article>
+<small>WEEK 09 · TWO DISCRETE RANDOM VARIABLES</small>
+<h2>Can both teams win twice?</h2>
+<p>Two teams play each other twice. Each match ends in a win for A, a win for B or a draw. Count A’s wins as <strong>X</strong> and B’s wins as <strong>Y</strong>. One win each gives the pair (1, 1). Two wins each would require four matches.</p>
+<p>Assume independent matches. In each match A wins with probability 30%, B wins with 50% and the teams draw with 20%. Play a pair of matches, then find the result in the table.</p>
+<div class="buttons"><button id="play9">Play two matches</button><button id="split9">Show one win each</button></div>
+<div class="path9" id="path9" aria-live="polite"></div>
+<div id="mount9"></div>
+<div class="buttons" id="cases9"><button>Football</button><button>Two urns</button><button>Coin race</button><button>Cars</button></div>
+<p id="story9"></p>
+<div class="buttons" id="modes9"><button>Pair</button><button>Row</button><button>Column</button><button>Given X</button><button>At most</button></div>
+<div class="grid9" id="table9"></div>
+<output id="read9" aria-live="polite"></output>
+<p>Pick any cell. The gold cell marks your choice. Teal marks other cells included in the calculation. Each row fixes X and each column fixes Y. The table always shows the original probabilities as decimals rounded to four places.</p>
+<details open><summary>Why is one win each 30%?</summary>
+<p>There are two routes. A then B has probability 0.3 × 0.5 = 0.15. B then A adds another 0.15. These routes cannot happen together, so add them. Two draws give (0, 0) with probability 0.2² = 0.04.</p></details>
+</article>
+<article>
+<small>01 · HOMEWORK 9, QUESTION 1</small>
+<h3>Five ways to read one table</h3>
+<p>Start with Football and select (1, 1). Change the question without changing the matches.</p>
+<p><strong>Pair.</strong> The joint probability mass function p(x,y) = P(X = x, Y = y) gives one cell. Every cell is nonnegative. All cells together sum to 1. A missing cell is 1 minus the sum of the others.</p>
+<p><strong>Row or column.</strong> To find A’s chance of exactly one win, allow any result for B. Add the row to get pₓ(1) = 0.12 + 0.30 + 0 = 0.42. Adding a column gives pᵧ(y). These totals are called marginal probabilities.</p>
+<p><strong>Given X.</strong> If A won once, only the row totaling 0.42 remains. Divide the selected cell by its row total. P(Y = 1 | X = 1) = 0.30/0.42 = 5/7. Conditioning requires a positive row total.</p>
+<p><strong>At most.</strong> F(x,y) = P(X ≤ x, Y ≤ y). Add the rectangle from the first cell through the selected cell. F(1,1) = 0.04 + 0.20 + 0.12 + 0.30 = 0.66.</p>
+<details><summary>How do I get each cumulative distribution?</summary>
+<p>Include every column for Fₓ and every row for Fᵧ. For football, Fₓ at 0, 1 and 2 is 0.49, 0.91 and 1. Fᵧ is 0.25, 0.75 and 1. Between integers the probabilities stay fixed. Below the minimum they are zero. Select “At most” along the last column or row to check.</p></details>
+<p>Can the matches be independent while the two win counts are dependent?</p>
+<div class="buttons" id="dep9"><button>Yes</button><button>No</button></div><output aria-live="polite"></output>
+<details><summary>Test independence with an impossible pair</summary>Independence requires p(x,y) = pₓ(x)pᵧ(y) for every pair. Here p(2,2) = 0, yet 0.09 × 0.25 is positive. The match results are independent across time. The two teams compete for the same two wins.</details>
+</article>
+<article>
+<small>02 · EXPECTATION AND VARIANCE</small>
+<h3>What do the averages hide?</h3>
+<p>Choose an experiment. Compare the average of each count with its spread. A mean may fall between possible values.</p>
+<div class="buttons" id="momcase9"><button>Football</button><button>Two urns</button><button>Coin race</button><button>Cars</button></div>
+<div class="facts9" id="facts9"></div>
+<div id="mom9"></div>
+<p>For football, the row totals give E[X] = 0×0.49 + 1×0.42 + 2×0.09 = 0.60. Square each possible value first for the second moment E[X²] = 0.42 + 4×0.09 = 0.78. Thus Var(X) = E[X²] − E[X]² = 0.42.</p>
+<p><strong>Linearity</strong> works even when X and Y are dependent. E[aX + bY + c] = aE[X] + bE[Y] + c. A fixed shift leaves spread unchanged. Var(aX + c) = a² Var(X).</p>
+<details open><summary>Why can’t we always add variances?</summary>
+<p>Multiply x × y by its cell probability and sum over the table to find E[XY]. In football only (1,1) contributes, giving 0.30. Cov(X,Y) = E[XY] − E[X]E[Y] = 0.30 − 0.60 × 1 = −0.30.</p>
+<p>Var(X + Y) = Var(X) + Var(Y) + 2 Cov(X,Y). Here 0.42 + 0.50 − 0.60 = 0.32. A win for one team limits the other team’s wins. Ignoring that connection overstates the spread.</p></details>
+</article>
+<article>
+<small>03 · RECITATION 9, EXERCISE 3</small>
+<h3>Does zero covariance prove independence?</h3>
+<p>Choose an urn with equal probability. Urn 1 has one white and one black ball. Urn 2 has two of each. Draw two without replacement. X is the urn number and Y counts white balls.</p>
+<p>Urn 1 guarantees exactly one white. In urn 2, the six possible pairs give one black pair, four mixed pairs and one white pair. Multiply each conditional probability by ½ for the joint table.</p>
+<div class="buttons" id="urnpick9"><button>Urn 1</button><button>Urn 2</button></div>
+<div id="urnscene9"></div>
+<output id="urnread9" aria-live="polite"></output>
+<p>Both urns average one white draw. This gives E[XY] = 1.5 = E[X]E[Y], so covariance is zero. Yet two whites are impossible from urn 1 and possible from urn 2. The variables are dependent.</p>
+</article>
+<article>
+<small>04 · HOMEWORK 9, QUESTIONS 2 AND 3</small>
+<h3>Try a new setting</h3>
+<p><strong>Coin race.</strong> Toss a fair coin independently until heads or tails reaches three. X counts heads and Y counts tails. Why is (3, 1) more likely than (3, 0)?</p>
+<details><summary>Count paths that end at the right time</summary>
+<p>For (3, 1), the last toss must be heads. Put one tail in any of the first three places. The probability is 3/16. For (3, 0), only HHH works, giving 1/8. The (3, 2) case has six paths of probability 1/32 each. Reverse heads and tails for the other three cells.</p>
+<p>Either player wins half the time by symmetry. A pot of 24 gives an expected payout of 12 per player. Under a symmetric loss penalty of 12, neither side has an advantage. If the winner gets 24 and the loser pays 12, the mean net payoff is 6 each.</p></details>
+<p><strong>Cars.</strong> Each of two independent arrivals is white (0.4), black (0.3), red (0.2) or yellow (0.1). Count black cars as X and red cars as Y. Other colors together have probability 0.5. Select Cars in the first table above to see how the football model transfers.</p>
+<p>One snack per black car plus one extra gives X + 1 snacks. What is the mean?</p>
+<div class="buttons" id="snack9"><button>0.6</button><button>1.6</button><button>2.6</button></div><output aria-live="polite"></output>
+<details><summary>What if each black car earns four chips and each red car earns two crackers?</summary>Var(X) = 2×0.3×0.7 = 0.42 and Var(Y) = 2×0.2×0.8 = 0.32. Thus Var(4X) = 16×0.42 = 6.72 and Var(2Y) = 4×0.32 = 1.28.</details>
+<p>Before the quiz, explain the difference between a cell, a total and a conditional probability using the same pair of outcomes.</p>
+<button class="action" onclick="switchProbTab('prob-quiz');startProbQuiz(9)">Take the Week 9 quiz →</button>
+</article></div>
+<script>
+(()=>{
+ const el=k=>document.getElementById(k+'9'),sum=a=>a.reduce((u,v)=>u+v,0),fmt=v=>String(+v.toFixed(4)),pct=v=>(100*v).toFixed(2)+'%';
+ const cases=[
+ ['X = A wins · Y = B wins. Two independent matches.',0,[[4,20,25],[12,30,0],[9,0,0]],100],
+ ['X = urn number · Y = white balls in two draws without replacement. Choose either urn with equal probability.',1,[[0,6,0],[1,4,1]],12],
+ ['X = heads · Y = tails. Stop when one side reaches three on a fair coin.',0,[[0,0,0,2],[0,0,0,3],[0,0,0,3],[2,3,3,0]],16],
+ ['X = black cars · Y = red cars in two independent arrivals. Each car is black with probability 0.3 and red with 0.2.',0,[[25,20,4],[30,12,0],[9,0,0]],100]];
+ let kind=0,r=1,c=1,mode=0,urn=0;
+ function paint(){
+ el("path").style.display=kind?"none":"flex";
+ const [story,offset,counts,d]=cases[kind],p=counts.map(row=>row.map(v=>v/d)),rows=p.map(sum),cols=p[0].map((_,j)=>sum(p.map(row=>row[j])));
+ const active=(i,j)=>[i===r&&j===c,i===r,j===c,i===r,i<=r&&j<=c][mode];
+ const cell=p[r][c],rect=sum(p.slice(0,r+1).map(row=>sum(row.slice(0,c+1))));
+ const val=[cell,rows[r],cols[c],cell/rows[r],rect][mode],x=r+offset;
+ const msg=['P(X = '+x+', Y = '+c+')','P(X = '+x+') · add row','P(Y = '+c+') · add column','P(Y = '+c+' | X = '+x+') · '+fmt(cell)+' ÷ '+fmt(rows[r]),'P(X ≤ '+x+', Y ≤ '+c+')'][mode];
+ el('story').textContent=story;
+ el('read').textContent=msg+' ≈ '+pct(val);
+ el('table').innerHTML='<table><thead><tr><th>X ↓</th>'+cols.map((_,j)=>'<th>Y='+j+'</th>').join('')+'<th>Σ</th></tr></thead><tbody>'+p.map((row,i)=>'<tr><th>X='+(i+offset)+'</th>'+row.map((v,j)=>'<td><button data-i="'+i+'" data-j="'+j+'" aria-label="X '+(i+offset)+', Y '+j+', '+fmt(v)+'" class="'+(i===r&&j===c?'pick9':active(i,j)?'lit9':'')+'">'+fmt(v)+'</button></td>').join('')+'<th>'+fmt(rows[i])+'</th></tr>').join('')+'<tr><th>Σ</th>'+cols.map(v=>'<th>'+fmt(v)+'</th>').join('')+'<th>1</th></tr></tbody></table>';
+ el('table').querySelectorAll('button').forEach(b=>b.onclick=()=>{r=+b.dataset.i;c=+b.dataset.j;paint();el('table').querySelector('[data-i="'+r+'"][data-j="'+c+'"]').focus({preventScroll:true})});
+ const ex=sum(rows.map((v,i)=>v*(i+offset))),ey=sum(cols.map((v,j)=>v*j)),vx=sum(rows.map((v,i)=>v*(i+offset-ex)**2)),vy=sum(cols.map((v,j)=>v*(j-ey)**2)),xy=sum(p.map((row,i)=>sum(row.map((v,j)=>v*(i+offset)*j)))),cov=xy-ex*ey;
+ el('facts').innerHTML=Object.entries({'E[X]':ex,'E[Y]':ey,'Var(X)':vx,'Var(Y)':vy,'E[XY]':xy,'Cov(X,Y)':cov,'Var(X + Y)':vx+vy+2*cov}).map(([k,v])=>'<div>'+k+'<b>'+fmt(v)+'</b></div>').join('');
+ for(const k of ['cases','momcase','modes'])[...el(k).children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===(k==='modes'?mode:kind))));
+ window.jointData9={kind,mode,r,c,p,offset,rows,cols,active,val,msg,ex,ey,vx,vy,cov};
+ }
+ function set(i){kind=i;mode=0;r=[1,1,3,1][i];c=1;paint()}
+ for(const k of ['cases','momcase'])[...el(k).children].forEach((b,i)=>b.onclick=()=>set(i));
+ [...el('modes').children].forEach((b,i)=>b.onclick=()=>{mode=i;paint()});
+ function play(pair){
+ kind=mode=0;r=pair.filter(n=>n===0).length;c=pair.filter(n=>n===1).length;
+ el('path').innerHTML=pair.map(n=>'<b>'+['A wins','B wins','Draw'][n]+'</b>').join('')+'<b>→ ('+r+', '+c+')</b>';paint()
+ }
+ el('play').onclick=()=>play([0,1].map(()=>{const u=Math.random();return u<.3?0:u<.8?1:2}));
+ el('split').onclick=()=>play([0,1]);el('split').click();
+ [...el('urnpick').children].forEach((b,i)=>b.onclick=()=>{urn=i;[...el('urnpick').children].forEach((v,j)=>v.setAttribute('aria-pressed',String(j===i)));el('urnread').textContent=i?'Urn 2 · P(Y = 0, 1, 2 respectively) = 1/6, 4/6, 1/6.':'Urn 1 · P(Y = 0, 1, 2 respectively) = 0, 1, 0.'});
+ el('urnpick').firstElementChild.click();
+ for(const [k,answers] of Object.entries({dep:['Correct. Independent matches can still produce dependent win counts.','Try the pair (2,2). Can both teams win both matches?'],snack:['That counts only the black cars. Add the extra snack.','Correct. Two cars × 0.3 plus one extra gives 1.6.','Count the extra snack once for the entire day.']})){
+ [...el(k).children].forEach((b,i)=>b.onclick=()=>{el(k).nextElementSibling.textContent=answers[i]})}
 })();
 </script>
 </section>
@@ -3610,7 +3738,7 @@ group('check',['Area applies to a density. This curve already gives the probabil
                                         <div class="flex items-center gap-4"><span class="w-10 h-10 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-extrabold text-sm flex items-center justify-center shrink-0">09</span><div><h3 class="font-bold text-slate-100 text-sm">Expected Value, Variance &amp; 2D Discrete RV</h3><div class="flex flex-wrap gap-1.5 mt-1"><span class="text-[10px] bg-rose-500/10 text-rose-400 px-2 py-0.5 rounded-full">Moments</span><span class="text-[10px] bg-rose-500/10 text-rose-400 px-2 py-0.5 rounded-full">Joint PMF</span><span class="text-[10px] bg-rose-500/10 text-rose-400 px-2 py-0.5 rounded-full">Marginals</span></div></div></div>
                                         <svg class="week-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                                     </button>
-                                    <div class="prob-week-body"><div class="px-5 pb-5 border-t border-slate-800/60"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4"><div><h4 class="text-xs font-bold text-rose-400 uppercase tracking-wider mb-3">Key Concepts</h4><ul class="space-y-2 text-xs text-slate-300"><li class="flex items-start gap-2"><span class="text-rose-400 mt-0.5">▸</span>Linearity: $E[aX+b]=aE[X]+b$</li><li class="flex items-start gap-2"><span class="text-rose-400 mt-0.5">▸</span>Joint PMF: $p_{X,Y}(x,y)=P(X=x,Y=y)$, $\sum_x\sum_y p_{X,Y}=1$</li><li class="flex items-start gap-2"><span class="text-rose-400 mt-0.5">▸</span>Marginal: $p_X(x)=\sum_y p_{X,Y}(x,y)$</li><li class="flex items-start gap-2"><span class="text-rose-400 mt-0.5">▸</span>Independence iff $p_{X,Y}(x,y)=p_X(x)\cdot p_Y(y)$ for all $x,y$</li></ul></div><div><h4 class="text-xs font-bold text-rose-400 uppercase tracking-wider mb-3">Infographic</h4><img src="assets/images/prob_wk9_distributions.jpg" alt="Expectation and 2D RV" class="rounded-xl border border-slate-700 cursor-pointer hover:border-rose-500 transition-all object-cover w-full h-48" onclick="openLightbox(this.src, 'Expectation and 2D RV')" onerror="this.style.display='none'"></div></div></div></div>
+                                    <div class="prob-week-body"><div class="px-5 pb-5 border-t border-slate-800/60"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4"><div><button class="text-amber-300 font-bold mb-4" onclick="switchProbTab('joint')">Open Week 9 lesson →</button><h4 class="text-xs font-bold text-rose-400 uppercase tracking-wider mb-3">Key Concepts</h4><ul class="space-y-2 text-xs text-slate-300"><li class="flex items-start gap-2"><span class="text-rose-400 mt-0.5">▸</span>Linearity: $E[aX+b]=aE[X]+b$</li><li class="flex items-start gap-2"><span class="text-rose-400 mt-0.5">▸</span>Joint PMF: $p_{X,Y}(x,y)=P(X=x,Y=y)$, $\sum_x\sum_y p_{X,Y}=1$</li><li class="flex items-start gap-2"><span class="text-rose-400 mt-0.5">▸</span>Marginal: $p_X(x)=\sum_y p_{X,Y}(x,y)$</li><li class="flex items-start gap-2"><span class="text-rose-400 mt-0.5">▸</span>Independence iff $p_{X,Y}(x,y)=p_X(x)\cdot p_Y(y)$ for all $x,y$</li></ul></div><div><h4 class="text-xs font-bold text-rose-400 uppercase tracking-wider mb-3">Infographic</h4><img src="assets/images/prob_wk9_distributions.jpg" alt="Expectation and 2D RV" class="rounded-xl border border-slate-700 cursor-pointer hover:border-rose-500 transition-all object-cover w-full h-48" onclick="openLightbox(this.src, 'Expectation and 2D RV')" onerror="this.style.display='none'"></div></div></div></div>
                                 </div>
                                 <!-- WK 10 -->
                                 <div class="bg-slate-900 border border-rose-800/40 rounded-2xl overflow-hidden">
@@ -6174,6 +6302,7 @@ Instructions: Offer a hint first for homework. Give a worked solution when reque
             if(location.hash==='#week6'){switchCourse('prob');switchProbTab('distributions')}
             if(location.hash==='#week7'){switchCourse('prob');switchProbTab('sampling')}
             if(location.hash==='#week8'){switchCourse('prob');switchProbTab('normal')}
+            if(location.hash==='#week9'){switchCourse('prob');switchProbTab('joint')}
             neutralizeGoogleTranslateHighlights();
         }
     </script>
@@ -6725,12 +6854,43 @@ function install(){
  for(let i=-3;i<=3;i++){a.text(i+'σ',i*.872,.18,1.14,.25);a.text((m+i*s).toFixed(1),i*.872,.18,1.92,.22)}
  a.result(gauss.pct(2*gauss.phi(band)-1),'Within '+band+' standard deviation'+(band===1?'':'s')+' of the mean. The lower scale shows grams. The distribution continues beyond the chart.');
  }});
+ init(id('mount9'),'09 · Joint probabilities','Tap a block or use the table. Height shows the original cell probability. Gold selects a pair.',a=>{
+ linked(a,'cases9');linked(a,'modes9');
+ a.choices(['Next row','Next column'],()=>-1,j=>{const {p,r,c}=window.jointData9;id('table9').querySelectorAll('button')[(j?r:(r+1)%p.length)*p[0].length+(j?(c+1)%p[0].length:c)].click()});
+ return ()=>{
+ const {p,r,c,offset,active,val,msg}=window.jointData9;
+ const dx=6/p[0].length,dz=4.2/p.length;
+ p.forEach((row,i)=>row.forEach((v,j)=>{
+ const x=(j-(row.length-1)/2)*dx,z=(i-(p.length-1)/2)*dz,h=v*5;
+ const o=a.box(x,.04+h/2,z,dx*.81,.065+h,dz*.8,i===r&&j===c?gold:active(i,j)?mint:v?blue:dim);
+ o.userData.pick=()=>id('table9').querySelectorAll('button')[i*row.length+j].click();
+ a.text(+(v*100).toFixed(2)+'%',x,h+.37,z,.30);
+ if(!i)a.text('Y='+j,x,.13,2.45,.3);
+ if(!j)a.text('X='+(i+offset),-3.38,.15,z,.27);
+ }));
+ a.result(pct(val),msg+'. The low pads marked 0% represent impossible pairs.');
+ }});
+ init(id('mom9'),'Spread of the sum','The left bar ignores covariance. The right bar includes it. Find the experiment with equal bars.',a=>{
+ linked(a,'momcase9');
+ return ()=>{
+ const {vx,vy,cov}=window.jointData9,total=vx+vy,actual=total+2*cov;
+ [total,actual].forEach((v,i)=>{const x=i?1.44:-1.44,h=2.4*v/Math.max(total,actual);a.box(x,h/2,0,1.9,h,1.7,i?mint:blue);a.text(+v.toFixed(4),x,h+.31,0,.39);a.text(i?'Var(X + Y)':'Var(X) + Var(Y)',x,.19,1.58,.3)});
+ a.result('2 Cov = '+ +(2*cov).toFixed(4),Math.abs(cov)<1e-9?'The bars agree. Check whether the variables are actually independent.':'Add the covariance correction to the left bar to get the right bar. Heights are rescaled for each experiment.');
+ }});
+ init(id('urnscene9'),'Draw two without replacement','Each pair is equally likely within the selected urn. W means white and B means black.',a=>{
+ linked(a,'urnpick9');return ()=>{
+ const second=key('urnpick9'),pairs=second?['BB','WB','WB','WB','WB','WW']:['WB'];
+ pairs.forEach((pair,i)=>{const x=second?2.3*(i%3-1):0,z=second?(i<3?-1.13:1.13):0;
+ a.box(x,.14,z,2.08,.23,1.76,pair==='WB'?mint:dim);
+ [...pair].forEach((ch,j)=>{a.ball(x+j-.5,.69,z,.425,ch==='W'?0xf5fbff:0x132039);a.text(ch,x+j-.5,1.42,z,.33)})});
+ a.result(second?'4 / 6':'1 / 1','Chance of exactly one white. Repeated colors represent distinct pairs of physical balls.');
+ }});
 }
 const watch=new IntersectionObserver(entries=>{
  if(!entries.some(e=>e.isIntersecting))return;
  watch.disconnect();window.loadModels().then(install).catch(e=>console.warn('3D unavailable',e));
 });
-roots.forEach(r=>watch.observe(r));watch.observe(id('normal8'));
+roots.forEach(r=>watch.observe(r));watch.observe(id('normal8'));watch.observe(id('joint9'));
 })();
 </script>
 </body>

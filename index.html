@@ -1837,43 +1837,56 @@
                     <!-- Mobile overlay for Prob -->
                     <div id="prob-sidebar-overlay" class="hidden fixed inset-0 bg-black/60 z-40" onclick="toggleProbSidebar()"></div>
                     <!-- Probability Sidebar -->
-                    <aside id="prob-sidebar" class="w-64 bg-slate-900 border-r border-slate-800/80 p-4 flex flex-col gap-1 shrink-0 overflow-y-auto custom-scrollbar">
-                        <div class="text-[10px] font-bold text-amber-500/80 uppercase tracking-widest px-3 mb-2">Simulators &amp; Tools</div>
-                        <button onclick="switchProbTab('combinatorics')" id="prob-tab-btn-combinatorics" class="prob-tab-btn active flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all bg-amber-600 text-white shadow-md">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-                            <span>Week 1 · Combinatorics</span>
-                        </button>
-<button onclick="switchProbTab('events')" id="prob-tab-btn-events" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 2 · Events &amp; Probability</button>
-<button onclick="switchProbTab('conditional')" id="prob-tab-btn-conditional" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 3 · Conditional Probability</button>
-<button onclick="switchProbTab('independence')" id="prob-tab-btn-independence" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 4 · Independence</button>
-<button onclick="switchProbTab('discrete')" id="prob-tab-btn-discrete" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 5 · Discrete Random Variables</button>
-<button onclick="switchProbTab('distributions')" id="prob-tab-btn-distributions" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 6 · Discrete Distributions</button>
-<button onclick="switchProbTab('sampling')" id="prob-tab-btn-sampling" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 7 · Sampling &amp; Waiting Times</button>
-<button onclick="switchProbTab('normal')" id="prob-tab-btn-normal" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 8 · Normal Distribution</button>
-<button onclick="switchProbTab('joint')" id="prob-tab-btn-joint" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 9 · Joint Probability</button>
-<button onclick="switchProbTab('density')" id="prob-tab-btn-density" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 10 · Joint Densities</button>
-<button onclick="switchProbTab('expect')" id="prob-tab-btn-expect" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 11 · Total Expectation</button>
-<button onclick="switchProbTab('gaussian')" id="prob-tab-btn-gaussian" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 12 · Bivariate Normal</button>
-<button onclick="switchProbTab('limits')" id="prob-tab-btn-limits" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 13 · Limit Theorems</button>
-                        <div class="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-3 mt-6 mb-2">📅 Course Content</div>
+                    <style>
+#prob-sidebar{padding:14px 10px;gap:3px}
+#prob-sidebar>button,#prob-sidebar>a{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;gap:10px;text-align:left;min-height:46px;flex:none;padding:5px 9px;font-size:14px;line-height:18px;border-radius:10px;font-weight:500;color:#bfcee2}
+#prob-sidebar>button>span,#prob-sidebar>a>span{margin:0}
+#prob-sidebar>button>svg,#prob-sidebar>a>svg{justify-self:center}
+#prob-sidebar>button[data-week]>span:first-child{font-size:12px;line-height:26px;font-weight:700;font-variant-numeric:tabular-nums;text-align:center;border-radius:7px;color:#c0cfe4;background:#1e2c43}
+#prob-sidebar>button:hover,#prob-sidebar>a:hover{background:#20314b;color:white}
+#prob-sidebar>button.active{background:#e98509;color:#160e04;font-weight:700}
+#prob-sidebar>button.active[data-week]>span:first-child{background:#fff1d6;color:#703604}
+#prob-sidebar>button.active span:last-child{color:inherit}
+#prob-sidebar>button:focus-visible,#prob-sidebar>a:focus-visible{outline:2px solid #79ebdb}
+#prob-sidebar>div.uppercase{padding-left:9px;margin-bottom:4px;color:#97aaca}
+#prob-sidebar>div:first-child{color:#ffb54a}
+#prob-sidebar>div.mt-6{margin-top:14px}
+#prob-sidebar>a{color:#69ead9}
+</style>
+<aside id="prob-sidebar" class="w-64 bg-slate-900 border-r border-slate-800/80 p-4 flex flex-col gap-1 shrink-0 overflow-y-auto custom-scrollbar">
+                        <div class="text-[10px] font-bold text-amber-500/80 uppercase tracking-widest px-3 mb-2">Weekly lessons</div>
+                        <button onclick="switchProbTab('combinatorics')" id="prob-tab-btn-combinatorics" class="prob-tab-btn active" data-week="1" aria-label="Week 1 · Combinatorics"><span>01</span><span>Combinatorics</span></button>
+<button onclick="switchProbTab('events')" id="prob-tab-btn-events" class="prob-tab-btn" data-week="2" aria-label="Week 2 · Events &amp; Probability"><span>02</span><span>Events &amp; Probability</span></button>
+<button onclick="switchProbTab('conditional')" id="prob-tab-btn-conditional" class="prob-tab-btn" data-week="3" aria-label="Week 3 · Conditional Probability"><span>03</span><span>Conditional Probability</span></button>
+<button onclick="switchProbTab('independence')" id="prob-tab-btn-independence" class="prob-tab-btn" data-week="4" aria-label="Week 4 · Independence"><span>04</span><span>Independence</span></button>
+<button onclick="switchProbTab('discrete')" id="prob-tab-btn-discrete" class="prob-tab-btn" data-week="5" aria-label="Week 5 · Discrete Random Variables"><span>05</span><span>Discrete Random Variables</span></button>
+<button onclick="switchProbTab('distributions')" id="prob-tab-btn-distributions" class="prob-tab-btn" data-week="6" aria-label="Week 6 · Discrete Distributions"><span>06</span><span>Discrete Distributions</span></button>
+<button onclick="switchProbTab('sampling')" id="prob-tab-btn-sampling" class="prob-tab-btn" data-week="7" aria-label="Week 7 · Sampling &amp; Waiting Times"><span>07</span><span>Sampling &amp; Waiting Times</span></button>
+<button onclick="switchProbTab('normal')" id="prob-tab-btn-normal" class="prob-tab-btn" data-week="8" aria-label="Week 8 · Normal Distribution"><span>08</span><span>Normal Distribution</span></button>
+<button onclick="switchProbTab('joint')" id="prob-tab-btn-joint" class="prob-tab-btn" data-week="9" aria-label="Week 9 · Joint Probability"><span>09</span><span>Joint Probability</span></button>
+<button onclick="switchProbTab('density')" id="prob-tab-btn-density" class="prob-tab-btn" data-week="10" aria-label="Week 10 · Joint Densities"><span>10</span><span>Joint Densities</span></button>
+<button onclick="switchProbTab('expect')" id="prob-tab-btn-expect" class="prob-tab-btn" data-week="11" aria-label="Week 11 · Total Expectation"><span>11</span><span>Total Expectation</span></button>
+<button onclick="switchProbTab('gaussian')" id="prob-tab-btn-gaussian" class="prob-tab-btn" data-week="12" aria-label="Week 12 · Bivariate Normal"><span>12</span><span>Bivariate Normal</span></button>
+<button onclick="switchProbTab('limits')" id="prob-tab-btn-limits" class="prob-tab-btn" data-week="13" aria-label="Week 13 · Limit Theorems"><span>13</span><span>Limit Theorems</span></button>
+                        <div class="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-3 mt-6 mb-2">Course Content</div>
                         <button onclick="switchProbTab('prob-weekly')" id="prob-tab-btn-prob-weekly" class="prob-tab-btn flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                            <span>📅 Weekly Hub</span>
+                            <span>Weekly Hub</span>
                         </button>
                         <div class="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-3 mt-6 mb-2">Revision &amp; Practice</div>
                         <button onclick="switchProbTab('prob-flashcards')" id="prob-tab-btn-prob-flashcards" class="prob-tab-btn flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
                             <span>Smart Flashcards</span>
                         </button>
-                        <a class="block px-3 py-3 text-sm font-bold rounded-xl bg-slate-800 text-teal-300 hover:text-white" href="practice.html#probability">Labs &amp; Mock Exams ↗</a>
+                        <a class="block px-3 py-3 text-sm font-bold rounded-xl bg-slate-800 text-teal-300 hover:text-white" href="practice.html#probability"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7m0-7L10 14M9 4H4v16h16v-5"/></svg><span>Labs &amp; Mock Exams</span></a>
             <button onclick="switchProbTab('prob-quiz')" id="prob-tab-btn-prob-quiz" class="prob-tab-btn flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                            <span>📝 Test Zone</span>
+                            <span>Test Zone</span>
                         </button>
-                        <div class="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-3 mt-6 mb-2">✨ AI Tutor</div>
+                        <div class="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-3 mt-6 mb-2">AI Tutor</div>
                         <button onclick="switchProbTab('prob-ai')" id="prob-tab-btn-prob-ai" class="prob-tab-btn flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
                             <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364.364l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
-                            <span class="text-amber-300 font-semibold">✨ AI Tutor</span>
+                            <span class="text-amber-300 font-semibold">AI Tutor</span>
                         </button>
                         <div class="mt-auto pt-6 border-t border-slate-800/60 px-3">
                             <div class="bg-amber-900/20 border border-amber-900/40 p-3 rounded-lg text-center">

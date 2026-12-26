@@ -12,3 +12,7 @@ Verified all 256 byte values and 255 adjacent Gray transitions, all 12 gate comb
 ## Update 29 · 26 December 2026
 
 **LC-093** · [Digital Logic navigation and reading layout](https://github.com/Deyan2505/logicraft-portal/commit/e2447e1b5ed52182a4c36f0e32984b813e7c7b4a). Grouped links under Course, Simulators, Practice and Help. Added direct access to Binary Explorer, aligned labels and highlighted the selected simulator. Replaced the four small tiles in all seven explanation panels with single-column lessons using 18–20 px text. Rewrote the arithmetic guide around −5 and four-bit overflow. Increased simulator label sizes. Tested isolated navigation and guide components at 390 and 1280 px in Chromium. Probability unchanged. Awaiting visual review. Report not sent.
+
+## Update 30 · 26 December 2026
+
+**LC-094** · [Weekly lessons](https://github.com/Deyan2505/logicraft-portal/commit/97ba20aac9f7aa4171531b3ed668315560be39a9). Replaced the Digital Logic simulator menu with 12 numbered lessons and a final lab. Week 1 embeds Binary Explorer. Existing tools appear in relevant lessons, including an XOR and D flip-flop exercise for Week 13. Weeks 10–12 retain their existing materials pending dedicated labs. Checked lesson selection and simulator placement in isolated Chromium tests at 390 and 1280 px. Probability unchanged. Awaiting visual review. Report not sent.

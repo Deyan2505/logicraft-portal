@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Binary Explorer · LogiCraft</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1050px;padding:18px;color:#e2e8f0;background:#080f20;font:16px/1.55 system-ui}a,small,summary{color:#a5b4fc}header,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}a{text-decoration:none}h1,h2{line-height:1.1;letter-spacing:-.035em}h1{font-size:clamp(32px,5vw,54px);margin:26px 0 10px}h2{font-size:24px}section,details{background:#101b30;border:1px solid #283852;border-radius:18px;padding:clamp(14px,3vw,28px);margin:18px 0}section:fullscreen{overflow:auto;border-radius:0}button,input,select{background:#1d2c48;color:inherit;border:1px solid #435674;border-radius:9px;padding:9px;font:inherit;cursor:pointer}input[type=number]{width:6em}button:hover,button:focus-visible{border-color:#67e8f9}b,output,strong{color:#5eead4}summary{cursor:pointer;font-weight:700}#stage{perspective:900px;display:grid;place-items:center;height:235px;overflow:hidden;touch-action:none;cursor:grab;background:radial-gradient(#1b3555,transparent 72%);border-radius:14px}
+#board,.cube{transform-style:preserve-3d;display:flex;gap:14px}.cube{position:relative;width:60px;height:60px}.cube span{position:absolute;inset:0;display:grid;place-items:center;font:bold 26px monospace;background:#253858;border:1px solid #6680a4;color:white;border-radius:3px}.on span{background:#0d9488;border-color:#99f6e4}.cube span:nth-child(even){filter:brightness(.68)}.cube span:first-child{background:#344968}.on span:first-child{background:#5eead4;color:#062d33}
+#bits,.stats{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}#bits button{padding:6px 0;font-weight:700}#bits small{display:block;font:12px monospace}#bits [aria-pressed=true]{background:#115e59;color:white}.stats{grid-template-columns:repeat(4,1fr)}.stats div{background:#0a1428;border-radius:10px;padding:12px;min-width:0}.stats b{display:block;font:600 clamp(16px,2.6vw,24px) monospace}p{color:#c2cfe2}code{color:#99f6e4}input[type=range]{width:95px;vertical-align:middle}#lamp{font-weight:bold}nav{font-size:14px;margin:20px 0}small{letter-spacing:.05em}#sum{overflow-wrap:anywhere}@media(max-width:610px){.stats{grid-template-columns:1fr 1fr}#stage{height:165px}body{padding:10px}}
+</style>
+<header><a href="./">← LogiCraft</a><small>DIGITAL LOGIC / WEEK 01</small></header>
+<h1>Binary Explorer</h1>
+<p>Build a byte, convert it between bases and explain why the same bits can mean a number or a character.</p>
+<nav><a href="#byte">01 · Build a byte</a><a href="#codes">02 · Compare codes</a><a href="#gates">03 · Wire a lamp</a><a href="#practice">04 · Practice</a></nav>
+<section id="byte">
+<div class="row"><label>Unsigned value <input id="decimal" type="number" min="0" max="255" value="13"></label><button id="minus">−1</button><button id="plus">+1</button><button id="reset">Reset</button><button id="full">Full screen</button></div>
+<p id="note" role="status">Start at 13. What happens if you switch on the bit worth 2?</p>
+<div id="stage" aria-hidden="true"><div id="board"></div></div>
+<div id="bits"></div>
+<p class="row"><label>Tilt <input type="range" id="tilt" min="-180" max="180" value="-22"></label><label>Turn <input type="range" id="turn" min="-180" max="180" value="12"></label><label>Zoom <input type="range" id="zoom" min="45" max="180" value="100"></label></p>
+<small>Drag to rotate. Use the switches above to change a bit.</small>
+<h2 id="sum"></h2><div class="stats" id="stats"></div>
+<p id="groups"></p>
+</section>
+<details open><summary>Worked example · Why is 45 equal to 2D in hex?</summary>
+<p>1. Start with the largest power of two that fits. Take 32 from 45, leaving 13. Skip 16. Take 8, then 4, then 1. This gives <code>00101101</code>.</p>
+<p>2. Group from the right. Four bits make one hex digit because 2⁴ = 16. Read <code>0010 1101</code> as 2 and 13. Hex uses D for 13, so 2D means 2 × 16 + 13 = 45.</p>
+<p>3. For octal, group in threes. Pad on the left to get <code>000 101 101</code>. Check that 5 × 8 + 5 = 45.</p>
+<p>Try the reverse method. Divide 45 by 2 repeatedly. The remainders are 1, 0, 1, 1, 0, 1. Read them from last to first to get 101101. Leading zeros preserve the value.</p>
+<button id="example">Load 45</button></details>
+<section id="codes"><small>02 / ENCODING</small><h2>One value, several codes</h2>
+<p>A sensor samples a changing voltage at regular intervals. A converter rounds each sample to one of 256 levels. Eight bits can label these levels from 0 to 255. For 257 levels you need nine bits.</p>
+<p>Set the byte to 65. As a number it means sixty-five. A text reader using ASCII sees the letter A.</p>
+<button id="letter">Load 65</button> <button id="edge">Compare 7 and 8</button>
+<p id="ascii"></p><p id="bcd"></p><p id="gray"></p>
+<details><summary>Why does the code matter?</summary>
+<p>BCD uses weights 8, 4, 2 and 1 for each decimal digit separately. For 13, encode 1 and 3 as 0001 0011. Reading that as ordinary binary would give 19. A BCD digit cannot exceed 1001.</p>
+<p>Excess-3 adds 3 to each digit before encoding. For 2 this gives 0101. Flip every bit to get 1010, which decodes to 10 − 3 = 7, the nine’s complement of 2.</p>
+<p>Hamming distance counts positions that differ. A rotating encoder can briefly give a false reading if multiple switches change at slightly different times. Reflected Gray code changes just one bit per adjacent step. To encode, XOR the number with a copy shifted right by one. To decode, keep the first bit and XOR each next Gray bit with the previous decoded bit.</p></details></section>
+<section id="gates"><small>03 / DIGITAL SIGNALS</small><h2>Wire a lamp</h2>
+<p>Use AND for two switches in series or OR for parallel paths. Predict the lamp state before changing a switch.</p>
+<div class="row"><button id="a">A = 1</button><select id="gate" aria-label="Operation"><option>AND</option><option>OR</option><option>XOR</option></select><button id="b">B = 0</button><output id="lamp"></output></div>
+<p id="math"></p><p>For one-bit addition, XOR gives the sum bit and AND gives the carry. For A − B, borrow 2 from the next column only when A is 0 and B is 1. Multiplication gives the AND result.</p></section>
+<section id="practice"><small>04 / KNOWLEDGE CHECK</small><h2 id="question"></h2>
+<form id="check"><input id="answer" aria-label="Your answer" required maxlength="20" size="11"> <button>Check</button> <button type="button" id="hint">Hint</button> <button type="button" id="next" disabled>Next</button></form><p role="status" id="feedback"></p></section>
+<details><summary>Quick reference</summary><p>In base r, a digit at position k contributes its value times rᵏ. Count from zero on the right of an integer. After the radix point the weights are 1/r, 1/r² and so on. For example, 101.01 in binary means 4 + 1 + ¼ = 5.25. A base-r digit must be smaller than r. With n digits there are rⁿ patterns.</p></details>
+<script>
+const $=id=>document.getElementById(id),bin=(v,w=8)=>v.toString(2).padStart(w,'0'),gray=v=>v^(v>>1),distance=(a,b)=>bin(a^b).split('1').length-1
+let n=13
+for(let i=7;i>=0;i--){
+ const c=document.createElement('div'),s=document.createElement('button')
+ c.className='cube'
+ for(const r of ['Y(0','Y(90','Y(180','Y(-90','X(90','X(-90']){
+ const f=document.createElement('span');f.style.transform='rotate'+r+'deg) translateZ(30px)';c.append(f)}
+ $('board').append(c);$('bits').append(s)
+ s.setAttribute('aria-label','Toggle weight '+2**i)
+ s.onclick=()=>set(n^(1<<i))
+}
+function set(v,msg){
+ if(!Number.isInteger(v)||v<0||v>255){$('note').textContent='Use a whole number from 0 to 255. The byte is unchanged.';return}
+ const delta=v-n;n=v;$('decimal').value=n
+ $('note').textContent=msg||('Change '+(delta>0?'+':'')+delta+'. Check the active weights below.')
+ $('minus').disabled=!n;$('plus').disabled=n===255
+ const bits=bin(n),terms=[]
+ Array.from(bits).forEach((b,i)=>{
+ const c=$('board').children[i],s=$('bits').children[i],w=128>>i
+ c.classList.toggle('on',b==='1');for(const face of c.children)face.textContent=b
+ s.innerHTML=b+'<small>'+w+'</small>';s.setAttribute('aria-pressed',String(b==='1'));if(b==='1')terms.push(w)
+ })
+ $('sum').textContent=(terms.join(' + ')||'0')+' = '+n
+ $('stats').innerHTML=['Binary','Octal','Decimal','Hex'].map((k,i)=>'<div>'+k+'<b>'+[bits,n.toString(8),n,n.toString(16).toUpperCase()][i]+'</b></div>').join('')
+ $('groups').textContent='Octal groups · '+('0'+bits).match(/.../g).join(' ')+'   /   Hex groups · '+bits.match(/..../g).join(' ')
+ $('ascii').textContent='ASCII · '+(n>127?'Outside the 7-bit range':n===32?'Space':n<32||n===127?'Control code':String.fromCharCode(n))
+ const encode=d=>[...String(n)].map(x=>bin(+x+d,4)).join(' ')
+ $('bcd').textContent='BCD · '+encode(0)+'   /   Excess-3 · '+encode(3)
+ const m=n===255?254:n+1
+ $('gray').textContent=n+' → '+m+'   /   Binary '+bits+' → '+bin(m)+' ('+distance(n,m)+' changed). Gray '+bin(gray(n))+' → '+bin(gray(m))+' (one bit changes).'
+}
+function view(){
+ $('board').style.transform='scale('+Math.min(1,$('stage').clientWidth/640)*$('zoom').value/100+') rotateX('+$('tilt').value+'deg) rotateY('+$('turn').value+'deg)'
+}
+for(const id of ['zoom','turn','tilt'])$(id).oninput=view
+const stage=$('stage')
+stage.onpointerdown=e=>stage.setPointerCapture(e.pointerId)
+stage.onpointermove=e=>{if(stage.hasPointerCapture(e.pointerId)){$('turn').value=+$('turn').value+e.movementX;$('tilt').value=+$('tilt').value-e.movementY;view()}}
+new ResizeObserver(view).observe(stage)
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('byte').requestFullscreen()}catch{$('note').textContent='Full screen is unavailable in this browser.'}}
+document.onfullscreenchange=()=>{$('full').textContent=document.fullscreenElement?'Exit full screen':'Full screen';view()}
+$('decimal').oninput=e=>set(e.target.valueAsNumber)
+$('minus').onclick=()=>set(n-1);$('plus').onclick=()=>set(n+1)
+$('reset').onclick=()=>{$('tilt').value=-22;$('turn').value=12;$('zoom').value=100;view();set(13,'Start at 13. What happens if you switch on the bit worth 2?')}
+$('reset').click()
+$('example').onclick=()=>{set(45);$('byte').scrollIntoView()}
+$('letter').onclick=()=>set(65);$('edge').onclick=()=>set(7)
+let a=1,b=0
+function gates(){
+ const op=$('gate').value,v={AND:a&b,OR:a|b,XOR:a^b}[op]
+ $('lamp').textContent=v?'● ON · 1':'○ OFF · 0';$('lamp').style.color=v?'#fcd34d':'#94a3b8'
+ $('math').textContent='Sum bit '+(a^b)+' · Carry '+(a&b)+' · Difference bit '+(a^b)+' · Borrow '+Number(a<b)+' · Product '+(a&b)
+}
+$('a').onclick=()=>{$('a').textContent='A = '+(a^=1);gates()}
+$('b').onclick=()=>{$('b').textContent='B = '+(b^=1);gates()}
+$('gate').onchange=gates;gates()
+const qs=[['What is 10110 in decimal?','22','Add 16, 4 and 2.'],['Write decimal 31 in hexadecimal.','1F','One group of 16 leaves 15.'],['Write decimal 13 as eight BCD bits.','00010011','Use four bits for 1 and four for 3.'],['How many binary bits change from 7 to 8?','4','Compare 0111 with 1000.'],['How many bits are needed for 257 levels?','9','Eight bits allow only 256 patterns.'],['What is the carry when adding 1 and 1?','1','The binary result is 10.']]
+let q=0
+function ask(){$('question').textContent=(q+1)+' / '+qs.length+' · '+qs[q][0];$('feedback').textContent=$('answer').value='';$('next').disabled=true;$('next').textContent=q===qs.length-1?'Restart':'Next'}
+$('check').onsubmit=e=>{e.preventDefault();const ok=$('answer').value.toUpperCase().replaceAll(' ','')===qs[q][1];$('feedback').textContent=(ok?'Correct. ':'Try again. ')+qs[q][2];$('next').disabled=!ok}
+$('hint').onclick=()=>$('feedback').textContent=qs[q][2]
+$('next').onclick=()=>{q=(q+1)%qs.length;ask()};ask()
+</script></html>

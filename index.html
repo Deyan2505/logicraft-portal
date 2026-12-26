@@ -151,6 +151,13 @@
 .lc-guide .lc-tip{border-left:3px solid #fbbf24;padding-left:1em;margin-top:1.2em}
 #tab-content-bases :is(p.text-xs,label,span[class*="text-["]){font-size:15px;line-height:1.55;text-transform:none;letter-spacing:normal;color:#cbd5e1}
 #tab-content-bases .flex.justify-between{flex-wrap:wrap;gap:6px}
+#main-sidebar .lc-menu button[id^="tab-btn-week-"]{font-size:15px;min-height:42px;padding:6px 8px}
+#tab-content-weekly .weekly-card>button svg{display:none}
+#tab-content-weekly .weekly-card :is(li,p){font-size:17px;line-height:1.65}
+#tab-content-weekly .weekly-card h4{font-size:15px}
+#tab-content-weekly .weekly-card h3{font-size:clamp(20px,2vw,26px);line-height:1.3}
+#tab-content-weekly iframe{width:100%;border:0;display:block;min-height:520px}
+#main-sidebar+main{min-width:0}
 </style>
 </head>
 <body class="bg-slate-950 text-slate-100 font-sans h-full flex flex-col overflow-hidden" id="app-body">
@@ -221,15 +228,21 @@
         <div id="sidebar-overlay" class="hidden fixed inset-0 bg-black/60 z-40" onclick="toggleSidebar()"></div>
         <!-- Sidebar Navigation -->
         <aside id="main-sidebar" class="w-64 bg-slate-900 border-r border-slate-800/80 p-4 flex flex-col gap-1 shrink-0 overflow-y-auto custom-scrollbar">
-            <nav aria-label="Digital Logic" class="lc-menu"><h2>Course</h2>
-<button id="tab-btn-weekly" onclick="switchTab('weekly')" class="tab-btn" ><span aria-hidden="true">☷</span><span>All weeks</span></button>
-<a href="digital-logic-week-01.html"><span aria-hidden="true">↗</span><span>Binary Explorer</span></a>
-<h2>Simulators</h2>
-<button id="tab-btn-bases" onclick="switchTab('bases')" class="tab-btn active" aria-current="page"><span aria-hidden="true">01</span><span>Binary arithmetic</span></button>
-<button id="tab-btn-gates" onclick="switchTab('gates')" class="tab-btn" ><span aria-hidden="true">02</span><span>Logic gates</span></button>
-<button id="tab-btn-kmaps" onclick="switchTab('kmaps')" class="tab-btn" ><span aria-hidden="true">03</span><span>Karnaugh maps</span></button>
-<button id="tab-btn-flipflops" onclick="switchTab('flipflops')" class="tab-btn" ><span aria-hidden="true">04</span><span>Flip-flops</span></button>
-<h2>Practice</h2>
+            <nav aria-label="Digital Logic" class="lc-menu"><h2>Weekly lessons</h2>
+<button id="tab-btn-week-1" class="tab-btn active" onclick="showLogicWeek(1)" aria-label="Week 1 · Number systems" aria-current="page"><span aria-hidden="true">01</span><span>Number systems</span></button>
+<button id="tab-btn-week-2" class="tab-btn" onclick="showLogicWeek(2)" aria-label="Week 2 · Signed arithmetic"><span aria-hidden="true">02</span><span>Signed arithmetic</span></button>
+<button id="tab-btn-week-3" class="tab-btn" onclick="showLogicWeek(3)" aria-label="Week 3 · Boolean logic"><span aria-hidden="true">03</span><span>Boolean logic</span></button>
+<button id="tab-btn-week-4" class="tab-btn" onclick="showLogicWeek(4)" aria-label="Week 4 · Karnaugh maps"><span aria-hidden="true">04</span><span>Karnaugh maps</span></button>
+<button id="tab-btn-week-5" class="tab-btn" onclick="showLogicWeek(5)" aria-label="Week 5 · Circuit hazards"><span aria-hidden="true">05</span><span>Circuit hazards</span></button>
+<button id="tab-btn-week-6" class="tab-btn" onclick="showLogicWeek(6)" aria-label="Week 6 · Adders &amp; multiplexers"><span aria-hidden="true">06</span><span>Adders &amp; multiplexers</span></button>
+<button id="tab-btn-week-7" class="tab-btn" onclick="showLogicWeek(7)" aria-label="Week 7 · Decoders &amp; latches"><span aria-hidden="true">07</span><span>Decoders &amp; latches</span></button>
+<button id="tab-btn-week-8" class="tab-btn" onclick="showLogicWeek(8)" aria-label="Week 8 · Flip-flops &amp; counters"><span aria-hidden="true">08</span><span>Flip-flops &amp; counters</span></button>
+<button id="tab-btn-week-9" class="tab-btn" onclick="showLogicWeek(9)" aria-label="Week 9 · State machines"><span aria-hidden="true">09</span><span>State machines</span></button>
+<button id="tab-btn-week-10" class="tab-btn" onclick="showLogicWeek(10)" aria-label="Week 10 · State reduction"><span aria-hidden="true">10</span><span>State reduction</span></button>
+<button id="tab-btn-week-11" class="tab-btn" onclick="showLogicWeek(11)" aria-label="Week 11 · Memory arrays"><span aria-hidden="true">11</span><span>Memory arrays</span></button>
+<button id="tab-btn-week-12" class="tab-btn" onclick="showLogicWeek(12)" aria-label="Week 12 · CPU architecture"><span aria-hidden="true">12</span><span>CPU architecture</span></button>
+<button id="tab-btn-week-13" class="tab-btn" onclick="showLogicWeek(13)" aria-label="Week 13 · Final lab"><span aria-hidden="true">13</span><span>Final lab</span></button>
+<h2>Revision &amp; practice</h2>
 <button id="tab-btn-flashcards" onclick="switchTab('flashcards')" class="tab-btn" ><span aria-hidden="true">▤</span><span>Flashcards</span></button>
 <button id="tab-btn-quiz" onclick="switchTab('quiz')" class="tab-btn" ><span aria-hidden="true">?</span><span>Practice quiz</span></button>
 <a href="practice.html#hardware"><span aria-hidden="true">↗</span><span>Labs & exams</span></a>
@@ -249,7 +262,7 @@
         <main class="flex-1 p-6 overflow-y-auto custom-scrollbar bg-slate-950">
             
             <!-- MODULE 1: BASES & SIGNED ARITHMETIC -->
-            <section id="tab-content-bases" class="tab-content space-y-6">
+            <section id="tab-content-bases" class="tab-content hidden space-y-6">
                 <!-- Header Card -->
                 <div class="bg-gradient-to-r from-slate-900 to-slate-800 p-6 rounded-2xl border border-slate-800 relative overflow-hidden">
                     <div class="absolute top-0 right-0 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -268,7 +281,7 @@
                             </h3>
                             <span class="text-xs text-slate-400">8-bit word limits</span>
                         </div>
-                        <a class="block rounded-xl border border-indigo-500/40 bg-indigo-500/10 p-4 font-bold text-indigo-300 mb-4" href="digital-logic-week-01.html">Week 01 · Open Binary Explorer ↗</a>
+                        
                         <p class="text-xs text-slate-400 mb-4">Enter a whole number from −128 to 127. Compare its absolute value with the three signed encodings below.</p>
 
                         <div class="space-y-4">
@@ -1341,20 +1354,7 @@
             <!-- ═══════════════════════════════════════════════════════════ -->
             <!-- MODULE 8: WEEKLY HUB — 12-Week Course Content               -->
             <!-- ═══════════════════════════════════════════════════════════ -->
-            <section id="tab-content-weekly" class="tab-content hidden space-y-6">
-                <div class="bg-gradient-to-r from-slate-900 to-slate-800 p-6 rounded-2xl border border-slate-800 relative overflow-hidden">
-                    <div class="absolute top-0 right-0 w-72 h-72 bg-brand-500/5 rounded-full blur-3xl pointer-events-none"></div>
-                    <h2 class="text-2xl font-bold mb-2">📅 Weekly Course Hub</h2>
-                    <p class="text-sm text-slate-300 max-w-3xl leading-relaxed">Complete 12-week curriculum for <strong>Introduction to Digital Logic &amp; Hardware Design</strong>. Click any week to expand infographics, key concepts, and topics covered.</p>
-                    <div class="flex flex-wrap gap-2 mt-4">
-                        <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/20">Wk 1–2: Number Systems</span>
-                        <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/20">Wk 3–5: Boolean Logic</span>
-                        <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/20">Wk 6–7: Logic Blocks</span>
-                        <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/20">Wk 8–10: Sequential</span>
-                        <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-violet-500/15 text-violet-300 border border-violet-500/20">Wk 11–12: Architecture</span>
-                    </div>
-                </div>
-
+            <section id="tab-content-weekly" class="tab-content space-y-6">
                 <div class="space-y-3" id="weekly-hub-accordion">
 
                     <!-- WEEK 1 -->
@@ -1373,7 +1373,7 @@
                             </div>
                         </button>
                         <div id="wk-body-1" class="hidden border-t border-slate-800/60 p-5 space-y-4">
-                            <a class="block rounded-xl border border-indigo-500/40 bg-indigo-500/10 p-4 font-bold text-indigo-300 mb-4" href="digital-logic-week-01.html">Week 01 · Open Binary Explorer ↗</a>
+                            
                             <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                                 <div class="space-y-3">
                                     <h4 class="text-xs font-bold text-indigo-300 uppercase tracking-wider">Key Concepts</h4>
@@ -1821,7 +1821,13 @@
                         </div>
                     </div>
 
+                <div class="weekly-card hidden rounded-2xl bg-slate-900 p-5">
+<article id="wk-body-13" class="lc-guide"><div><h3>13 · Final lab — Build a one-bit accumulator</h3>
+<p>Design a circuit that remembers whether an odd number of pulses has arrived. Start with Q = 0. Each rising clock edge samples one input bit X.</p>
+<ol><li>Predict Q after each input in <code>1 0 1 1</code>. A zero keeps the current state. A one reverses it.</li><li>In the gate simulator below, choose XOR. Use A for the old Q and B for X. Write the output down as the next Q.</li><li>In the flip-flop simulator, choose D. Enter each XOR result at D and advance the rising edge. Feed the stored result back into A for the next step.</li></ol>
+<details><summary class="cursor-pointer text-indigo-300">Check the trace</summary><p>Q follows 1, 1, 0, 1. XOR decides whether to toggle, and the flip-flop stores that decision. Three pulses leave the output high.</p></details></div></article></div>
                 </div><!-- end accordion -->
+<div id="lc-tools" class="space-y-6"></div>
             </section>
 
             <!-- PROBABILITY COURSE WORKSPACE -->
@@ -4894,16 +4900,65 @@ document.querySelectorAll('#final13 .ask13').forEach((r,i)=>[...r.children].forE
 
     <script>
         // Tab switching routine
-        function switchTab(tabId) {
+        const lcWeekTools = {2:['bases'],3:['gates'],4:['kmaps'],5:['kmaps'],6:['gates'],7:['flipflops'],8:['flipflops'],9:['flipflops'],13:['gates','flipflops']};
+        function showLogicWeek(n) {
+            const root=document.getElementById('tab-content-weekly');
+            document.querySelectorAll('#weekly-hub-accordion > .weekly-card').forEach((card,i)=>{
+                card.classList.toggle('hidden',i+1!==n);
+                const button=card.querySelector(':scope > button');
+                if(button) {
+                    const header=document.createElement('div');
+                    header.className=button.className;
+                    header.append(...button.childNodes);
+                    header.querySelector('svg')?.remove();
+                    button.replaceWith(header);
+                }
+            });
+            const body=document.getElementById('wk-body-'+n);
+            body.classList.remove('hidden');
+            if(n===1 && !document.getElementById('lc-explorer')){
+                const frame=document.createElement('iframe');
+                frame.id='lc-explorer'; frame.title='Week 1 · Binary Explorer';frame.allowFullscreen=true;
+                frame.onload=()=>{
+                    const doc=frame.contentDocument;
+                    if(!doc?.body)return;
+                    doc.querySelector('header')?.remove();
+                    const resize=()=>{if(frame.clientWidth && !doc.fullscreenElement)frame.style.height=Math.ceil(doc.body.getBoundingClientRect().height+4)+'px'};
+                    new ResizeObserver(resize).observe(doc.body);
+                    resize();
+                };
+                frame.src='digital-logic-week-01.html';
+                body.before(frame);
+            }
+            const host=document.getElementById('lc-tools');
+            const tools=lcWeekTools[n]||[];
+            for(const id of ['bases','gates','kmaps','flipflops']){
+                const tool=document.getElementById('tab-content-'+id);
+                if(tool.parentNode!==host)host.appendChild(tool);
+                tool.classList.toggle('hidden',!tools.includes(id));
+            }
+            root.dataset.week=String(n);
+            switchTab('weekly',n);
+            if(tools.includes('kmaps')&&!document.getElementById('kcell-0')){buildKMapTable();calculateKMapMinimization()}
+        }
+        function switchTab(tabId,week) {
+            if(['bases','gates','kmaps','flipflops'].includes(tabId)){
+                const tool=document.getElementById('tab-content-'+tabId);
+                if(tool.classList.contains('hidden'))showLogicWeek({bases:2,gates:3,kmaps:4,flipflops:8}[tabId]);
+                tool.scrollIntoView({block:'start'});
+                return;
+            }
+            if(tabId==='weekly'&&!week)return showLogicWeek(1);
             closeMobileSidebars();
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('main > .tab-content').forEach(el => el.classList.add('hidden'));
             document.querySelectorAll('.tab-btn').forEach(btn => {
                 btn.removeAttribute("aria-current");
                 btn.className = "tab-btn flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-400 hover:text-slate-200 hover:bg-slate-800/50";
             });
 
             document.getElementById('tab-content-' + tabId).classList.remove('hidden');
-            const activeBtn = document.getElementById('tab-btn-' + tabId);
+            document.getElementById('tab-content-' + tabId).parentElement.scrollTop=0;
+            const activeBtn = document.getElementById('tab-btn-' + (week?'week-'+week:tabId));
             activeBtn.setAttribute("aria-current","page");
             activeBtn.className = "tab-btn active flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all bg-brand-600 text-white shadow-md shadow-brand-600/10";
             
@@ -7231,6 +7286,7 @@ Instructions: Offer a hint first for homework. Give a worked solution when reque
 
         // ══════════════════════════════════════════════════════════════════════════
         // On Load Initializations
+        document.addEventListener('DOMContentLoaded',()=>showLogicWeek(1));
         window.onload = function() {
             calculateBases();
             calculateOverflow();

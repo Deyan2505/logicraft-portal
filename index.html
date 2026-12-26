@@ -4229,6 +4229,10 @@ function bindSurfaceView(canvas,angle,tilt,render){
 #final13 .stats13{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(138px,100%),1fr));gap:8px}
 #final13 .stats13 div{background:#162a45;border-radius:12px;padding:10px;font-size:13px}
 #final13 .stats13 b{display:block;font-size:20px;color:#7af3dd}
+.extra13{background:radial-gradient(ellipse,#142649,#060e20);padding:12px;border-radius:16px;overflow:auto}
+.extra13 canvas{width:100%;cursor:grab}
+.extra13:fullscreen canvas{max-height:55vh;object-fit:contain}
+.extra13 [hidden]{display:none!important}
 #final13 svg{max-width:680px}
 </style>
 <div id="final13">
@@ -4238,7 +4242,7 @@ function bindSurfaceView(canvas,angle,tilt,render){
 <div id="stage13">
 <div class="stats13"><div>Exact probability<b id="exact13"></b></div><div>Sample estimate<b id="obs13"></b></div><div>Standard error<b id="se13"></b></div></div>
 <canvas id="surface13" width="1200" height="720" aria-label="Normal approximation to the distribution of sample proportions by sample size. The highlighted curve shows the chosen size."></canvas>
-<button id="three13">3D surface</button><button id="hist13">Sample histogram</button><button id="full13">Full screen</button>
+<button id="three13">3D surface</button><button id="hist13">3D histogram</button><button id="flatHist13">2D histogram</button><button id="full13">Full screen</button>
 <label>People per sample · <b id="size13"></b><input id="n13" type="range" min="0" max="8" value="2"></label>
 <div id="sizes13"><button>100</button><button>445</button><button>1,000</button><button>10,000</button></div>
 <button id="one13">Draw one sample</button><button id="batch13">Run 1,000</button><button id="clear13">Reset</button>
@@ -4246,15 +4250,16 @@ function bindSurfaceView(canvas,angle,tilt,render){
 <details id="angleBox13"><summary>Rotation and tilt</summary><label>Viewing angle<input id="angle13" type="range" min="-180" max="180" value="-60"></label><label id="tilt13Control">Tilt up or down<input type="range" id="tilt13" min="6" max="78" value="27"></label></details>
 </div>
 <p>Drag the 3D surface left or right to rotate and up or down to tilt. Each fixed-size cross-section shows a normal approximation centered at 13%. Depth represents sample size on a logarithmic scale. Height is density. The display spans 0% to 26%, so some tails extend beyond the frame. Gold highlights the selected size. As n grows, the curve narrows and rises while its total area stays one.</p>
-<p>Run 1,000 to see actual sample proportions. The bars group samples by their distance from 13% in standard errors. The gold curve is the standard normal reference. Changing n clears old trials. Repeating trials at the same n improves the estimate of the probability. Increasing n changes the probability itself.</p>
+<p>Run 1,000 to see actual sample proportions. Drag any 3D chart horizontally to rotate or vertically to tilt. Select 2D for a flat comparison. The bars group samples by their distance from 13% in standard errors. The gold curve is the standard normal reference. Changing n clears old trials. Repeating trials at the same n improves the estimate of the probability. Increasing n changes the probability itself.</p>
 <p>If you quadruple n, what happens to the standard error?</p><div class="ask13"><button>It halves</button><button>It falls to a quarter</button></div><span class="reply" role="status"></span>
 </article>
 <article class="deepLab"><small>01 · LAW OF LARGE NUMBERS</small><h3>Follow one sample as it grows</h3>
 <p>Each left-handed person contributes 1, everyone else 0. The running average is the fraction of ones so far. Follow a single sequence. The shaded band extends three percentage points on either side of 13%.</p>
+<p>The gold path tracks your sample. Four teal paths show independent repeats. Height is the running proportion. Depth separates runs. Use 2D to inspect the band around 13%.</p><div class="extra13" id="pathView13">
 <svg id="path13" viewBox="0 0 520 210" aria-label="Running fraction against the population proportion of thirteen percent"></svg>
 <label>People observed · <b id="seen13"></b><input id="step13" type="range" min="1" max="1000" value="100"></label>
 <button id="play13">Play to 1,000</button><button id="new13">New sequence</button>
-<div class="result" id="runOut13"></div>
+<div class="result" id="runOut13"></div></div>
 <p>For independent, identically distributed observations with a finite mean μ, the weak law says P(|X̄ − μ| ≥ ε) → 0 for every fixed ε > 0. A single path can still wander farther from μ on its next step.</p>
 <details open><summary>Why does the average settle?</summary><p>For finite variance σ², independence makes the variance of the sum nσ². Dividing by n to form the mean divides variance by n². Thus Var(X̄) = σ²/n. Chebyshev bounds the chance of missing μ by at least ε by σ²/(nε²), which tends to zero.</p></details>
 <p>Does the running proportion have to get closer after every draw?</p><div class="ask13"><button>Yes</button><button>No</button></div><span class="reply" role="status"></span>
@@ -4271,18 +4276,20 @@ function bindSurfaceView(canvas,angle,tilt,render){
 </article>
 <article class="deepLab"><small>03 · BOUNDS OR EXACT ANSWERS?</small><h3>How much food should a shelter prepare?</h3>
 <p>The shelter sees 15 cats per day on average. With no distribution specified, Markov gives P(X ≥ t) ≤ E[X]/t for nonnegative X and t > 0. With 30 portions, running out means at least 31 cats. The chance is at most 15/31.</p>
-<label>Portions · <b id="foodVal13"></b><input id="food13" type="range" min="15" max="180" value="30"></label>
-<div class="result" id="foodOut13" aria-live="polite"></div>
+<p>Compare shelters averaging 10 to 20 cats a day. Height is the upper bound on shortage risk. The gold line follows the original mean of 15.</p><div class="extra13" id="foodChartView13">
+<svg viewBox="0 0 520 190" id="foodChart13" aria-label="Markov bound versus portions"></svg><label>Portions · <b id="foodVal13"></b><input id="food13" type="range" min="15" max="180" value="30"></label>
+<div class="result" id="foodOut13" aria-live="polite"></div></div>
 <p>To guarantee at least 90% coverage using this bound, require 15/(portions + 1) ≤ 0.10. That gives 149 portions or 14.9 kg at 100 g each. This is a conservative plan.</p>
 <p>Chebyshev uses variance to bound deviations in either direction. For 11 independent uniform digits from 0 to 9, each variance is 8.25. The average has variance 8.25/11 = 0.75. Its chance of missing 4.5 by at least 1 is at most 0.75.</p>
 <p>Does the shelter necessarily run out on 10% of days with 149 portions?</p><div class="ask13"><button>No</button><button>Yes</button></div><span class="reply" role="status"></span>
 </article>
 <article class="deepLab"><small>04 · FINAL APPLICATION</small><h3>When will the car park fill?</h3>
 <p>An empty car park opens at 7 am with 250 spaces. Arrivals follow a Poisson process averaging 6.5 cars every five minutes. Nobody leaves before noon. Move the clock and compare the exact chance of filling up with the CLT estimate.</p>
+<p>Depth compares capacities from 210 to 290 spaces. Height gives the chance of being full. Gold follows the 250-space lot. The white dot tracks your time.</p><div class="extra13" id="parkingView13">
 <svg id="parking13" viewBox="0 0 520 176" aria-label="Cumulative probability of filling the car park between seven and noon"></svg>
 <label>Time · <b id="clock13"></b><input id="mins13" type="range" min="0" max="300" value="180"></label>
 <button id="ten13">10 am</button><button id="target13">First minute at 80%</button>
-<div id="parkOut13" class="result" aria-live="polite"></div>
+<div id="parkOut13" class="result" aria-live="polite"></div></div>
 <p>At 10 am, 36 five-minute periods have passed. The arrival count has mean and variance 36 × 6.5 = 234. Full means at least 250 arrivals. Subtract the probabilities for 0 through 249 from one, or approximate with a normal curve using the corrected cutoff 249.5.</p>
 <details><summary>Another route through waiting times</summary><p>At 78 arrivals per hour, each independent exponential wait has mean 1/78 hour and SD 1/78 hour. The time of arrival 250 is their sum. Its approximate 80th percentile is (250 + 0.8416√250)/78 ≈ 3.38 hours after opening. Compare that estimate with the first whole minute above.</p></details>
 <details><summary>Extension · Moment generating functions</summary><p>M(t) = E[exp(tX)] determines a distribution when finite in a neighborhood of zero. Its first two derivatives at zero give E[X] and E[X²]. Independence turns the MGF of a sum into a product. A Bernoulli observation has M(t) = 1−p + p exp(t), so n independent trials give (1−p + p exp(t))ⁿ.</p></details>
@@ -4320,8 +4327,84 @@ function line(pts,color,width=1,fill){
 function label(x,y,str,col='#e4efff'){
  g.font='bold 16px system-ui';g.textAlign='center';g.strokeStyle='#061123';g.lineWidth=4;g.strokeText(str,x,y);g.fillStyle=col;g.fillText(str,x,y)
 }
+function camera(canvas,yaw,pitch){
+ const ctx=canvas.getContext('2d'),a=yaw*Math.PI/180,b=pitch*Math.PI/180,c=Math.cos(a),s=Math.sin(a)
+ const dep=(x,y)=>200*x*s+98*y*c,span=240*Math.sin(b),z=155*Math.cos(b),scale=Math.min(1,290/(2*span+z))
+ const P=(x,y,h=0)=>[300+scale*(200*x*c-98*y*s),190+scale*(dep(x,y)*Math.sin(b)+z*(.5-h))]
+ ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,600,360)
+ function stroke(points,col,width=1,fill){
+ ctx.beginPath();points.forEach(pt=>ctx.lineTo(...pt))
+ if(fill){ctx.closePath();ctx.fillStyle=fill;ctx.fill()}
+ ctx.strokeStyle=col;ctx.lineWidth=width;ctx.stroke()
+ }
+ function textAt(pt,msg,col='#eaf3ff'){
+ ctx.font='bold 16px system-ui';ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='#071427';ctx.strokeText(msg,...pt);ctx.fillStyle=col;ctx.fillText(msg,...pt)
+ }
+ for(let i=-10;i<=10;i++){
+ stroke([P(i/10,-1),P(i/10,1)],'#304662');stroke([P(-1,i/10),P(1,i/10)],'#304662')
+ }
+ function mark(x,y,h){
+ stroke([P(x,y),P(x,y,h)],'white',1.6)
+ ctx.beginPath();ctx.arc(...P(x,y,h),5,0,7);ctx.fillStyle='white';ctx.fill()
+ }
+ return {P,dep,stroke,textAt,mark}
+}
+function histogram3(){
+ const {P,dep,stroke,textAt}=camera(cv,v('angle'),v('tilt')),peak=Math.max(.12,...counts.map(x=>x/(trials||1)))
+ const faces=[]
+ counts.forEach((q,i)=>{
+ if(!q)return
+ const x=i/16-1,r=x+.057,h=q/trials/peak
+ const base=[[x,-.21],[r,-.21],[r,.21],[x,.21]]
+ base.forEach(([u,w],j)=>{
+ const [l,m]=base[(j+1)%4]
+ faces.push([dep((u+l)/2,(w+m)/2),[P(u,w),P(l,m),P(l,m,h),P(u,w,h)],j%2?'#146889':'#1d9b9c'])
+ })
+ faces.push([dep((x+r)/2,0)+24,base.map(([u,w])=>P(u,w,h)),'#74f5d8'])
+ })
+ faces.sort((a,b)=>a[0]-b[0]).forEach(([,q,f])=>stroke(q,'#93e8ff88',.65,f))
+ stroke(seq(161,i=>P(i/80-1,0,.25*Math.exp(-.5*(i/20-4)**2)/Math.sqrt(2*Math.PI)/peak)),'#ffca70',3)
+ for(let i=-4;i<=4;i+=2)textAt(P(i/4,.46),String(i))
+ textAt([300,23],trials?trials+' samples · '+(trials-counts.reduce((a,b)=>a+b,0))+' outside [−4, 4)':'Run samples to add bars')
+ textAt([300,348],'Standard errors from 13%')
+}
+function panel13(id,caption,render){
+ const host=el(id+'View'),flat=el(id)
+ host.insertAdjacentHTML("afterbegin",'<small>'+caption+'</small><div><button>3D</button><button>2D</button><button>Reset view</button><button>Full screen</button></div><canvas width="1200" height="720" aria-label="'+caption+'"></canvas><details><summary>Rotation and tilt</summary><label>Rotate<input type="range" min="-180" max="180" value="-18"></label><label>Tilt<input type="range" min="6" max="78" value="24"></label></details>')
+ const canvas=host.querySelector('canvas'),[yaw,pitch]=host.querySelectorAll('details input'),[three,two,home,full]=host.querySelectorAll('button')
+ canvas.after(flat)
+ const redraw=()=>{if(!canvas.hidden)render(camera(canvas,+yaw.value,+pitch.value))}
+ function mode3(active){
+ canvas.hidden=!active;flat.style.display=active?'none':'block'
+ three.setAttribute('aria-pressed',active);two.setAttribute('aria-pressed',!active)
+ host.querySelector('details').hidden=home.hidden=!active;redraw()
+ }
+ three.onclick=()=>mode3(true);two.onclick=()=>mode3(false)
+ home.onclick=()=>{yaw.value=-18;pitch.value=24;redraw()}
+ full.hidden=!document.fullscreenEnabled
+ full.onclick=()=>document.fullscreenElement?document.exitFullscreen():host.requestFullscreen()
+ document.addEventListener('fullscreenchange',()=>full.textContent=document.fullscreenElement===host?'Exit full screen':'Full screen')
+ bindSurfaceView(canvas,yaw,pitch,redraw);yaw.oninput=redraw
+ return {redraw,init:()=>mode3(true)}
+}
+function field13({P,dep,stroke,textAt,mark},fn,xNow,title,ends,depthNames){
+ const tiles=[]
+ for(let i=0;i<60;i++)for(let j=0;j<16;j++){
+ const x=i/30-1,y=j/8-1,h=fn(x,y)
+ const pts=[[x,y],[x+1/30,y],[x+1/30,y+.125],[x,y+.125]].map(([l,m])=>P(l,m,fn(l,m)))
+ tiles.push([dep(x,y),pts,'hsla('+(235-77*h)+',72%,'+(42+17*h)+'%,.8)'])
+ }
+ tiles.sort((a,b)=>a[0]-b[0]).forEach(([,q,f])=>stroke(q,'#c4efff55',.6,f))
+ stroke(seq(161,i=>{const x=i/80-1;return P(x,0,fn(x,0))}),'#ffca70',3)
+ mark(xNow,0,fn(xNow,0))
+ textAt([300,23],title,'#ffce7e')
+ ends.forEach((s,i)=>textAt(P((i-1)*.92,1.22),s))
+ depthNames.forEach((s,i)=>textAt(P(-1.17,(i*2-1)*.76,fn(-1,i*2-1)),s))
+}
+let flatBars=false
 function draw(){
  g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,600,360)
+ if(hist&&!flatBars)return histogram3()
  if(hist){
  const scale=240/Math.max(.12,...counts.map(c=>c/(trials||1)))
  counts.forEach((c,i)=>{const h=c*scale/(trials||1);g.fillStyle='#50d6c2';g.fillRect(44+i*16,294-h,15,h)})
@@ -4354,8 +4437,9 @@ function draw(){
  for(const x of [-1,0,1])label(...proj(x,-1.14),['0%','13%','26%'][x+1])
  label(...proj(1.15,.94),'10,000');label(...proj(1.16,-.8),'25')
 }
-function view(b){
- hist=b;el('hist').setAttribute('aria-pressed',b);el('three').setAttribute('aria-pressed',!b);el('angleBox').hidden=b;cv.style.touchAction=b?'pan-y':'none';cv.style.cursor=b?'auto':'grab';draw()
+function view(b,flat=false){
+ flatBars=flat;el("flatHist").setAttribute("aria-pressed",flat)
+ hist=b;el('hist').setAttribute('aria-pressed',b&&!flat);el('three').setAttribute('aria-pressed',!b);el('angleBox').hidden=flat;cv.style.touchAction=flat?'pan-y':'none';cv.style.cursor=flat?'auto':'grab';draw()
 }
 function setup(){
  n=sizes[v('n')];se=Math.sqrt(V/n);k=Math.ceil(n/10)
@@ -4381,41 +4465,64 @@ function simulate(times){
 el('n').oninput=setup;el('one').onclick=()=>simulate(1);el('batch').onclick=()=>simulate(1000)
 el('clear').onclick=()=>{el('n').value=2;el('tilt').value=27;el('angle').value=-60;setup()}
 for(const b of el('sizes').children)b.onclick=()=>{el('n').value=sizes.indexOf(Number(b.textContent.replace(',','')));setup()}
-el('three').onclick=()=>view(false);el('hist').onclick=()=>view(true);el('angle').oninput=draw
+el('three').onclick=()=>view(false);el('hist').onclick=()=>view(true);el('flatHist').onclick=()=>view(true,true);el('angle').oninput=draw
 bindSurfaceView(cv,el('angle'),el('tilt'),draw)
 el('full').hidden=!document.fullscreenEnabled
 el('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():el('stage').requestFullscreen()
 document.addEventListener('fullscreenchange',()=>put('full',document.fullscreenElement===el('stage')?'Exit full screen':'Full screen'))
 setup()
-let series,timer
+let series,timer,replicas
+const track=panel13('path','Running proportion · five samples',({P,dep,stroke,textAt,mark})=>{
+ const m=v('step')
+ const rows=[series,...replicas].map((arr,i)=>[arr,i*.5-1,i]).sort((a,b)=>dep(0,a[1])-dep(0,b[1]))
+ for(const [arr,y,i] of rows){
+ stroke([P(-1,y,.13),P(1,y,.13)],'#bfcfff80')
+ const pts=seq(m,j=>P(2*j/999-1,y,arr[j]/(j+1)))
+ stroke(pts,i?'#65e6ceaa':'#ffca70',i?1.3:2.5)
+ if(!i)mark(2*(m-1)/999-1,y,arr[m-1]/m)
+ }
+ textAt([300,24],'Observed · '+m+' of 1,000')
+ textAt(P(-1,1.2),'1');textAt(P(1,1.2),'1,000')
+})
 function stop(){clearInterval(timer);timer=null;put('play','Play to 1,000')}
 function path(){
- const m=v('step'),r=series[m-1]/m
+ const m=v('step'),r=series[m-1]/m;track.redraw()
  put('seen',m);put('runOut',series[m-1]+' of '+m+' · '+pct(r)+' left-handed. Distance from 13% · '+(Math.abs(r-p)*100).toFixed(2)+' percentage points.')
  const Y=x=>180-165*x,pts=series.slice(0,m).map((h,i)=>[48+448*i/999,Y(h/(i+1))])
  el('path').innerHTML='<rect x="48" y="153.6" width="448" height="9.9" fill="#194a4d"/><path d="M48 15V180H496M48 158.55H496" stroke="#ffc267" fill="none"/><polyline stroke="#63edda" stroke-width="2" fill="none" points="'+pts.join(' ')+'"/><circle r="4" fill="white" cx="'+pts[m-1][0]+'" cy="'+Y(r)+'"/><g fill="white" font-size="13"><text x="4" y="19">100%</text><text x="8" y="162">13%</text><text x="45" y="200">1</text><text x="456" y="200">1,000</text></g>'
 }
-function fresh(){stop();let count=0;series=seq(1000,()=>count+=+(Math.random()<p));el('step').value=100;path()}
+function fresh(){stop();replicas=seq(4,()=>{let t=0;return seq(1000,()=>t+=+(Math.random()<p))});let count=0;series=seq(1000,()=>count+=+(Math.random()<p));el('step').value=500;path()}
 el('step').oninput=()=>{stop();path()};el('new').onclick=fresh
 el('play').onclick=()=>{if(timer)return stop();if(v('step')===1000)el('step').value=1;put('play','Pause');timer=setInterval(()=>{el('step').value=v('step')+5;path();if(v('step')===1000)stop()},30)}
-fresh()
+fresh();track.init()
+const shelter=panel13('foodChart','Shortage bound · mean daily visits',cam=>field13(cam,(x,y)=>Math.min(1,(15+5*y)/(16+82.5*(x+1))),(v('food')-15)/82.5-1,'Portions · '+v('food'),['15','98','180'],['10','20']))
 function food(){
+ const x=40+(v('food')-15)*440/165
+ el('foodChart').innerHTML='<path d="M40 15V155H480" stroke="white" fill="none"/><polyline fill="none" stroke="#66efcf" stroke-width="3" points="'+seq(166,i=>[40+i*440/165,155-140*15/(16+i)]).join(' ')+'"/><path d="M'+x+' 15V155" stroke="#ffc568"/><g fill="white" font-size="14"><text x="40" y="178">15</text><text x="452" y="178">180</text><text x="0" y="15">100%</text><text x="6" y="155">0%</text></g>'
+ shelter.redraw()
  const b=15/(v('food')+1);put('foodVal',v('food'));put('foodOut','Shortage probability ≤ '+pct(b)+' · Coverage probability ≥ '+pct(1-b))
 }
-el('food').oninput=food;food()
+el('food').oninput=food;food();shelter.init()
 const park=seq(301,i=>{
  const l=i*1.3
  let mass=Math.exp(-l),sum=mass
  for(let j=1;j<250;j++){mass*=l/j;sum+=mass}
  return Math.max(0,1-sum)
 })
+const lots=seq(17,j=>seq(61,i=>{
+ const l=i*6.5
+ let mass=Math.exp(-l),sum=mass
+ for(let k=1;k<210+5*j;k++){mass*=l/k;sum+=mass}
+ return Math.max(0,1-sum)
+}))
+const garage=panel13('parking','Probability of filling · spaces',cam=>field13(cam,(x,y)=>Math.abs(y)<.001?park[Math.round((x+1)*150)]:lots[Math.round((y+1)*8)][Math.round((x+1)*30)],v('mins')/150-1,'250 spaces · '+el('clock').textContent,['7 am','9:30','Noon'],['210','290']))
 function time(){
  const t=v('mins'),x=40+1.5*t,l=1.3*t
  put('clock',(7+Math.floor(t/60))+':'+String(t%60).padStart(2,'0')+' am'.replace('am',t===300?'pm':'am'))
- put('parkOut','Exact Poisson probability · '+pct(park[t])+' · '+(l>=10?'Normal approximation with continuity correction · '+pct(phi13((l-249.5)/Math.sqrt(l))):'Mean too small for a useful normal approximation.'))
+ garage.redraw();put('parkOut','Exact Poisson probability · '+pct(park[t])+' · '+(l>=10?'Normal approximation with continuity correction · '+pct(phi13((l-249.5)/Math.sqrt(l))):'Mean too small for a useful normal approximation.'))
  el('parking').innerHTML='<path stroke="#ffc568" stroke-dasharray="6 4" d="M40 44H490"/><polyline fill="none" stroke="#63e7d2" stroke-width="3" points="'+park.map((r,i)=>[40+1.5*i,140-120*r]).join(' ')+'"/><path d="M'+x+' 15V140" stroke="white"/><circle cx="'+x+'" cy="'+(140-120*park[t])+'" fill="#ffc568" r="6"/><g fill="white" font-size="13"><text y="48" x="5">80%</text><text x="36" y="163">7 am</text><text x="290" y="163">10 am</text><text x="456" y="163">Noon</text></g>'
 }
-el('mins').oninput=time;el('ten').onclick=()=>{el('mins').value=180;time()};el('target').onclick=()=>{el('mins').value=park.findIndex(x=>x>=.8);time()};time()
+el('mins').oninput=time;el('ten').onclick=()=>{el('mins').value=180;time()};el('target').onclick=()=>{el('mins').value=park.findIndex(x=>x>=.8);time()};time();garage.init()
 const tips=[['Correct. √(4n) = 2√n, so the standard error halves.','Variance falls to a quarter. Take its square root for the standard error.'],['One more observation can pull the average away from the target.','Correct. The law describes probabilities as n grows.'],['That boundary leaves out the mass at 30.','Correct. The cell centered at 30 ends at 30.5.'],['Correct. A bound limits risk without specifying its actual value.','The mean alone does not determine the shortage rate.'],['Correct. Additional cars can arrive even when no spaces remain.','Count all arrivals, including cars turned away.']]
 document.querySelectorAll('#final13 .ask13').forEach((r,i)=>[...r.children].forEach((b,j)=>b.onclick=()=>r.nextElementSibling.textContent=tips[i][j]))
 })()

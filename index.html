@@ -1854,6 +1854,7 @@
 <button onclick="switchProbTab('density')" id="prob-tab-btn-density" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 10 · Joint Densities</button>
 <button onclick="switchProbTab('expect')" id="prob-tab-btn-expect" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 11 · Total Expectation</button>
 <button onclick="switchProbTab('gaussian')" id="prob-tab-btn-gaussian" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 12 · Bivariate Normal</button>
+<button onclick="switchProbTab('limits')" id="prob-tab-btn-limits" class="prob-tab-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300">Week 13 · Limit Theorems</button>
                         <div class="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-3 mt-6 mb-2">📅 Course Content</div>
                         <button onclick="switchProbTab('prob-weekly')" id="prob-tab-btn-prob-weekly" class="prob-tab-btn flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
@@ -4050,7 +4051,7 @@ el('n').oninput=el('clear').onclick=()=>coins(0);el('flip').onclick=()=>coins(1)
 <details open><summary>Chebyshev uses the spread too</summary><p>Apply Markov to the nonnegative squared deviation (X−μ)². For d > 0, P(|X−μ| ≥ d) ≤ Var(X)/d². A digit has variance 28.5 − 4.5² = 8.25. Independence gives the average of 11 digits variance 8.25/11 = 0.75. Its chance of missing 4.5 by at least 1 is at most 0.75.</p></details>
 <p>Does an upper bound of 0.75 say the event occurs 75% of the time?</p><div class="ask12"><button>No</button><button>Yes</button></div><span class="reply" role="status"></span>
 <details><summary>Connect Weeks 11 and 13</summary><p>In the shoe model, total variance gives 16 = 12 + 4. The conditional mean has variance (2/√14)² × 14 = 4. For independent normal scores with mean 80 and SD 10, the average of five is exactly normal with SD 10/√5. Thus P(average ≤ 85) = Φ(√5/2) ≈ 0.8682. The sum of ten has mean 800 and SD 10√10, giving P(sum > 790) = Φ(1/√10) ≈ 0.6241. Week 13 asks when a normal approximation works for other distributions.</p></details>
-<button onclick="switchProbTab('prob-quiz');startProbQuiz(12)">Take the Week 12 quiz →</button>
+<button onclick="switchProbTab('prob-quiz');startProbQuiz(12)">Take the Week 12 quiz →</button> <button onclick="switchProbTab('limits')">Continue to Week 13 →</button>
 </article></div>
 <script>
 (()=>{
@@ -4193,6 +4194,208 @@ el('n').oninput=el('clear').onclick=()=>coins(0);el('flip').onclick=()=>coins(1)
  el('upper').setAttribute('width',336*upper);el('true').setAttribute('width',336*exact)
  }
  el('cut').oninput=bound;bound()
+})()
+</script>
+</section>
+<section id="prob-tab-content-limits" class="prob-tab-content hidden">
+<style>
+#final13{max-width:880px;margin:auto}
+#final13 h2{font-size:clamp(24px,4vw,34px);line-height:1.2;font-weight:750;margin:12px 0}
+#final13 summary{color:#78e6d4;cursor:pointer;margin-top:15px}
+#stage13{background:radial-gradient(ellipse,#142649,#060e20);padding:12px;border-radius:16px;overflow:auto}
+#stage13 canvas{display:block;width:100%;cursor:grab;touch-action:pan-y}
+#stage13:fullscreen canvas{max-height:46vh;object-fit:contain}
+#final13 .stats13{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(138px,100%),1fr));gap:8px}
+#final13 .stats13 div{background:#162a45;border-radius:12px;padding:10px;font-size:13px}
+#final13 .stats13 b{display:block;font-size:20px;color:#7af3dd}
+#final13 svg{max-width:680px}
+</style>
+<div id="final13">
+<article class="deepLab"><small>WEEK 13 · LIMIT THEOREMS</small>
+<h2>How much can you trust a sample?</h2>
+<p>Suppose 13% of a population is left-handed. Sample independently. Will at least 10% of the people in your sample be left-handed? Try a sample of 100, then compare it with 1,000.</p>
+<div id="stage13">
+<div class="stats13"><div>Exact probability<b id="exact13"></b></div><div>Sample estimate<b id="obs13"></b></div><div>Standard error<b id="se13"></b></div></div>
+<canvas id="surface13" width="1200" height="720" aria-label="Normal approximation to the distribution of sample proportions by sample size. The highlighted curve shows the chosen size."></canvas>
+<button id="three13">3D surface</button><button id="hist13">Sample histogram</button><button id="full13">Full screen</button>
+<label>People per sample · <b id="size13"></b><input id="n13" type="range" min="0" max="8" value="2"></label>
+<div id="sizes13"><button>100</button><button>445</button><button>1,000</button><button>10,000</button></div>
+<button id="one13">Draw one sample</button><button id="batch13">Run 1,000</button><button id="clear13">Reset</button>
+<div class="result" id="result13" role="status"></div>
+<details id="angleBox13"><summary>Rotate the surface</summary><label>Viewing angle<input id="angle13" type="range" min="-180" max="180" value="-60"></label></details>
+</div>
+<p>Drag the 3D model sideways. Each fixed-size cross-section shows a normal approximation centered at 13%. Depth represents sample size on a logarithmic scale. Height is density. The display spans 0% to 26%, so some tails extend beyond the frame. Gold highlights the selected size. As n grows, the curve narrows and rises while its total area stays one.</p>
+<p>Run 1,000 to see actual sample proportions. The bars group samples by their distance from 13% in standard errors. The gold curve is the standard normal reference. Changing n clears old trials. Repeating trials at the same n improves the estimate of the probability. Increasing n changes the probability itself.</p>
+<p>If you quadruple n, what happens to the standard error?</p><div class="ask13"><button>It halves</button><button>It falls to a quarter</button></div><span class="reply" role="status"></span>
+</article>
+<article class="deepLab"><small>01 · LAW OF LARGE NUMBERS</small><h3>Follow one sample as it grows</h3>
+<p>Each left-handed person contributes 1, everyone else 0. The running average is the fraction of ones so far. Follow a single sequence. The shaded band extends three percentage points on either side of 13%.</p>
+<svg id="path13" viewBox="0 0 520 210" aria-label="Running fraction against the population proportion of thirteen percent"></svg>
+<label>People observed · <b id="seen13"></b><input id="step13" type="range" min="1" max="1000" value="100"></label>
+<button id="play13">Play to 1,000</button><button id="new13">New sequence</button>
+<div class="result" id="runOut13"></div>
+<p>For independent, identically distributed observations with a finite mean μ, the weak law says P(|X̄ − μ| ≥ ε) → 0 for every fixed ε > 0. A single path can still wander farther from μ on its next step.</p>
+<details open><summary>Why does the average settle?</summary><p>For finite variance σ², independence makes the variance of the sum nσ². Dividing by n to form the mean divides variance by n². Thus Var(X̄) = σ²/n. Chebyshev bounds the chance of missing μ by at least ε by σ²/(nε²), which tends to zero.</p></details>
+<p>Does the running proportion have to get closer after every draw?</p><div class="ask13"><button>Yes</button><button>No</button></div><span class="reply" role="status"></span>
+</article>
+<article class="deepLab"><small>02 · CENTRAL LIMIT THEOREM</small><h3>Compare many samples of the same size</h3>
+<p>For independent, identically distributed observations with finite positive variance, Z = (X̄ − μ)/(σ/√n) approaches a standard normal distribution as n increases. The weak law tells us where averages concentrate. The CLT describes the shape of their fluctuations after rescaling.</p>
+<p>For a sum S, use mean nμ and SD σ√n. For an average, use mean μ and standard error σ/√n. With normal observations these distributions are exactly normal for every n. With binary observations, check that both expected counts np and n(1−p) are large enough for the approximation to be useful.</p>
+<h3>Why do the answers differ?</h3>
+<p>For the sample above, K counts left-handed people. It is binomial with p = 0.13 and variance 0.1131n. For n = 100 we need K ≥ 10. The uncorrected CLT uses 10 as its boundary. A continuity correction includes the whole cell centered at 10 by starting at 9.5.</p>
+<div class="result" id="compare13"></div>
+<p>For any n, round the required count up to the next integer if necessary. The exact calculation sums binomial masses. The two approximations use areas under continuous curves.</p>
+<details open><summary>Plan for a 97% chance</summary><p>Using the uncorrected proportion approximation, solve Φ(0.03√(n/0.1131)) ≥ 0.97. The 97th percentile is about 1.8808, so n ≥ 444.53. Round up to 445. Select 445 above to check the exact probability. The whole-person threshold jumps whenever another success becomes necessary, so this estimate does not establish an exact minimum.</p></details>
+<p>Which boundary includes the entire cell for K ≤ 30?</p><div class="ask13"><button>29.5</button><button>30.5</button></div><span class="reply" role="status"></span>
+</article>
+<article class="deepLab"><small>03 · BOUNDS OR EXACT ANSWERS?</small><h3>How much food should a shelter prepare?</h3>
+<p>The shelter sees 15 cats per day on average. With no distribution specified, Markov gives P(X ≥ t) ≤ E[X]/t for nonnegative X and t > 0. With 30 portions, running out means at least 31 cats. The chance is at most 15/31.</p>
+<label>Portions · <b id="foodVal13"></b><input id="food13" type="range" min="15" max="180" value="30"></label>
+<div class="result" id="foodOut13" aria-live="polite"></div>
+<p>To guarantee at least 90% coverage using this bound, require 15/(portions + 1) ≤ 0.10. That gives 149 portions or 14.9 kg at 100 g each. This is a conservative plan.</p>
+<p>Chebyshev uses variance to bound deviations in either direction. For 11 independent uniform digits from 0 to 9, each variance is 8.25. The average has variance 8.25/11 = 0.75. Its chance of missing 4.5 by at least 1 is at most 0.75.</p>
+<p>Does the shelter necessarily run out on 10% of days with 149 portions?</p><div class="ask13"><button>No</button><button>Yes</button></div><span class="reply" role="status"></span>
+</article>
+<article class="deepLab"><small>04 · FINAL APPLICATION</small><h3>When will the car park fill?</h3>
+<p>An empty car park opens at 7 am with 250 spaces. Arrivals follow a Poisson process averaging 6.5 cars every five minutes. Nobody leaves before noon. Move the clock and compare the exact chance of filling up with the CLT estimate.</p>
+<svg id="parking13" viewBox="0 0 520 176" aria-label="Cumulative probability of filling the car park between seven and noon"></svg>
+<label>Time · <b id="clock13"></b><input id="mins13" type="range" min="0" max="300" value="180"></label>
+<button id="ten13">10 am</button><button id="target13">First minute at 80%</button>
+<div id="parkOut13" class="result" aria-live="polite"></div>
+<p>At 10 am, 36 five-minute periods have passed. The arrival count has mean and variance 36 × 6.5 = 234. Full means at least 250 arrivals. Subtract the probabilities for 0 through 249 from one, or approximate with a normal curve using the corrected cutoff 249.5.</p>
+<details><summary>Another route through waiting times</summary><p>At 78 arrivals per hour, each independent exponential wait has mean 1/78 hour and SD 1/78 hour. The time of arrival 250 is their sum. Its approximate 80th percentile is (250 + 0.8416√250)/78 ≈ 3.38 hours after opening. Compare that estimate with the first whole minute above.</p></details>
+<details><summary>Extension · Moment generating functions</summary><p>M(t) = E[exp(tX)] determines a distribution when finite in a neighborhood of zero. Its first two derivatives at zero give E[X] and E[X²]. Independence turns the MGF of a sum into a product. A Bernoulli observation has M(t) = 1−p + p exp(t), so n independent trials give (1−p + p exp(t))ⁿ.</p></details>
+<p>Can a full car park have more than 250 arrivals?</p><div class="ask13"><button>Yes</button><button>No</button></div><span class="reply" role="status"></span>
+<p><b>Finish the course.</b> Explain when you can give a bound, when you have an exact distribution and when a normal approximation is useful.</p>
+<button onclick="switchProbTab('prob-quiz');startProbQuiz(13)">Take the Week 13 quiz →</button><button onclick="switchProbTab('prob-weekly')">Review all 13 weeks</button>
+</article></div>
+<script>
+(()=>{
+const el=k=>document.getElementById(k+'13'),v=k=>+el(k).value,put=(k,t)=>el(k).textContent=t
+const p=.13,V=.1131,seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)),sizes=[25,50,100,200,445,500,1000,2500,10000]
+const pct=x=>x>0.9999995?'≈ 100%':(100*x).toFixed(3)+'%'
+function phi13(x){
+ if(x<-8)return 0
+ if(x>8)return 1
+ let a=x,sum=x
+ for(let i=1;i<=110;i++){a*=x*x/(2*i+1);sum+=a}
+ return Math.max(0,Math.min(1,.5+Math.exp(-x*x/2)*sum/Math.sqrt(2*Math.PI)))
+}
+function binTail(n,k){
+ const m=Math.floor((n+1)*p)
+ let total=1,above=+(m>=k),a=1
+ for(let i=m;i>0;i--){a*=i*(1-p)/((n-i+1)*p);total+=a;if(i-1>=k)above+=a}
+ a=1
+ for(let i=m;i<n;i++){a*=(n-i)*p/((i+1)*(1-p));total+=a;if(i+1>=k)above+=a}
+ return above/total
+}
+const cv=el('surface'),g=cv.getContext('2d')
+let n,k,se,hist=false,counts,trials,wins,drag
+function line(pts,color,width=1,fill){
+ g.beginPath();pts.forEach(q=>g.lineTo(...q))
+ if(fill){g.closePath();g.fillStyle=fill;g.fill()}
+ g.strokeStyle=color;g.lineWidth=width;g.stroke()
+}
+function label(x,y,str,col='#e4efff'){
+ g.font='bold 16px system-ui';g.textAlign='center';g.strokeStyle='#061123';g.lineWidth=4;g.strokeText(str,x,y);g.fillStyle=col;g.fillText(str,x,y)
+}
+function draw(){
+ g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,600,360)
+ if(hist){
+ const scale=240/Math.max(.12,...counts.map(c=>c/(trials||1)))
+ counts.forEach((c,i)=>{const h=c*scale/(trials||1);g.fillStyle='#50d6c2';g.fillRect(44+i*16,294-h,15,h)})
+ line(seq(201,i=>[44+512*i/200,294-scale*.25*Math.exp(-.5*(i/25-4)**2)/Math.sqrt(2*Math.PI)]),'#ffc564',3)
+ line([[44,294],[556,294]],'#bcd1ee')
+ for(let i=-4;i<=4;i++)label(300+i*64,315,i)
+ label(300,343,'Standard errors from 13%')
+ label(300,24,trials?trials+' samples · '+(trials-counts.reduce((a,b)=>a+b,0))+' outside [−4, 4)':'Run samples to add bars')
+ return
+ }
+ const t=v('angle')*Math.PI/180,c=Math.cos(t),s=Math.sin(t)
+ const depth=(x,y)=>x*s+y*c,proj=(x,y,h=0)=>[300+182*x*c-150*y*s,225+77*depth(x,y)-132*h]
+ const height=(x,y)=>{const ratio=Math.sqrt(25*400**((y+1)/2)/10000);return ratio*Math.exp(-.5*(x*.13*ratio*100/Math.sqrt(V))**2)}
+ const tiles=[],X=i=>Math.sinh(4*i/40)/Math.sinh(4)
+ for(let i=-10;i<=10;i++){
+ line([proj(i/10,-1),proj(i/10,1)],'#273c5b');line([proj(-1,i/10),proj(1,i/10)],'#273c5b')
+ }
+ for(let i=-40;i<40;i++)for(let j=-15;j<15;j++){
+ const x=X(i),y=j/15,h=height(x,y)
+ const pts=[[x,y],[X(i+1),y],[X(i+1),y+1/15],[x,y+1/15]].map(([u,w])=>proj(u,w,height(u,w)))
+ tiles.push([depth((x+X(i+1))/2,y+1/30),pts,'hsla('+(223-85*h)+',78%,'+(45+24*h)+'%,.62)'])
+ }
+ tiles.sort((a,b)=>a[0]-b[0]).forEach(([,q,f])=>line(q,'#93dafa55',.65,f))
+ const y=2*Math.log(n/25)/Math.log(400)-1
+ const pts=seq(161,i=>{const x=X(i/2-40);return proj(x,y,height(x,y))})
+ line([proj(-1,y),...pts,proj(1,y)],'transparent',1,'#ffba4c77');line(pts,'#ffcb67',3)
+ label(300,24,'Sample proportion · n = '+n,'#ffcf81')
+ for(const x of [-1,0,1])label(...proj(x,-1.14),['0%','13%','26%'][x+1])
+ label(...proj(1.15,.94),'10,000');label(...proj(1.16,-.8),'25')
+}
+function view(b){
+ hist=b;el('hist').setAttribute('aria-pressed',b);el('three').setAttribute('aria-pressed',!b);el('angleBox').hidden=b;draw()
+}
+function setup(){
+ n=sizes[v('n')];se=Math.sqrt(V/n);k=Math.ceil(n/10)
+ counts=Array(32).fill(0);trials=wins=0
+ const exact=binTail(n,k)
+ put('exact',pct(exact));put('size',n);put('se',(se*100).toFixed(3)+' pp');put('obs','—')
+ put('result','Target · '+k+' or more left-handed people out of '+n+'. Standard error is shown in percentage points (pp).')
+ put('compare','n = '+n+' · Exact '+pct(exact)+' · Uncorrected CLT '+pct(phi13(.03/se))+' · Corrected at '+(k-.5)+' → '+pct(phi13((n*p-k+.5)/Math.sqrt(n*V))))
+ for(const b of el('sizes').children)b.setAttribute('aria-pressed',Number(b.textContent.replace(',',''))===n)
+ view(false)
+}
+function simulate(times){
+ let h
+ for(let j=0;j<times;j++){
+ h=0;for(let i=0;i<n;i++)if(Math.random()<p)h++
+ trials++;if(h>=k)wins++
+ const b=Math.floor(16+4*(h/n-p)/se)
+ if(b>=0&&b<32)counts[b]++
+ }
+ put('obs',pct(wins/trials));put('result',wins+' of '+trials+' samples reached the target. Last sample · '+h+' of '+n+' ('+pct(h/n)+').')
+ view(true)
+}
+el('n').oninput=setup;el('one').onclick=()=>simulate(1);el('batch').onclick=()=>simulate(1000)
+el('clear').onclick=()=>{el('n').value=2;el('angle').value=-60;setup()}
+for(const b of el('sizes').children)b.onclick=()=>{el('n').value=sizes.indexOf(Number(b.textContent.replace(',','')));setup()}
+el('three').onclick=()=>view(false);el('hist').onclick=()=>view(true);el('angle').oninput=draw
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=[e.clientX,v('angle')]}
+cv.onpointermove=e=>{if(!hist&&drag&&cv.hasPointerCapture(e.pointerId)){el('angle').value=((drag[1]+e.clientX-drag[0]+1980)%360)-180;draw()}}
+el('full').hidden=!document.fullscreenEnabled
+el('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():el('stage').requestFullscreen()
+document.addEventListener('fullscreenchange',()=>put('full',document.fullscreenElement===el('stage')?'Exit full screen':'Full screen'))
+setup()
+let series,timer
+function stop(){clearInterval(timer);timer=null;put('play','Play to 1,000')}
+function path(){
+ const m=v('step'),r=series[m-1]/m
+ put('seen',m);put('runOut',series[m-1]+' of '+m+' · '+pct(r)+' left-handed. Distance from 13% · '+(Math.abs(r-p)*100).toFixed(2)+' percentage points.')
+ const Y=x=>180-165*x,pts=series.slice(0,m).map((h,i)=>[48+448*i/999,Y(h/(i+1))])
+ el('path').innerHTML='<rect x="48" y="153.6" width="448" height="9.9" fill="#194a4d"/><path d="M48 15V180H496M48 158.55H496" stroke="#ffc267" fill="none"/><polyline stroke="#63edda" stroke-width="2" fill="none" points="'+pts.join(' ')+'"/><circle r="4" fill="white" cx="'+pts[m-1][0]+'" cy="'+Y(r)+'"/><g fill="white" font-size="13"><text x="4" y="19">100%</text><text x="8" y="162">13%</text><text x="45" y="200">1</text><text x="456" y="200">1,000</text></g>'
+}
+function fresh(){stop();let count=0;series=seq(1000,()=>count+=+(Math.random()<p));el('step').value=100;path()}
+el('step').oninput=()=>{stop();path()};el('new').onclick=fresh
+el('play').onclick=()=>{if(timer)return stop();if(v('step')===1000)el('step').value=1;put('play','Pause');timer=setInterval(()=>{el('step').value=v('step')+5;path();if(v('step')===1000)stop()},30)}
+fresh()
+function food(){
+ const b=15/(v('food')+1);put('foodVal',v('food'));put('foodOut','Shortage probability ≤ '+pct(b)+' · Coverage probability ≥ '+pct(1-b))
+}
+el('food').oninput=food;food()
+const park=seq(301,i=>{
+ const l=i*1.3
+ let mass=Math.exp(-l),sum=mass
+ for(let j=1;j<250;j++){mass*=l/j;sum+=mass}
+ return Math.max(0,1-sum)
+})
+function time(){
+ const t=v('mins'),x=40+1.5*t,l=1.3*t
+ put('clock',(7+Math.floor(t/60))+':'+String(t%60).padStart(2,'0')+' am'.replace('am',t===300?'pm':'am'))
+ put('parkOut','Exact Poisson probability · '+pct(park[t])+' · '+(l>=10?'Normal approximation with continuity correction · '+pct(phi13((l-249.5)/Math.sqrt(l))):'Mean too small for a useful normal approximation.'))
+ el('parking').innerHTML='<path stroke="#ffc568" stroke-dasharray="6 4" d="M40 44H490"/><polyline fill="none" stroke="#63e7d2" stroke-width="3" points="'+park.map((r,i)=>[40+1.5*i,140-120*r]).join(' ')+'"/><path d="M'+x+' 15V140" stroke="white"/><circle cx="'+x+'" cy="'+(140-120*park[t])+'" fill="#ffc568" r="6"/><g fill="white" font-size="13"><text y="48" x="5">80%</text><text x="36" y="163">7 am</text><text x="290" y="163">10 am</text><text x="456" y="163">Noon</text></g>'
+}
+el('mins').oninput=time;el('ten').onclick=()=>{el('mins').value=180;time()};el('target').onclick=()=>{el('mins').value=park.findIndex(x=>x>=.8);time()};time()
+const tips=[['Correct. √(4n) = 2√n, so the standard error halves.','Variance falls to a quarter. Take its square root for the standard error.'],['One more observation can pull the average away from the target.','Correct. The law describes probabilities as n grows.'],['That boundary leaves out the mass at 30.','Correct. The cell centered at 30 ends at 30.5.'],['Correct. A bound limits risk without specifying its actual value.','The mean alone does not determine the shortage rate.'],['Correct. Additional cars can arrive even when no spaces remain.','Count all arrivals, including cars turned away.']]
+document.querySelectorAll('#final13 .ask13').forEach((r,i)=>[...r.children].forEach((b,j)=>b.onclick=()=>r.nextElementSibling.textContent=tips[i][j]))
 })()
 </script>
 </section>
@@ -4376,7 +4579,7 @@ el('n').oninput=el('clear').onclick=()=>coins(0);el('flip').onclick=()=>coins(1)
                                         <div class="flex items-center gap-4"><span class="w-10 h-10 rounded-xl bg-violet-500/20 border border-violet-500/40 text-violet-400 font-extrabold text-sm flex items-center justify-center shrink-0">13</span><div><h3 class="font-bold text-slate-100 text-sm">Limit Theorems — LLN &amp; CLT</h3><div class="flex flex-wrap gap-1.5 mt-1"><span class="text-[10px] bg-violet-500/10 text-violet-400 px-2 py-0.5 rounded-full">Law of Large Numbers</span><span class="text-[10px] bg-violet-500/10 text-violet-400 px-2 py-0.5 rounded-full">CLT</span><span class="text-[10px] bg-violet-500/10 text-violet-400 px-2 py-0.5 rounded-full">MGF</span></div></div></div>
                                         <svg class="week-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                                     </button>
-                                    <div class="prob-week-body"><div class="px-5 pb-5 border-t border-slate-800/60"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4"><div><h4 class="text-xs font-bold text-violet-400 uppercase tracking-wider mb-3">Key Concepts</h4><ul class="space-y-2 text-xs text-slate-300"><li class="flex items-start gap-2"><span class="text-violet-400 mt-0.5">▸</span><strong>LLN:</strong> $\bar{X}_n\xrightarrow{p}\mu$ as $n\to\infty$</li><li class="flex items-start gap-2"><span class="text-violet-400 mt-0.5">▸</span><strong>CLT (IID, finite positive variance):</strong> $\frac{\bar{X}_n-\mu}{\sigma/\sqrt{n}}\xrightarrow{d}\mathcal{N}(0,1)$</li><li class="flex items-start gap-2"><span class="text-violet-400 mt-0.5">▸</span>MGF: $M_X(t)=E[e^{tX}]$ — uniquely determines the distribution if finite in a neighborhood of zero</li><li class="flex items-start gap-2"><span class="text-violet-400 mt-0.5">▸</span>Markov &amp; Chebyshev inequalities for probability bounds</li></ul></div><div><h4 class="text-xs font-bold text-violet-400 uppercase tracking-wider mb-3">Infographic</h4><img src="assets/images/prob_wk13_covariance.jpg" alt="Limit Theorems" class="rounded-xl border border-slate-700 cursor-pointer hover:border-violet-500 transition-all object-cover w-full h-48" onclick="openLightbox(this.src, 'Limit Theorems')" onerror="this.style.display='none'"></div></div></div></div>
+                                    <div class="prob-week-body"><div class="px-5 pb-5 border-t border-slate-800/60"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4"><div><button class="text-amber-300 font-bold mb-4" onclick="switchProbTab('limits')">Open Week 13 →</button><h4 class="text-xs font-bold text-violet-400 uppercase tracking-wider mb-3">Key Concepts</h4><ul class="space-y-2 text-xs text-slate-300"><li class="flex items-start gap-2"><span class="text-violet-400 mt-0.5">▸</span><strong>LLN:</strong> $\bar{X}_n\xrightarrow{p}\mu$ as $n\to\infty$</li><li class="flex items-start gap-2"><span class="text-violet-400 mt-0.5">▸</span><strong>CLT (IID, finite positive variance):</strong> $\frac{\bar{X}_n-\mu}{\sigma/\sqrt{n}}\xrightarrow{d}\mathcal{N}(0,1)$</li><li class="flex items-start gap-2"><span class="text-violet-400 mt-0.5">▸</span>MGF: $M_X(t)=E[e^{tX}]$ — uniquely determines the distribution if finite in a neighborhood of zero</li><li class="flex items-start gap-2"><span class="text-violet-400 mt-0.5">▸</span>Markov &amp; Chebyshev inequalities for probability bounds</li></ul></div><div><h4 class="text-xs font-bold text-violet-400 uppercase tracking-wider mb-3">Infographic</h4><img src="assets/images/prob_wk13_covariance.jpg" alt="Limit Theorems" class="rounded-xl border border-slate-700 cursor-pointer hover:border-violet-500 transition-all object-cover w-full h-48" onclick="openLightbox(this.src, 'Limit Theorems')" onerror="this.style.display='none'"></div></div></div></div>
                                 </div>
                             </div>
                         </section>
@@ -6918,6 +7121,7 @@ Instructions: Offer a hint first for homework. Give a worked solution when reque
             if(location.hash==='#week11'){switchCourse('prob');switchProbTab('expect')}
             if(location.hash==='#week12-shoes'){switchCourse('prob');switchProbTab('gaussian');requestAnimationFrame(()=>document.getElementById('shoePanel12').scrollIntoView({block:'start'}))}
             if(location.hash==='#week12'){switchCourse('prob');switchProbTab('gaussian')}
+            if(location.hash==='#week13'){switchCourse('prob');switchProbTab('limits')}
             neutralizeGoogleTranslateHighlights();
         }
     </script>

@@ -3972,6 +3972,26 @@ el('n').oninput=el('clear').onclick=()=>coins(0);el('flip').onclick=()=>coins(1)
 })()
 </script>
 </section>
+<script>
+function bindSurfaceView(canvas,angle,tilt,render){
+ let origin
+ canvas.style.touchAction='none'
+ canvas.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0||canvas.style.touchAction==='pan-y')return
+  canvas.setPointerCapture(e.pointerId)
+  origin=[e.clientX,e.clientY,+angle.value,+tilt.value]
+ }
+ canvas.onpointermove=e=>{
+  if(!origin||!canvas.hasPointerCapture(e.pointerId))return
+  const [x,y,yaw,pitch]=origin
+  angle.value=((yaw+(e.clientX-x)*360/canvas.clientWidth+1980)%360)-180
+  tilt.value=pitch+(y-e.clientY)*90/canvas.clientHeight
+  render()
+ }
+ canvas.onlostpointercapture=()=>{origin=null}
+ tilt.oninput=render
+}
+</script>
 <section id="prob-tab-content-gaussian" class="prob-tab-content hidden">
 <style>
 #twelve{max-width:880px;margin:auto}
@@ -3995,10 +4015,10 @@ el('n').oninput=el('clear').onclick=()=>coins(0);el('flip').onclick=()=>coins(1)
 <canvas width="1200" height="700" id="mesh12" aria-label="Joint normal density over standardized route times. Gold indicates a faster Y, blue a faster X."></canvas>
 <div><button id="surface12" aria-pressed="true">3D density</button><button id="points12" aria-pressed="false">Morning map</button><button id="full12">Full screen</button></div>
 <label>Correlation ρ · <b id="rhoVal12"></b><input id="rho12" type="range" min="-0.95" max="0.95" value="0.8" step="0.05"></label>
-<label id="rotate12">Rotate surface<input id="angle12" type="range" min="-180" max="180" value="-32"></label>
+<label id="rotate12">Rotate surface<input id="angle12" type="range" min="-180" max="180" value="-32"></label><label id="tilt12Control">Tilt up or down<input type="range" id="tilt12" min="6" max="78" value="25"></label>
 <button id="single12">One morning</button><button id="run12">Run 1,000</button><button id="reset12">Reset</button>
 <div id="status12" class="result" role="status"></div></div>
-<p>The white line marks equal times. Gold means Y takes less time. Blue means X takes less. Drag the surface sideways. Its height is density, and the volume above the gold region gives the probability that Y wins. The graph shows ±3 standard deviations on each axis. The calculation and simulation include the tails.</p>
+<p>The white line marks equal times. Gold means Y takes less time. Blue means X takes less. Drag left or right to rotate and up or down to tilt. Its height is density, and the volume above the gold region gives the probability that Y wins. The graph shows ±3 standard deviations on each axis. The calculation and simulation include the tails.</p>
 <h3>01 · Why shared traffic cancels</h3>
 <p>In the original model, X = 30 + Z + A and Y = 28 + Z + B. Traffic Z ∼ N(5,4) and local delays A ∼ N(1,1), B ∼ N(2,1) are mutually independent. The second parameter is variance. Only Z is shared, so Cov(X,Y) = Var(Z) = 4 and ρ = 4/5.</p>
 <p>Subtract the routes. X − Y = 2 + A − B. The common delay disappears. The mean difference is 1 minute and its variance is 2. Thus P(Y &lt; X) = Φ(1/√2) ≈ 76.02%, where Φ is the standard normal cumulative probability.</p>
@@ -4018,7 +4038,7 @@ el('n').oninput=el('clear').onclick=()=>coins(0);el('flip').onclick=()=>coins(1)
 </article>
 <article id="shoe-example" class="deepLab">
 <small>03 · CONDITIONAL NORMAL DISTRIBUTION</small><h3>What changes when you know one shoe size?</h3>
-<p>Model two siblings’ shoe sizes as continuous and jointly normal. X has mean 43 and variance 16. Y has mean 39 and variance 14. Their correlation is 0.5. Move the gold plane to select Y. The white dot marks the most likely X at that size. Drag sideways to rotate.</p>
+<p>Model two siblings’ shoe sizes as continuous and jointly normal. X has mean 43 and variance 16. Y has mean 39 and variance 14. Their correlation is 0.5. Move the gold plane to select Y. The white dot marks the most likely X at that size. Drag left or right to rotate and up or down to tilt.</p>
 <style>
 #shoePanel12{background:radial-gradient(ellipse at center,#17264a,#060e20 74%);padding:14px;border-radius:15px;overflow:auto}
 #shoeScene12{width:100%;display:block;touch-action:pan-y;cursor:grab}
@@ -4030,7 +4050,7 @@ el('n').oninput=el('clear').onclick=()=>coins(0);el('flip').onclick=()=>coins(1)
 <canvas id="shoeScene12" width="1280" height="820" aria-label="Joint shoe size density. The moving slice highlights the part below X = 43 in teal."></canvas>
 <label>Observed Y · <b id="shoeVal12"></b><input id="shoe12" type="range" min="30" max="48" value="36" step=".5"></label>
 <div class="result" id="shoeOut12" aria-live="polite"></div>
-<details><summary>Rotate with a slider</summary><label>Viewing angle<input type="range" id="shoeAngle12" min="-180" max="180" value="-23"></label></details>
+<details><summary>Rotation and tilt</summary><label>Viewing angle<input type="range" id="shoeAngle12" min="-180" max="180" value="-23"></label><label id="shoeTilt12Control">Tilt up or down<input type="range" id="shoeTilt12" min="6" max="78" value="25"></label></details>
 </div>
 <p>Divide the teal area by the entire slice area to get the probability below 43. The graph shows a limited range. The calculation includes both tails.</p>
 <details open><summary>Compare the normalized slice with the original curve</summary><p>The dashed curve shows X before observing Y. The teal curve rescales the slice to have total area 1. Try Y = 39, then 42. Watch the shaded share shrink.</p>
@@ -4064,7 +4084,7 @@ el('n').oninput=el('clear').onclick=()=>coins(0);el('flip').onclick=()=>coins(1)
   return .5+Math.exp(-x*x/2)*sum/Math.sqrt(2*Math.PI)
  }
  const cv=el('mesh'),g=cv.getContext('2d'),pct=x=>(100*x).toFixed(2)+'%'
- let dots=[],n=0,wins=0,map=false,drag
+ let dots=[],n=0,wins=0,map=false
  const gold='#ffc76a',blue='#69bcff',faster=(u,w)=>1+Math.sqrt(5)*(u-w)>0
  function draw(){
  const r=v('rho'),d=1-r*r,a=v('angle')*Math.PI/180,c=Math.cos(a),s=Math.sin(a)
@@ -4080,7 +4100,9 @@ el('n').oninput=el('clear').onclick=()=>coins(0);el('flip').onclick=()=>coins(1)
  label(300,25,'Most recent '+dots.length+' pairs · ±3 SD');label(300,330,'X · standardized time');label(140,165,'Y')
  return
  }
- const depth=(u,w)=>u*s+w*c,p=(u,w,z=0)=>[300+60*(u*c-w*s),218+25*depth(u,w)-z*345]
+ const pitch=v('tilt')*Math.PI/180,dy=60*Math.sin(pitch),dz=375*Math.cos(pitch)
+ const span=4.55*dy,up=Math.max(span,dz*.51+10),scale=Math.min(1,295/(span+up))
+ const depth=(u,w)=>u*s+w*c,p=(u,w,z=0)=>[300+scale*60*(u*c-w*s),336+scale*(dy*depth(u,w)-z*dz-span)]
  const density=(x,y)=>Math.exp(-((x-r*y)**2/d+y*y)/2)/(2*Math.PI*Math.sqrt(d))
  for(let i=-6;i<=6;i++){path([p(i/2,-3),p(i/2,3)],'#40516c');path([p(-3,i/2),p(3,i/2)],'#40516c')}
  const tiles=[],step=.15
@@ -4096,7 +4118,7 @@ el('n').oninput=el('clear').onclick=()=>coins(0);el('flip').onclick=()=>coins(1)
  label(...p(3.35,0),'X');label(...p(0,3.35),'Y');label(300,24,'Joint density · peak '+density(0,0).toFixed(3))
  }
  function mode(m){
- map=m;el('surface').setAttribute('aria-pressed',!m);el('points').setAttribute('aria-pressed',m);el('rotate').hidden=m;draw()
+ map=m;el('surface').setAttribute('aria-pressed',!m);el('points').setAttribute('aria-pressed',m);el('rotate').hidden=m;document.getElementById('tilt12Control').hidden=m;cv.style.touchAction=m?'pan-y':'none';cv.style.cursor=m?'auto':'grab';draw()
  }
  function update(){
  dots=[];n=wins=0
@@ -4118,20 +4140,20 @@ el('n').oninput=el('clear').onclick=()=>coins(0);el('flip').onclick=()=>coins(1)
  put('sample',pct(wins/n));put('status',wins+' of '+n+' morning(s) favor Y. Last trip · X '+(36+Math.sqrt(5)*u).toFixed(2)+' min, Y '+(35+Math.sqrt(5)*w).toFixed(2)+' min. '+(faster(u,w)?'Y':'X')+' was faster.')
  mode(true)
  }
- el('single').onclick=()=>run(1);el('run').onclick=()=>run(1000);el('reset').onclick=()=>{el('rho').value=.8;el('angle').value=-32;update()}
+ el('single').onclick=()=>run(1);el('run').onclick=()=>run(1000);el('reset').onclick=()=>{el('rho').value=.8;el('tilt').value=25;el('angle').value=-32;update()}
  el('rho').oninput=update;el('angle').oninput=draw;el('points').onclick=()=>mode(true);el('surface').onclick=()=>mode(false)
- cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=[e.clientX,v('angle')]}
- cv.onpointermove=e=>{if(!map&&drag&&cv.hasPointerCapture(e.pointerId)){el('angle').value=((drag[1]+e.clientX-drag[0]+1980)%360)-180;draw()}}
+ bindSurfaceView(cv,el('angle'),el('tilt'),draw)
  if(!document.fullscreenEnabled)el('full').hidden=true
  el('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():el('stage').requestFullscreen()
  document.addEventListener('fullscreenchange',()=>put('full',document.fullscreenElement===el('stage')?'Exit full screen':'Full screen'))
  update()
  const scene=el('shoeScene'),ctx=scene.getContext('2d')
- let startTurn
  function plotSlice(y,m){
  const a=v('shoeAngle')*Math.PI/180,c=Math.cos(a),s=Math.sin(a)
  const depth=(u,w)=>u*s+w*c
- const p=(u,w,h=0)=>[320+217*(u*c-w*s),244+93*depth(u,w)-176*h]
+ const pitch=v('shoeTilt')*Math.PI/180,dy=211*Math.sin(pitch),dz=190*Math.cos(pitch)
+ const span=1.43*dy,scale=Math.min(1,355/(span+Math.max(span,dz+18)))
+ const p=(u,w,h=0)=>[320+scale*211*(u*c-w*s),391+scale*(dy*depth(u,w)-dz*h-span)]
  const z=(u,w)=>Math.exp(-((16*u-18*w/Math.sqrt(14))**2/24+81*w*w/28))
  const line=(pts,color,width=1,fill)=>{
  ctx.beginPath();pts.forEach(q=>ctx.lineTo(...q))
@@ -4152,7 +4174,7 @@ el('n').oninput=el('clear').onclick=()=>coins(0);el('flip').onclick=()=>coins(1)
  }
  tiles.sort((l,r)=>l[0]-r[0]).forEach(([,pts,col])=>line(pts,'#b4ceff55',.65,col))
  const w=(y-39)/9,cut=u=>p(u,w,z(u,w))
- const top=Math.min(1.06,(220-93*(Math.abs(s)-w*c))/176)
+ const top=Math.min(1.06,((391-32)/scale-span-dy*(Math.abs(s)-w*c))/dz)
  line([p(-1,w),p(1,w),p(1,w,top),p(-1,w,top)],'#ffce87a0',1,'#ffc45810')
  for(const side of [-1,1]){
  const pts=Array.from({length:81},(_,i)=>cut(side*i/80))
@@ -4167,10 +4189,9 @@ el('n').oninput=el('clear').onclick=()=>coins(0);el('flip').onclick=()=>coins(1)
  label(p(0,1.13),'X · 27 – 59');label(p(-1.12,0),'Y · 30 – 48')
  label([96,24],'Slice at Y = '+y,'#73f6d9')
  }
- scene.onpointerdown=e=>{scene.setPointerCapture(e.pointerId);startTurn=[e.clientX,v('shoeAngle')]}
- scene.onpointermove=e=>{if(startTurn&&scene.hasPointerCapture(e.pointerId)){el('shoeAngle').value=((startTurn[1]+e.clientX-startTurn[0]+1980)%360)-180;shoe()}}
+ bindSurfaceView(scene,el('shoeAngle'),el('shoeTilt'),shoe)
  el('shoeAngle').oninput=shoe
- el('shoeHome').onclick=()=>{el('shoeAngle').value=-23;el('shoe').value=36;shoe()}
+ el('shoeHome').onclick=()=>{el('shoeTilt').value=25;el('shoeAngle').value=-23;el('shoe').value=36;shoe()}
  el('shoeFull').hidden=!document.fullscreenEnabled
  el('shoeFull').onclick=()=>document.fullscreenElement?document.exitFullscreen():el('shoePanel').requestFullscreen()
  document.addEventListener('fullscreenchange',()=>put('shoeFull',document.fullscreenElement===el('shoePanel')?'Exit full screen':'Full screen'))
@@ -4222,9 +4243,9 @@ el('n').oninput=el('clear').onclick=()=>coins(0);el('flip').onclick=()=>coins(1)
 <div id="sizes13"><button>100</button><button>445</button><button>1,000</button><button>10,000</button></div>
 <button id="one13">Draw one sample</button><button id="batch13">Run 1,000</button><button id="clear13">Reset</button>
 <div class="result" id="result13" role="status"></div>
-<details id="angleBox13"><summary>Rotate the surface</summary><label>Viewing angle<input id="angle13" type="range" min="-180" max="180" value="-60"></label></details>
+<details id="angleBox13"><summary>Rotation and tilt</summary><label>Viewing angle<input id="angle13" type="range" min="-180" max="180" value="-60"></label><label id="tilt13Control">Tilt up or down<input type="range" id="tilt13" min="6" max="78" value="27"></label></details>
 </div>
-<p>Drag the 3D model sideways. Each fixed-size cross-section shows a normal approximation centered at 13%. Depth represents sample size on a logarithmic scale. Height is density. The display spans 0% to 26%, so some tails extend beyond the frame. Gold highlights the selected size. As n grows, the curve narrows and rises while its total area stays one.</p>
+<p>Drag the 3D surface left or right to rotate and up or down to tilt. Each fixed-size cross-section shows a normal approximation centered at 13%. Depth represents sample size on a logarithmic scale. Height is density. The display spans 0% to 26%, so some tails extend beyond the frame. Gold highlights the selected size. As n grows, the curve narrows and rises while its total area stays one.</p>
 <p>Run 1,000 to see actual sample proportions. The bars group samples by their distance from 13% in standard errors. The gold curve is the standard normal reference. Changing n clears old trials. Repeating trials at the same n improves the estimate of the probability. Increasing n changes the probability itself.</p>
 <p>If you quadruple n, what happens to the standard error?</p><div class="ask13"><button>It halves</button><button>It falls to a quarter</button></div><span class="reply" role="status"></span>
 </article>
@@ -4290,7 +4311,7 @@ function binTail(n,k){
  return above/total
 }
 const cv=el('surface'),g=cv.getContext('2d')
-let n,k,se,hist=false,counts,trials,wins,drag
+let n,k,se,hist=false,counts,trials,wins
 function line(pts,color,width=1,fill){
  g.beginPath();pts.forEach(q=>g.lineTo(...q))
  if(fill){g.closePath();g.fillStyle=fill;g.fill()}
@@ -4312,7 +4333,9 @@ function draw(){
  return
  }
  const t=v('angle')*Math.PI/180,c=Math.cos(t),s=Math.sin(t)
- const depth=(x,y)=>x*s+y*c,proj=(x,y,h=0)=>[300+182*x*c-150*y*s,225+77*depth(x,y)-132*h]
+ const pitch=v('tilt')*Math.PI/180,dy=Math.sin(pitch),dz=148*Math.cos(pitch)
+ const span=263*dy,scale=Math.min(1,302/(span+Math.max(span,dz+150*dy)))
+ const depth=(x,y)=>182*x*s+150*y*c,proj=(x,y,h=0)=>[300+scale*(182*x*c-150*y*s),344+scale*(dy*depth(x,y)-dz*h-span)]
  const height=(x,y)=>{const ratio=Math.sqrt(25*400**((y+1)/2)/10000);return ratio*Math.exp(-.5*(x*.13*ratio*100/Math.sqrt(V))**2)}
  const tiles=[],X=i=>Math.sinh(4*i/40)/Math.sinh(4)
  for(let i=-10;i<=10;i++){
@@ -4332,7 +4355,7 @@ function draw(){
  label(...proj(1.15,.94),'10,000');label(...proj(1.16,-.8),'25')
 }
 function view(b){
- hist=b;el('hist').setAttribute('aria-pressed',b);el('three').setAttribute('aria-pressed',!b);el('angleBox').hidden=b;draw()
+ hist=b;el('hist').setAttribute('aria-pressed',b);el('three').setAttribute('aria-pressed',!b);el('angleBox').hidden=b;cv.style.touchAction=b?'pan-y':'none';cv.style.cursor=b?'auto':'grab';draw()
 }
 function setup(){
  n=sizes[v('n')];se=Math.sqrt(V/n);k=Math.ceil(n/10)
@@ -4356,11 +4379,10 @@ function simulate(times){
  view(true)
 }
 el('n').oninput=setup;el('one').onclick=()=>simulate(1);el('batch').onclick=()=>simulate(1000)
-el('clear').onclick=()=>{el('n').value=2;el('angle').value=-60;setup()}
+el('clear').onclick=()=>{el('n').value=2;el('tilt').value=27;el('angle').value=-60;setup()}
 for(const b of el('sizes').children)b.onclick=()=>{el('n').value=sizes.indexOf(Number(b.textContent.replace(',','')));setup()}
 el('three').onclick=()=>view(false);el('hist').onclick=()=>view(true);el('angle').oninput=draw
-cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=[e.clientX,v('angle')]}
-cv.onpointermove=e=>{if(!hist&&drag&&cv.hasPointerCapture(e.pointerId)){el('angle').value=((drag[1]+e.clientX-drag[0]+1980)%360)-180;draw()}}
+bindSurfaceView(cv,el('angle'),el('tilt'),draw)
 el('full').hidden=!document.fullscreenEnabled
 el('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():el('stage').requestFullscreen()
 document.addEventListener('fullscreenchange',()=>put('full',document.fullscreenElement===el('stage')?'Exit full screen':'Full screen'))

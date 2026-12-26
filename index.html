@@ -4015,12 +4015,26 @@ el('n').oninput=el('clear').onclick=()=>coins(0);el('flip').onclick=()=>coins(1)
 <p>With standard deviations 2 and 3 and ρ = −0.5, what is the covariance?</p>
 <div class="ask12"><button>−3</button><button>−0.5</button></div><span class="reply" role="status"></span>
 </article>
-<article class="deepLab">
+<article id="shoe-example" class="deepLab">
 <small>03 · CONDITIONAL NORMAL DISTRIBUTION</small><h3>What changes when you know one shoe size?</h3>
-<p>Model two siblings’ shoe sizes as continuous and jointly normal. X has mean 43 and variance 16. Y has mean 39 and variance 14. Their correlation is 0.5. The dashed curve is X before observing Y. The teal curve uses the new information. Shading marks X below 43.</p>
-<svg id="curve12" viewBox="0 0 400 190" role="img" aria-label="Original and conditional density of X with a cutoff at 43"></svg>
+<p>Model two siblings’ shoe sizes as continuous and jointly normal. X has mean 43 and variance 16. Y has mean 39 and variance 14. Their correlation is 0.5. Move the gold plane to select Y. The white dot marks the most likely X at that size. Drag sideways to rotate.</p>
+<style>
+#shoePanel12{background:radial-gradient(ellipse at center,#17264a,#060e20 74%);padding:14px;border-radius:15px;overflow:auto}
+#shoeScene12{width:100%;display:block;touch-action:pan-y;cursor:grab}
+#shoePanel12:fullscreen canvas{max-height:50vh;object-fit:contain}
+#shoePanel12 .shoeTools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
+</style>
+<div id="shoePanel12">
+<div class="shoeTools"><small>3D · JOINT DENSITY</small><div><button id="shoeHome12">Reset</button><button id="shoeFull12">Full screen</button></div></div>
+<canvas id="shoeScene12" width="1280" height="820" aria-label="Joint shoe size density. The moving slice highlights the part below X = 43 in teal."></canvas>
 <label>Observed Y · <b id="shoeVal12"></b><input id="shoe12" type="range" min="30" max="48" value="36" step=".5"></label>
 <div class="result" id="shoeOut12" aria-live="polite"></div>
+<details><summary>Rotate with a slider</summary><label>Viewing angle<input type="range" id="shoeAngle12" min="-180" max="180" value="-23"></label></details>
+</div>
+<p>Divide the teal area by the entire slice area to get the probability below 43. The graph shows a limited range. The calculation includes both tails.</p>
+<details open><summary>Compare the normalized slice with the original curve</summary><p>The dashed curve shows X before observing Y. The teal curve rescales the slice to have total area 1. Try Y = 39, then 42. Watch the shaded share shrink.</p>
+<svg id="curve12" viewBox="0 0 400 190" role="img" aria-label="Original and conditional density of X with a cutoff at 43"></svg>
+</details>
 <p>The conditional mean shifts by ρσₓ times the standardized observation. Here it is 43 + 2(y−39)/√14. The conditional variance is σₓ²(1−ρ²) = 12. At y = 36, the predicted mean falls below 43. Standardizing with √12 gives z ≈ 0.46291 and Φ(z) ≈ 0.67829. A printed table using z = 0.46 gives 0.6772.</p>
 <details><summary>Work through the other parts of the homework</summary><p>P(X &lt; 42) = Φ(−0.25) ≈ 0.4013. By symmetry P(Y > 39) = ½. The sum T has mean 82 and variance 30 + 4√14. With s = √(30 + 4√14), P(80 &lt; T &lt; 85) = Φ(3/s) − Φ(−2/s) ≈ 0.29.</p><p>P(X &lt; 43, Y = 36) = 0 because an exact value has zero probability. The conditional distribution at 36 uses the density slice from Week 10. It is also the limit obtained by observing smaller and smaller intervals around 36.</p></details>
 <p>Set Y to its mean of 39. What is P(X &lt; 43 | Y = 39)?</p>
@@ -4111,8 +4125,57 @@ el('n').oninput=el('clear').onclick=()=>coins(0);el('flip').onclick=()=>coins(1)
  el('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():el('stage').requestFullscreen()
  document.addEventListener('fullscreenchange',()=>put('full',document.fullscreenElement===el('stage')?'Exit full screen':'Full screen'))
  update()
+ const scene=el('shoeScene'),ctx=scene.getContext('2d')
+ let startTurn
+ function plotSlice(y,m){
+ const a=v('shoeAngle')*Math.PI/180,c=Math.cos(a),s=Math.sin(a)
+ const depth=(u,w)=>u*s+w*c
+ const p=(u,w,h=0)=>[320+217*(u*c-w*s),244+93*depth(u,w)-176*h]
+ const z=(u,w)=>Math.exp(-((16*u-18*w/Math.sqrt(14))**2/24+81*w*w/28))
+ const line=(pts,color,width=1,fill)=>{
+ ctx.beginPath();pts.forEach(q=>ctx.lineTo(...q))
+ if(fill){ctx.closePath();ctx.fillStyle=fill;ctx.fill()}
+ ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()
+ }
+ const label=(q,t,color='#e1ecff')=>{ctx.font='bold 16px system-ui';ctx.textAlign='center';ctx.strokeStyle='#061026';ctx.lineWidth=4;ctx.strokeText(t,...q);ctx.fillStyle=color;ctx.fillText(t,...q)}
+ ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,640,410)
+ for(let i=-8;i<=8;i++){
+ line([p(i/8,-1),p(i/8,1)],'#33475e')
+ line([p(-1,i/8),p(1,i/8)],'#33475e')
+ }
+ const tiles=[]
+ for(let i=-22;i<22;i++)for(let j=-22;j<22;j++){
+ const h=z((i+.5)/22,(j+.5)/22)
+ const pts=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]].map(([x,b])=>p(x/22,b/22,z(x/22,b/22)))
+ tiles.push([depth(i,j),pts,'hsla('+(243-94*h)+',80%,'+(48+24*h)+'%,'+(.26+.62*h)+')'])
+ }
+ tiles.sort((l,r)=>l[0]-r[0]).forEach(([,pts,col])=>line(pts,'#b4ceff55',.65,col))
+ const w=(y-39)/9,cut=u=>p(u,w,z(u,w))
+ const top=Math.min(1.06,(220-93*(Math.abs(s)-w*c))/176)
+ line([p(-1,w),p(1,w),p(1,w,top),p(-1,w,top)],'#ffce87a0',1,'#ffc45810')
+ for(const side of [-1,1]){
+ const pts=Array.from({length:81},(_,i)=>cut(side*i/80))
+ line([p(0,w),...pts,p(side,w)],'transparent',1,side<0?'#49efd5ab':'#cedbff55')
+ line(pts,side<0?'#63ffe3':'#ffffff',3)
+ }
+ line([p(0,w),p(0,w,top)],'#ffc36b',2)
+ const u=(m-43)/16
+ ctx.setLineDash([4,4]);line([p(u,w),cut(u)],'#fff',1.5);ctx.setLineDash([])
+ ctx.beginPath();ctx.arc(...cut(u),5,0,7);ctx.fillStyle='white';ctx.fill()
+ label(p(0,w,top),'X = 43','#ffd18e')
+ label(p(0,1.13),'X · 27 – 59');label(p(-1.12,0),'Y · 30 – 48')
+ label([96,24],'Slice at Y = '+y,'#73f6d9')
+ }
+ scene.onpointerdown=e=>{scene.setPointerCapture(e.pointerId);startTurn=[e.clientX,v('shoeAngle')]}
+ scene.onpointermove=e=>{if(startTurn&&scene.hasPointerCapture(e.pointerId)){el('shoeAngle').value=((startTurn[1]+e.clientX-startTurn[0]+1980)%360)-180;shoe()}}
+ el('shoeAngle').oninput=shoe
+ el('shoeHome').onclick=()=>{el('shoeAngle').value=-23;el('shoe').value=36;shoe()}
+ el('shoeFull').hidden=!document.fullscreenEnabled
+ el('shoeFull').onclick=()=>document.fullscreenElement?document.exitFullscreen():el('shoePanel').requestFullscreen()
+ document.addEventListener('fullscreenchange',()=>put('shoeFull',document.fullscreenElement===el('shoePanel')?'Exit full screen':'Full screen'))
  function shoe(){
  const y=v('shoe'),m=43+2*(y-39)/Math.sqrt(14)
+ plotSlice(y,m)
  const curve=(mu,b)=>Array.from({length:161},(_,i)=>[20+2.25*i,157-440/Math.sqrt(b)*Math.exp(-((27+i*.2-mu)**2)/(2*b))])
  const pts=curve(m,12)
  el('curve').innerHTML='<polygon fill="#2dd4bf55" points="20,157 '+pts.slice(0,81).join(' ')+' 200,157"/><polyline points="'+curve(43,16).join(' ')+'" fill="none" stroke="#d3dbf1" stroke-dasharray="5 4" stroke-width="2"/><polyline points="'+pts.join(' ')+'" fill="none" stroke="#61efd4" stroke-width="3"/><path d="M20 157H380M200 12V157" stroke="#ffc76a"/><text x="200" y="179" text-anchor="middle" fill="white">43</text>'
@@ -6853,6 +6916,7 @@ Instructions: Offer a hint first for homework. Give a worked solution when reque
             if(location.hash==='#week9'){switchCourse('prob');switchProbTab('joint')}
             if(location.hash==='#week10'){switchCourse('prob');switchProbTab('density')}
             if(location.hash==='#week11'){switchCourse('prob');switchProbTab('expect')}
+            if(location.hash==='#week12-shoes'){switchCourse('prob');switchProbTab('gaussian');requestAnimationFrame(()=>document.getElementById('shoePanel12').scrollIntoView({block:'start'}))}
             if(location.hash==='#week12'){switchCourse('prob');switchProbTab('gaussian')}
             neutralizeGoogleTranslateHighlights();
         }

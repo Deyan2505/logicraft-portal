@@ -16,3 +16,9 @@ Verified all 256 byte values and 255 adjacent Gray transitions, all 12 gate comb
 ## Update 30 · 26 December 2026
 
 **LC-094** · [Weekly lessons](https://github.com/Deyan2505/logicraft-portal/commit/97ba20aac9f7aa4171531b3ed668315560be39a9). Replaced the Digital Logic simulator menu with 12 numbered lessons and a final lab. Week 1 embeds Binary Explorer. Existing tools appear in relevant lessons, including an XOR and D flip-flop exercise for Week 13. Weeks 10–12 retain their existing materials pending dedicated labs. Checked lesson selection and simulator placement in isolated Chromium tests at 390 and 1280 px. Probability unchanged. Awaiting visual review. Report not sent.
+
+## Update 31 · 26 December 2026
+
+**LC-095** · [Week 01 · Number Systems & Digital Foundations](https://github.com/Deyan2505/logicraft-portal/commit/31705485ee8195bf8e7d287a292ef6412c4f7e36). Expanded the English lesson into six sections with 18 px reading text, a sampling and quantization laboratory, number and fraction conversion in bases 2–16, symbol capacity, ASCII/UTF-8, weighted codes, Excess-3, Hamming distance, a rotatable Gray code cube, lamp circuit and four-bit unsigned arithmetic, 15 worked examples, 20 practice questions and a six-question assessment with locally stored progress. Existing 3D byte retained. Only the Week 01 lesson file changed; Probability and other lessons unchanged.
+
+Verified 3,840 integer and 128 fractional conversion cases, script syntax, duplicate IDs, and simulated DOM interactions including all 26 questions, byte updates and arithmetic. Confirmed the new page is live in Netlify and embedded in the original portal, including the live conversion of 14.375 to 1110.011 and Gray transition 001 to 011. Full visual and responsive review of the new layout and full-screen controls remains pending. Awaiting Deyan's visual review. Report not sent.
